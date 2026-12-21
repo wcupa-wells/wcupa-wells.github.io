@@ -122,6 +122,7 @@ footer{border-top:1px solid var(--line);padding-block:20px;color:var(--muted);fo
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
 .rams{font-family:var(--head);color:var(--gold-ink)}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:700}.stack td:empty{display:none}}
+.cards.pws{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}.card.pw h3{margin:0}.card.pw .pill{justify-self:start;margin-left:0}.card.pw p{margin:0}.card.pw ul{margin:4px 0 0;padding-left:18px;display:grid;gap:4px}
 </style>
 <style>
 .sub{display:flex;flex-wrap:wrap;margin:0 0 22px}.sub a{font:15px var(--head);color:var(--fg);text-decoration:none;padding:10px 14px;border-radius:9px;min-height:44px;display:inline-flex;align-items:center}.sub a[aria-current=page]{background:var(--purple);color:#fff}
@@ -571,6 +572,17 @@ h3,.card b{font-weight:500}
 <div class="view" id="v-summer" hidden>
   <div><p class="kick">WSMI &amp; Summer</p><h1>Summer Is Where the Magic Happens!</h1><p class="lede">The Wells School Music Institute (WSMI) brings music educators together for online courses and week-long, in-person intensives. Here's where each Summer 2027 course can count.</p></div>
   <div class="callout"><p><strong>Draft schedule:</strong> Summer 2027 dates below are from our planning draft and may change. The official schedule will be posted on the <a href="https://www.wcupa.edu/music/wsmi.aspx" target="_blank" rel="noopener">WSMI website</a>. Confirm with your advisor how a course counts before you register.</p></div>
+  <section class="panel" id="pathways">
+    <h2>Summer 2027 Pathways</h2>
+    <p>For teachers seeking 9 or more summer credits. Pick a pathway that fits your classroom, or mix and match!</p>
+    <div class="callout" style="margin:12px 0 16px"><p><strong>Note:</strong> Pathways are just possibilities and result in no additional credentialing (certification). Talk with us about how each course counts toward your degree.</p></div>
+    <div class="cards pws">
+      <div class="card pw"><h3>The Instrumental Pathway</h3><span class="pill">9–12 credits</span><p>Recharge your instrumental classroom this summer! This pathway mixes forward-thinking ideas in music education with hands-on work you can use in rehearsal right away: improvising with confidence, sharpening your ensemble teaching on the podium, and arranging pop music your students will be excited to play!</p><ul><li>MUE 510 Current Trends: May 25–Jun 25 (online)</li><li>MUE 603 Improvisation: Jun 28–Jul 2</li><li>MWE 536 Ensemble Pedagogy &amp; Practicum: Jul 12–16</li><li>MWI 536 Pop Arranging for Large Ensembles: Jul 19–23</li></ul></div>
+      <div class="card pw"><h3>The Choral Pathway</h3><span class="pill">9–12 credits</span><p>Bring new energy to your choral program! You'll explore what's current in the field, sharpen your rehearsal pedagogy, learn to arrange the music your singers love, and build or grow a contemporary a cappella group, all with colleagues who share your passion. Go back to your choir room ready to try something new!</p><ul><li>MUE 510 Current Trends: May 25–Jun 25 (online)</li><li>MWE 536 Ensemble Pedagogy &amp; Practicum: Jul 12–16</li><li>MWI 536 Pop Arranging for Large Ensembles: Jul 19–23</li><li>MWC 536 Foundations of Modern A Cappella: Aug 2–6</li></ul></div>
+      <div class="card pw"><h3>The General Music Pathway</h3><span class="pill">9–12 credits</span><p>Bring joy and creativity into every corner of your general music classroom! Start with practical strategies for reaching every learner, then spend the summer in the playful, movement-rich Orff Schulwerk approach and the sequential musicianship and mastery of Kodály. These are hands-on, community-driven courses with world-class clinicians, and they'll change the way you teach!</p><ul><li>MUE 530 Innovations in Inclusive Music Education: May 25–Jun 25 (online)</li><li>MUE 570 Orff Schulwerk: Jun 21–Jul 2</li><li>MUE 560 Kodály: Jul 18–30</li></ul></div>
+      <div class="card pw"><h3>The Commercial Music Pathway</h3><span class="pill">9–12 credits</span><p>Meet your students where their music lives! Get behind the kit, learn the technology behind today's music, write songs with your students, and launch modern band and popular-music experiences in your school. This pathway is built for educators ready to grow programs that reach every student!</p><ul><li>MUE 545 Drumset: Jun 21–25</li><li>MUE 514 Technology for Music Educators: Jun 28–Jul 30 (online)</li><li>MUE 556 Songwriting for Music Educators: Jul 6–12 (hybrid)</li><li>MUE 555 Modern Music Making: Jul 26–30</li></ul></div>
+    </div>
+  </section>
   <section class="panel">
     <h2>Summer 2027 Courses for Graduate Students</h2>
     <div class="row" style="margin-bottom:12px" role="group" aria-label="Filter by area" id="wsF">
@@ -1035,7 +1047,8 @@ const WS=[
  ["MUE 560–568 · Kodály Levels",["ele","crt"],"Elective · Kodály (current certificate students)","Jul 18 to Jul 30","In person"],
  ["CON 583 · Summer Marching Band",["ele"],"Elective","Jul 19 to Jul 22","In person"],
  ["MWI 536 · Pop Arranging for Large Ensembles",["ele"],"Elective","Jul 19 to Jul 23","In person"],
- ["MUE 555 · Modern Music Making",["ele"],"Elective","Jul 26 to Jul 30","In person"]];
+ ["MUE 555 · Modern Music Making",["ele"],"Elective","Jul 26 to Jul 30","In person"],
+ ["MWC 536 · Foundations of Modern A Cappella",["ele"],"Elective","Aug 2 to Aug 6","In person"]];
 let wsC='all';
 function drawWS(){
   $('wsBody').innerHTML=WS.filter(w=>wsC==='all'||(wsC==='online'?/^Online/.test(w[4]):w[1].includes(wsC))).map(([c,g,r,d,m])=>`<tr><td><strong>${esc(c)}</strong></td><td>${g.map(x=>`<span class="tag ${TC[x]}">${TAG[x]}</span>`).join('')} ${esc(r)}</td><td>${esc(d)}</td><td>${esc(m)}</td></tr>`).join('');
