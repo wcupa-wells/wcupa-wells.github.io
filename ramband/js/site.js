@@ -74,7 +74,7 @@ const LEGACY = [
 ];
 
 const TODO1 = ['Complete the 2027 Membership Form (opens March 4)','Audition by Saturday, May 15','Review the handbook','Like and follow our social media'];
-const TODO2 = ['Review all handbook contents and important links','Download GroupSpot, UDBapp Pro and Google Drive','Musicians: download Beam and G2 Performance','Download materials from the RamBand Shared Google Drive','Memorize Pregame Opener, ABC Rams fight song and all pregame music','Review 2027 field show music when it is posted','Size your uniform in G2 Performance (by Mon, Aug 9)','Order Dinkles if you need them (by Mon, Aug 9)','Register friends and family for the Family Band','Like and follow our social media'];
+const TODO2 = ['Review all handbook contents and important links','Download GroupSpot, UDBapp Pro and Google Drive','Musicians: download Beam and G2 Performance','Download materials from the RamBand Shared Google Drive','Memorize Pregame Opener, ABC Rams fight song and all pregame music','Review 2027 field show music when it is posted','Size your uniform in G2 Performance (by Mon, Aug 9)','Order Dinkles if you need them (by Mon, Aug 9)','Like and follow our social media'];
 
 const ORIENT = [['8:30 AM','Student leaders report, Swope Lobby'],['9:00 AM','Registration with section leaders'],['10:00 AM','Foundations and fundamentals'],['12:00 PM','Lunch (please pack)'],['1:00 PM','Music rehearsal and auditions, Swope'],['3:00 PM','Music rehearsal and auditions, MWAT'],['4:00 PM','Dismissal']];
 
