@@ -74,7 +74,7 @@ const LEGACY = [
 ];
 
 const TODO1 = ['Complete the 2027 Membership Form (opens March 4)','Audition by Saturday, May 15','Review the handbook','Like and follow our social media'];
-const TODO2 = ['Review all handbook contents and important links','Download GroupSpot, UDBapp Pro and Google Drive','Musicians: download Beam and G2 Performance','Download materials from the RamBand Shared Google Drive','Memorize Pregame Opener, ABC Rams fight song and all pregame music','Review 2027 field show music when it is posted','Size your uniform in G2 Performance (by Mon, Aug 2)','Order Dinkles if you need them (by Mon, Aug 2)','Register friends and family for the Family Band','Like and follow our social media'];
+const TODO2 = ['Review all handbook contents and important links','Download GroupSpot, UDBapp Pro and Google Drive','Musicians: download Beam and G2 Performance','Download materials from the RamBand Shared Google Drive','Memorize Pregame Opener, ABC Rams fight song and all pregame music','Review 2027 field show music when it is posted','Size your uniform in G2 Performance (by Mon, Aug 9)','Order Dinkles if you need them (by Mon, Aug 9)','Register friends and family for the Family Band','Like and follow our social media'];
 
 const ORIENT = [['8:30 AM','Student leaders report, Swope Lobby'],['9:00 AM','Registration with section leaders'],['10:00 AM','Foundations and fundamentals'],['12:00 PM','Lunch (please pack)'],['1:00 PM','Music rehearsal and auditions, Swope'],['3:00 PM','Music rehearsal and auditions, MWAT'],['4:00 PM','Dismissal']];
 
@@ -101,7 +101,7 @@ const ABS = [['Woodwinds and brass','hmorrison@wcupa.edu'],['Color guard','wcucg
 const LINKS = [
   ['folder-open','RamBand Shared Drive','Music, drill, dot charts and forms','https://drive.google.com/drive/folders/1Iz6GOKCn2pyqT-f_LOFk6iFdl91x3jL4?usp=sharing'],
   ['clipboard-check','Absence Request Form','Submit before any absence','https://forms.gle/zCEQYiz1d74DfDSn9'],
-  ['footprints','Dinkles order form','$45, orders through Mon, Aug 2','https://docs.google.com/forms/d/e/1FAIpQLSdLIh-swqC65Bd0D8eZkoSjBYKFRY3sk8es__RwoD1KC_TkAg/viewform?usp=publish-editor'],
+  ['footprints','Dinkles order form','$45, orders through Mon, Aug 9','https://docs.google.com/forms/d/e/1FAIpQLSdLIh-swqC65Bd0D8eZkoSjBYKFRY3sk8es__RwoD1KC_TkAg/viewform?usp=publish-editor'],
   ['play','Uniform sizing video','Watch before you size in G2','https://youtu.be/s2hwdE5BKOw'],
   ['calendar-plus','Band Google Calendar','Sync every rehearsal and performance','https://calendar.google.com/calendar/u/0?cid=Z29sZGVucmFtc21hcmNoaW5nYmFuZEBnbWFpbC5jb20'],
   ['scroll-text','Marching Band Constitution','Our governing document','https://docs.google.com/document/d/12ZrGwaTIpFPf2MvSyox1OWL8h4CnKnL77NRNRLAlmik/edit?usp=sharing'],
@@ -117,7 +117,7 @@ const EV = [
   ['2027-05-15','Auditions Due','Winds, battery and front ensemble','dead'],
   ['2027-06-06','Orientation Camp','Leadership and new members, 9 to 5','camp'],
   ['2027-06-27','Orientation Camp','Leadership and new members, 9 to 5','camp'],
-  ['2027-08-02','Uniform Sizing and Dinkles Orders Due','Size in the G2 Performance app; Dinkles order form','dead'],
+  ['2027-08-09','Uniform Sizing and Dinkles Orders Due','Size in the G2 Performance app; Dinkles order form','dead'],
   ['2027-08-13','Training Camp Begins','Leadership, guard and percussion move in','camp'],
   ['2027-08-14','Winds Move In','Training camp runs through Fri, Aug 20','camp'],
   ['2027-08-21','Friends and Family Preview','Farrell Stadium, 1 PM','perf'],
