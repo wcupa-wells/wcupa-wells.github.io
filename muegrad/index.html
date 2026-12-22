@@ -284,6 +284,99 @@ h3,.card b{font-weight:500}
 <style id="sub-icons">#sub a,.jump button{display:inline-flex;align-items:center;gap:8px}#sub a .si,.jump button .si{flex:0 0 auto;opacity:.85}#sub a[aria-current=page] .si{opacity:1}#sub[hidden]{display:none!important}
 .btn.ghost[aria-pressed=true]{background:#22133A;color:#fff;border-color:#22133A}
 </style>
+<style id="sections-2027">
+/* Dec 22 2026 refresh: always light, brand purple #382140 + gold #FFC72C, each section its own look */
+:root,:root[data-theme=dark]{color-scheme:light;
+  --purple:#382140;--purple-2:#5A3A6E;--gold:#FFC72C;--gold-ink:#7A5600;--gold-line:#D4A129;
+  --bg:#F7F5F2;--surface:#FFFFFF;--tint:#F4EFF8;--line:#E6DFEC;--fg:#2A1A33;--muted:#5F5568;--link:#5A3A6E;
+  --lav:#F4EFF8;--cream:#FFF8E3;--mint:#EAF6EF;--sky:#E8F1F9}
+body{background:var(--bg)}
+/* side navigation stays the one dark anchor */
+.side{background:rgba(56,33,64,.94)}
+@media(min-width:960px){.side{background:#382140}.side-help{background:#4A2D55}}
+.side-sub,.side .tab[aria-current=page]{color:#FFC72C}
+.side .tab[aria-current=page]{background:rgba(255,199,44,.16)}
+.side.open .menu-btn{background:#FFC72C;color:#382140;border-color:#FFC72C}
+.pillb{background:#382140;color:#FFC72C}
+/* page intro: gold rule, purple title */
+.view>div:first-child:not([class]){border-left:6px solid var(--gold);padding:4px 0 4px 18px}
+.view>div:first-child:not([class]) h1{color:#382140}
+.kick,.eyebrow{color:var(--gold-ink)}
+/* hero goes light */
+.hero{background:linear-gradient(135deg,#FFF3C9 0%,#FFFBEF 45%,#FFFFFF 100%);border:1px solid #F0DB98;color:var(--fg)}
+.hero h1{color:#382140}
+.hero p{color:#3E3047}
+.hero strong{color:#382140;background:linear-gradient(transparent 62%,rgba(255,199,44,.6) 62%)}
+.hero .kick{color:#7A5600!important}
+.hero .btn.ghost{background:#fff!important;color:#382140!important;border:1px solid #382140!important}
+/* headings: three distinct levels */
+h1{letter-spacing:.02em}
+h2{font-size:21px;font-weight:600;letter-spacing:.06em;color:#382140;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+h2::before{content:"";flex:none;width:6px;height:22px;border-radius:3px;background:var(--gold)}
+.celebrate h2::before,.tour-card h2::before{display:none}
+h3{font-family:var(--body);font-weight:700;font-size:17px;letter-spacing:0;text-transform:none;color:#5A3A6E}
+/* panels rotate through three looks */
+.panel{border-radius:16px;border:1px solid var(--line);border-top:5px solid #382140;background:#fff}
+.view>section.panel:nth-of-type(3n+2),.two>.panel:nth-child(2){background:var(--lav);border-color:#E3D8EE;border-top-color:var(--gold)}
+.view>section.panel:nth-of-type(3n+2) h2::before,.two>.panel:nth-child(2) h2::before{background:#382140}
+.view>section.panel:nth-of-type(3n+3){background:var(--cream);border-color:#F0E2B8;border-top-color:var(--gold-line)}
+.view>section.panel:nth-of-type(3n+3) h2{color:#6B4C00}
+.view>section.panel:nth-of-type(3n+3) h2::before{background:#5A3A6E}
+.panel .panel,.panel .card,.panel .stat,.panel .tl div,.panel .fin li,.panel .cert .lvl{background:#fff}
+/* cards: colored tops */
+.card{border-top:4px solid var(--gold)}
+.cards .card:nth-child(2n){border-top-color:#382140}
+.card b{color:#382140}
+.links a{border-left:5px solid var(--gold)}
+.links a:nth-child(3n+2){border-left-color:#382140}
+.links a:nth-child(3n+3){border-left-color:#1F7A4D}
+/* callouts by meaning */
+.callout{background:var(--cream);border:1px solid #F0DB98;border-left:6px solid var(--gold)}
+.callout.ok{background:var(--mint);border-color:#BFE3CC;border-left-color:#1F7A4D}
+.callout.ok strong{color:#1F5C3B}
+/* tables: soft header, light zebra */
+th{background:#F4EFF8;color:#382140;font:600 12px var(--head);letter-spacing:.1em;text-transform:uppercase;border-bottom:2px solid #D9CCE6}
+tr:nth-child(even) td{background:#FBF9FD}
+.scroll{background:#fff;border:1px solid var(--line)}
+/* buttons and markers */
+.btn{background:#382140}
+.btn.gold,.celebrate{background:#FFC72C;color:#382140}
+.steps li::before{background:#FFC72C;color:#382140;font-weight:600}
+.seg button[aria-pressed=true],.seg a[aria-current=page],.btn.ghost[aria-pressed=true]{background:#382140;color:#fff}
+.stat{background:#fff;border:1px solid var(--line);border-left:5px solid var(--gold)}
+.sumgrid .stat:nth-child(2n){border-left-color:#382140}
+/* check-up categories: one color each */
+.cat>header{background:#F4EFF8;color:#382140;border-left:6px solid #382140}
+.cat>header h3{color:#382140;font-family:var(--head);font-weight:600}
+.cat>header small{color:#5F5568}
+#cuCats .cat:nth-child(4n+2)>header{background:var(--sky);border-left-color:#1D4E79}
+#cuCats .cat:nth-child(4n+2)>header h3{color:#1D4E79}
+#cuCats .cat:nth-child(4n+3)>header{background:var(--mint);border-left-color:#1F7A4D}
+#cuCats .cat:nth-child(4n+3)>header h3{color:#1F5C3B}
+#cuCats .cat:nth-child(4n+4)>header{background:var(--cream);border-left-color:#D4A129}
+#cuCats .cat:nth-child(4n+4)>header h3{color:#6B4C00}
+/* timelines: one color per season */
+.tl div{grid-template-columns:112px 1fr;border-left:5px solid #382140;background:#fff}
+.tl b{color:#382140;font-weight:600}
+.tl div[data-t$=S]{border-left-color:#1F7A4D}
+.tl div[data-t$=U]{border-left-color:#D4A129;background:#FFFCF2}
+@media(max-width:480px){.tl div{grid-template-columns:1fr;gap:2px}}
+/* odd / even year key and chips */
+.yrkey{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:4px 0 14px;display:grid;gap:8px}
+.yrkey-h{font:600 17px var(--head);color:#382140;margin:0}
+.yrkey-row{display:flex;flex-wrap:wrap;gap:8px}
+.yrkey .note{margin:0}
+.yr{display:inline-block;border-radius:999px;padding:4px 14px;font:600 15px var(--body);white-space:nowrap}
+.yr.sm{font-size:13px;padding:1px 9px;margin-right:4px}
+.yr.odd{background:#FFC72C;color:#382140}
+.yr.even{background:#382140;color:#fff}
+.yr.every{background:#E3F4EA;color:#1F7A4D}
+.seg .yrs{font-size:12px;opacity:.75;margin-left:4px}
+footer{background:#fff}
+.callout.plan-cta{background:var(--lav);border-color:#E3D8EE;border-left-color:#382140}
+.callout.plan-cta p{margin:0}
+
+</style>
 </head>
 <body>
 <div class="app">
@@ -332,7 +425,7 @@ h3,.card b{font-weight:500}
       <tr><td><strong>Finish Line</strong></td><td>Comprehensive Exit Exam (no credits)</td><td>0</td></tr>
       <tr><td><strong>Total</strong></td><td>30 earned credits.<br><em style="font-size:.88em;color:var(--muted)">MTC 501 and MHL 501 are review courses: if you need them, you take and pay for them, but they earn zero degree credits.</em></td><td><strong>30 earned</strong></td></tr>
     </tbody></table></div>
-    <p class="note" style="margin-top:10px">Review courses still count toward your semester schedule and tuition, so we plan them like any other course. From the <a href="https://catalog.wcupa.edu/graduate/school-of-music/music-education-therapy/music-education-mm/" target="_blank" rel="noopener">2026-27 Graduate Catalog</a>. Your catalog year sets your exact requirements.</p>
+    <p class="note" style="margin-top:10px"><strong>Summers are optional:</strong> every required course runs online in the fall or spring, so you can finish without any WSMI courses. Review courses still count toward your semester schedule and tuition, so we plan them like any other course. From the <a href="https://catalog.wcupa.edu/graduate/school-of-music/music-education-therapy/music-education-mm/" target="_blank" rel="noopener">2026-27 Graduate Catalog</a>. Your catalog year sets your exact requirements.</p>
   </section>
   <p class="note">This Hub holds no student records. Nothing you enter is sent anywhere unless you choose to email it to us.</p>
 </div>
@@ -365,12 +458,15 @@ h3,.card b{font-weight:500}
     <h2>Which Profile Sounds Like You?</h2>
     <div class="seg" role="group" aria-label="Student profile">
       <button type="button" data-p="0" aria-pressed="true">Teaching Full-Time, Anywhere</button>
+      <button type="button" data-p="4" aria-pressed="false">Online Only</button>
       <button type="button" data-p="1" aria-pressed="false">Summers at WSMI</button>
       <button type="button" data-p="2" aria-pressed="false">Full-Time Grad Student</button>
+      <button type="button" data-p="3" aria-pressed="false">Accelerate</button>
     </div>
     <p id="pDesc"></p>
     <div class="tl" id="pTl"></div>
     <p class="note" style="margin-top:10px" id="pEst"></p>
+    <div class="callout plan-cta"><p><strong>Want to go faster or slower?</strong> These are just samples. Tell us how many courses fit each fall, spring and summer, and see exactly when you could finish.</p><p style="margin-top:10px"><a class="btn gold" href="#path">Build My Own Plan</a></p></div>
     <p class="note">Sample plans built from our two-year graduate course rotation and the draft Summer 2027 WSMI schedule. Course offerings can change, and your actual plan depends on your assessment tests, transfer credit, and course availability.</p>
   </section>
   <section class="panel">
@@ -517,6 +613,7 @@ h3,.card b{font-weight:500}
   <section class="panel" id="bp">
     <h2>Build My Plan</h2>
     <p>Answer a few quick questions and we'll place every course in a term when it's actually offered.</p>
+    <div class="yrkey"><p class="yrkey-h">Odd or Even? It's just the year.</p><div class="yrkey-row"><span class="yr odd">Odd = 2027 · 2029 · 2031</span><span class="yr even">Even = 2026 · 2028 · 2030</span></div><p class="note">So Fall 2027 is an Odd Fall, and Spring 2028 is an Even Spring.</p></div>
     <div class="two">
       <div class="field"><label for="bpStart">When do you plan to start?</label><select id="bpStart"></select></div>
       <div class="field"><label for="bpFS">Courses each fall and spring</label><select id="bpFS"><option value="0">None (summers only)</option><option value="1">1 course (3 credits)</option><option value="2">2 courses (6 credits)</option><option value="3">3 courses (9 credits, full-time)</option><option value="4">4 courses (12 credits)</option></select></div>
@@ -534,21 +631,22 @@ h3,.card b{font-weight:500}
   <section class="panel">
     <h2>The Two-Year Rotation</h2>
     <p>Our graduate courses follow a two-year cycle. Pick a term to see what usually runs.</p>
-    <div class="callout" style="margin-bottom:12px"><p><strong>Which is which?</strong> Odd and Even follow the calendar year of the term: <strong>Summer 2027 = Odd Summer</strong>, <strong>Fall 2027 = Odd Fall</strong>, <strong>Spring 2028 = Even Spring</strong>, <strong>Summer 2028 = Even Summer</strong>, <strong>Fall 2028 = Even Fall</strong>, <strong>Spring 2029 = Odd Spring</strong>.</p></div>
+    <div class="yrkey"><p class="yrkey-h">Odd or Even? It's just the year.</p><div class="yrkey-row"><span class="yr odd">Odd = 2027 · 2029 · 2031</span><span class="yr even">Even = 2026 · 2028 · 2030</span></div><p class="note">So Fall 2027 is an Odd Fall, and Spring 2028 is an Even Spring.</p></div>
     <div class="seg" role="group" aria-label="Rotation term" id="rotT"></div>
     <p class="note" id="rotN"></p>
     <div class="scroll"><table class="stack"><thead><tr><th>Course</th><th>Counts Toward</th><th>Format / Time</th></tr></thead><tbody id="rotB"></tbody></table></div>
   </section>
   <section class="panel">
     <h2>Core &amp; Concentration at a Glance</h2>
+    <p class="note">Gold = odd years (2027, 2029). Purple = even years (2026, 2028). Green = every year.</p>
     <div class="scroll"><table class="stack"><thead><tr><th>Course</th><th>Fall</th><th>Spring</th><th>Summer</th></tr></thead><tbody>
-      <tr><td><strong>MUE 500</strong> Research Methods</td><td>Even Fall · online</td><td>·</td><td>Even Summer · online</td></tr>
-      <tr><td><strong>MUE 503</strong> Philosophy of Music Ed.</td><td>·</td><td>Odd Spring · online</td><td>Even Summer · online</td></tr>
-      <tr><td><strong>MUE 510</strong> Current Trends</td><td>Odd Fall · online</td><td>·</td><td>Odd Summer · online</td></tr>
-      <tr><td><strong>MUE 514</strong> Technology for Music Educators</td><td>·</td><td>Even Spring · online live</td><td>Odd Summer · online live</td></tr>
-      <tr><td><strong>MUE 694</strong> Final Project</td><td>Every Fall · online</td><td>Every Spring · online</td><td>Every Summer · online</td></tr>
-      <tr><td><strong>MTC 501</strong> Music Theory Essentials<br><span class="note">Waived with 70%+ on the theory assessment</span></td><td>Every Fall · online</td><td>·</td><td>Odd Summer · online</td></tr>
-      <tr><td><strong>MHL 501</strong> Music History Essentials<br><span class="note">Waived with 70%+ on the history assessment</span></td><td>·</td><td>Every Spring · online</td><td>Even Summer · online</td></tr>
+      <tr><td><strong>MUE 500</strong> Research Methods</td><td><span class="yr even sm">Even Fall</span> · online</td><td>·</td><td><span class="yr even sm">Even Summer</span> · online</td></tr>
+      <tr><td><strong>MUE 503</strong> Philosophy of Music Ed.</td><td>·</td><td><span class="yr odd sm">Odd Spring</span> · online</td><td><span class="yr even sm">Even Summer</span> · online</td></tr>
+      <tr><td><strong>MUE 510</strong> Current Trends</td><td><span class="yr odd sm">Odd Fall</span> · online</td><td>·</td><td><span class="yr odd sm">Odd Summer</span> · online</td></tr>
+      <tr><td><strong>MUE 514</strong> Technology for Music Educators</td><td>·</td><td><span class="yr even sm">Even Spring</span> · online live</td><td><span class="yr odd sm">Odd Summer</span> · online live</td></tr>
+      <tr><td><strong>MUE 694</strong> Final Project</td><td><span class="yr every sm">Every Fall</span> · online</td><td><span class="yr every sm">Every Spring</span> · online</td><td><span class="yr every sm">Every Summer</span> · online</td></tr>
+      <tr><td><strong>MTC 501</strong> Music Theory Essentials<br><span class="note">Waived with 70%+ on the theory assessment</span></td><td><span class="yr every sm">Every Fall</span> · online</td><td>·</td><td><span class="yr odd sm">Odd Summer</span> · online</td></tr>
+      <tr><td><strong>MHL 501</strong> Music History Essentials<br><span class="note">Waived with 70%+ on the history assessment</span></td><td>·</td><td><span class="yr every sm">Every Spring</span> · online</td><td><span class="yr even sm">Even Summer</span> · online</td></tr>
       <tr><td><strong>Theory 502+</strong></td><td>MTC 512, 541, 542, 544, 561 · in person</td><td>MTC 543 online · MTC 517 in person</td><td>MTC 512 · online</td></tr>
       <tr><td><strong>History 502+</strong></td><td>MHL 679 online blended · MHL 522 or 655 in person</td><td>MHL 654 or a topic · online blended</td><td>MHL 520 (Odd) or a grad MHL (Even) · online</td></tr>
     </tbody></table></div>
@@ -561,19 +659,21 @@ h3,.card b{font-weight:500}
       <li><strong>Music history isn't offered every summer.</strong> If it's on your list, plan a fall or spring history course too.</li>
       <li><strong>Theory runs online every fall and spring</strong>, so you don't have to squeeze it into summer.</li>
       <li><strong>Take MTC 501 and MHL 501 before</strong> your 502-level theory and history courses, unless your assessment test waived them.</li>
-      <li><strong>Save MUE 694 for your final semester</strong>, and plan your Comprehensive Exit Exam for the term you finish your coursework.</li>
+      <li><strong>Take the Comprehensive Exit Exam with MUE 694 Final Project.</strong> MUE 694 can run alongside your other courses, so it doesn't need a semester of its own.</li>
+      <li><strong>Summers are optional.</strong> Every required course also runs in the fall or spring, so you can finish without any WSMI courses.</li>
       <li><strong>Teaching full-time?</strong> One online course in the fall and spring, plus one or two summer courses, is a pace many teachers love.</li>
     </ul>
   </section>
   <section class="panel">
     <h2>Sample Plans</h2>
-    <p>Open <a href="#start">Getting Started</a> to see sample plans for teachers at a distance, summer-focused students, and full-time graduate students. Then build your own in <a href="#checkup">My Check-Up</a>.</p>
+    <p>Open <a href="#start">Getting Started</a> to see sample plans for teachers at a distance, summer-focused students, full-time graduate students, students who want to accelerate, and students who want every course online. Then build your own in <a href="#checkup">My Check-Up</a>.</p>
   </section>
 </div>
 
 <!-- SUMMER -->
 <div class="view" id="v-summer" hidden>
   <div><p class="kick">WSMI &amp; Summer</p><h1>Summer Is Where the Magic Happens!</h1><p class="lede">The Wells School Music Institute (WSMI) brings music educators together for online courses and week-long, in-person intensives. Here's where each Summer 2027 course can count.</p></div>
+  <div class="callout ok"><p><strong>Is WSMI required? No!</strong> Every required M.M. course runs online in the fall or spring, so you can finish the degree without any summer or WSMI courses. Summers are a great way to move faster or pick up electives. Most fall and spring electives meet in person on campus, so ask us about online elective options. Want to see a fall-and-spring-only plan? Set <em>Courses each summer</em> to None in <a href="#path">Build My Plan</a>.</p></div>
   <div class="callout"><p><strong>Draft schedule:</strong> Summer 2027 dates below are from our planning draft and may change. The official schedule will be posted on the <a href="https://www.wcupa.edu/music/wsmi.aspx" target="_blank" rel="noopener">WSMI website</a>. Confirm with your advisor how a course counts before you register.</p></div>
   <section class="panel">
     <h2>Summer 2027 Courses for Graduate Students</h2>
@@ -702,7 +802,7 @@ h3,.card b{font-weight:500}
   </section>
   <section class="panel">
     <h2>The Comprehensive Exit Exam</h2>
-    <p>Our faculty write, give, and grade the exam. You'll usually take it in the semester you finish your major coursework, and you apply for it through the Graduate Coordinator by the posted deadline. Talk with Dr. Fowler early in your final year so nothing sneaks up on you!</p>
+    <p>Our faculty write, give, and grade the exam. You take it in the same term as your MUE 694 Final Project, and you apply for it through the Graduate Coordinator by the posted deadline. MUE 694 can run alongside your other courses. Talk with Dr. Fowler early in your final year so nothing sneaks up on you!</p>
   </section>
   <div class="celebrate"><h2>Then We Celebrate!</h2><p>Walk at Commencement, share your Final Project with your colleagues, and stay connected. The RamFam for LIFE!</p></div>
 </div>
@@ -778,11 +878,15 @@ const PROFILES=[
  {d:"You love being on campus in the summer. You build your degree around WSMI: online courses in June and July, plus in-person intensives like Orff, Kodály, MWE 536, the Conducting Symposia, Songwriting, and Modern Music Making, with a lighter load during the school year.",
   t:[["SM27","Odd Summer: MUE 510 (online) · MHL 520 history (online, once MHL 501 is waived) · Orff Level I or Kodály Level I at WSMI"],["F27","Odd Fall: MTC 501 Theory Essentials (online)"],["S28","Even Spring: MUE 514 (online live)"],["SM28","Even Summer: MUE 503 (online) · a WSMI elective week, such as MWE 536 or a Conducting Symposium"],["F28","Even Fall: MUE 500 (online)"],["SM29","Odd Summer: MTC 512 Composition I, a 502+ theory course (online) · a final WSMI elective"],["F29","MUE 694 Final Project · Comprehensive Exit Exam · graduate in December!"]],e:"Estimated time: about 2.5 years. Orff and Kodály levels can count as electives and start a certificate."},
  {d:"You're a recent graduate, or a graduate assistant, studying full-time. You'll mix online and in-person courses on campus and can finish in about a year and a half.",
-  t:[["F27","Odd Fall: MUE 510 · MTC 501 · a 502+ theory course, such as MTC 542 Music Analysis · an in-person elective"],["S28","Even Spring: MUE 514 · MHL 501 · MTC 543 or a history topic · an elective, such as MUS 600"],["SM28","Even Summer: MUE 500 · MUE 503 · a graduate MHL course (online)"],["F28","Even Fall: MUE 694 Final Project · Comprehensive Exit Exam · graduate in December!"]],e:"Estimated time: 4 terms, depending on assessment tests and assistantship duties."}];
+  t:[["F27","Odd Fall: MUE 510 · MTC 501 · a 502+ theory course, such as MTC 542 Music Analysis · an in-person elective"],["S28","Even Spring: MUE 514 · MHL 501 · MTC 543 or a history topic · an elective, such as MUS 600"],["SM28","Even Summer: MUE 500 · MUE 503 · a graduate MHL course (online)"],["F28","Even Fall: MUE 694 Final Project · Comprehensive Exit Exam · graduate in December!"]],e:"Estimated time: 4 terms, depending on assessment tests and assistantship duties."},
+ {d:"You want to finish sooner while you keep teaching. You stack your summers with online courses and two or more WSMI elective weeks, and keep one online course going each fall and spring. This sample assumes you pass both assessment tests.",
+  t:[["SM27","Odd Summer: MUE 510 Current Trends (online) · MUE 514 Technology (online live) · two WSMI elective weeks"],["F27","Odd Fall: MHL 679 Topics in Music History, a 502+ history course (online blended)"],["S28","Even Spring: MTC 543 Pop Music Analysis, a 502+ theory course (online)"],["SM28","Even Summer: MUE 500 Research Methods (online) · MUE 503 Philosophy (online) · one more WSMI elective week"],["F28","MUE 694 Final Project (online) · Comprehensive Exit Exam · graduate in December!"]],e:"Estimated time: about a year and a half (5 terms). Busy summers move you fastest, so plan your time. Course dates and offerings can change."},
+ {d:"You want every course online, with no trips to campus. You take one online course each fall and spring and one or two online courses each summer. This sample assumes you pass both assessment tests.",
+  t:[["SM27","Odd Summer: MUE 510 Current Trends (online) · MUE 514 Technology (online live)"],["F27","Odd Fall: MHL 679 Topics in Music History, a 502+ history course (online blended)"],["S28","Even Spring: MTC 543 Pop Music Analysis, a 502+ theory course (online)"],["SM28","Even Summer: MUE 503 Philosophy (online) · a graduate MHL course for music educators as an elective (online)"],["F28","Even Fall: MUE 500 Research Methods (online)"],["S29","Odd Spring: MHL 654 History of Opera as an elective (online blended)"],["SM29","Odd Summer: one more online elective, such as MUE 530 Inclusive Music Education or MTC 512 Composition I · MUE 694 Final Project (online) · Comprehensive Exit Exam · graduate in August!"]],e:"Estimated time: about 2 years (7 terms). Online blended history courses include Monday evening online sessions. Online summer electives can change from year to year."}];
 function showProfile(i){
   document.querySelectorAll('#v-start .seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p==i));
   const p=PROFILES[i];$('pDesc').textContent=p.d;$('pEst').textContent=p.e;
-  $('pTl').innerHTML=p.t.map(([s,x])=>`<div><b>${s}</b><span>${esc(x)}</span></div>`).join('');
+  $('pTl').innerHTML=p.t.map(([s,x])=>`<div data-t="${termType(s)}"><b>${semLong(s)}</b><span>${esc(x)}</span></div>`).join('');
 }
 document.querySelectorAll('#v-start .seg button').forEach(b=>b.addEventListener('click',()=>showProfile(b.dataset.p)));
 
@@ -795,7 +899,7 @@ const PROGS={
    ["m503","MUE 503 Philosophical Foundations","Online · Odd Spring or Even Summer"],
    ["m510","MUE 510 Current Trends in Music Education","Online · Odd Fall or Odd Summer"],
    ["m514","MUE 514 Technology for Music Educators","Online · Even Spring or Odd Summer"],
-   ["m694","MUE 694 Final Project","Your final semester"]]},
+   ["m694","MUE 694 Final Project","Taken with the Comprehensive Exit Exam · can run alongside other courses"]]},
   {n:"Concentration · Theory & History",w:"6 earned credits, plus review courses if needed",r:[
    ["t501","MTC 501 Music Theory Essentials","Review course (0 earned credits, but taken and paid for). A 70% or higher on the Music Theory assessment test waives it."],
    ["t502","Music Theory course (502 level or higher)","e.g., MTC 512, 541, 542, 543",1],
@@ -806,7 +910,7 @@ const PROGS={
    ["e2","Elective 2","Orff and Kodály levels, symposia, and WSMI courses often fit",1],
    ["e3","Elective 3","Ask us before you register",1]]},
   {n:"Finish Line",w:"Needed to graduate",r:[
-   ["exam","Comprehensive Exit Exam","Apply through the Graduate Coordinator"],
+   ["exam","Comprehensive Exit Exam","Taken with MUE 694 · apply through the Graduate Coordinator"],
    ["grad","Apply to graduate in RamPortal","Feb 1 (May) · Jun 1 (Aug) · Oct 1 (Dec)"]]}]},
  orff:{n:"Orff-Schulwerk Certificate",tip:"<strong>Orff levels run in person at WSMI each June.</strong> Plan one level per summer, in order. Already took a level elsewhere? Mark it and tell us in your note.",cats:[
   {n:"Level I",w:"4 credits · Summer 1",r:[["o570","MUE 570 Level I Basic Musicianship","2 credits"],["o571","MUE 571 Level I Recorder","1 credit"],["o572","MUE 572 Level I Movement","1 credit"]]},
@@ -880,9 +984,9 @@ function flags(){
   const last=planned.length?Math.max(...planned.map(([id])=>semIdx(R[id].w))):-1;
   if(st.p==='mm'){
     const p694=when('m694');
-    if(p694>=0&&p694<98&&planned.some(([id])=>id!=='m694'&&id!=='exam'&&id!=='grad'&&semIdx(R[id].w)>p694))f.push('MUE 694 Final Project works best in your final semester. Some courses are planned after it.');
+    if(p694>=0&&p694<98&&planned.some(([id])=>id!=='m694'&&id!=='exam'&&id!=='grad'&&semIdx(R[id].w)>p694))f.push('Some courses are planned after MUE 694 Final Project. MUE 694 can run alongside your other courses, so it usually goes in your last term.');
     [['t501','t502','theory'],['h501','h502','history']].forEach(([a,b,w])=>{const x=when(a),y=when(b);if(y>=0&&y<98&&x>=y&&x!==99)f.push(`Plan ${nameOf(a)} before your 502-level ${w} course.`);if(y>=0&&y<98&&x===99)f.push(`Mark ${nameOf(a)} (or Waived, if you passed the ${w} assessment), since it comes before your 502-level ${w} course.`)});
-    const ex=when('exam');if(ex>=0&&ex<98&&last>ex)f.push('Plan the Comprehensive Exit Exam for the semester you finish your coursework.');
+    const ex=when('exam');if(ex>=0&&ex<98&&p694>=0&&p694<98&&ex!==p694)f.push('Take the Comprehensive Exit Exam in the same term as MUE 694 Final Project.');
     const sum={};planned.forEach(([id])=>{const w=R[id].w;if(/^SM/.test(w)&&!/^e/.test(id))sum[w]=(sum[w]||0)+1});
     Object.entries(sum).forEach(([w,n])=>{if(n>=3)f.push(`${semLong(w)} has ${n} courses. Plenty of our students have done three in a summer and loved it, but it's a challenge with condensed sessions, so plan your time. Course dates and offerings are subject to change.`)});
     if(R.m500?.s==='plan'&&/^SM/.test(R.m500.w||''))f.push('Tip: many students find MUE 500 easier in a 15-week fall term than in the 5-week summer session.');
@@ -953,7 +1057,7 @@ const ROT=[
 const curTerm=()=>{const d=new Date(),y=d.getFullYear(),m=d.getMonth();const t=m<4?'Spring':m<7?'Summer':'Fall';return (y%2?'Odd ':'Even ')+t};
 let rotI=Math.max(0,ROT.findIndex(r=>r[0]===curTerm()));
 function drawRot(){
-  $('rotT').innerHTML=ROT.map((r,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===rotI}">${r[0]}</button>`).join('');
+  $('rotT').innerHTML=ROT.map((r,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===rotI}">${r[0]} <small class="yrs">${esc(r[1].replace(/(Fall|Spring|Summer) /g,''))}</small></button>`).join('');
   const r=ROT[rotI];
   $('rotN').textContent=r[0]+': '+r[1];
   $('rotB').innerHTML=r[2].map(([c,a,f])=>`<tr><td><strong>${esc(c)}</strong></td><td><span class="tag ${a}">${RC[a]}</span></td><td>${esc(f)}</td></tr>`).join('');
@@ -999,7 +1103,7 @@ function drawPlan(){
   if(err){$('bpTl').innerHTML='';$('bpGat').innerHTML='';$('bpStats').innerHTML='';$('bpFlags').innerHTML=`<div class="flag w">${esc(err)}</div>`;return}
   const last=out[out.length-1][0],cr=out.reduce((a,[,p])=>a+p.filter(x=>!/501$/.test(x)).length*3,0)+3*(+bp.x||0),rv=out.reduce((a,[,p])=>a+p.filter(x=>/501$/.test(x)).length,0);
   $('bpStats').innerHTML=[[semLong(last),'Graduate in'],[out.length,'Terms'],[cr,'Earned credits'],[rv,'Review courses (0 credit)']].map(([n,l])=>`<div class="stat"><b style="font-size:22px">${esc(n)}</b><span>${l}</span></div>`).join('');
-  $('bpTl').innerHTML=out.map(([s,p])=>`<div><b>${s}</b><span><strong>${TTN[termType(s)]}:</strong> ${p.map(id=>esc(label(id,s))).join(' · ')}${p.includes('m694')?' · Comprehensive Exit Exam · graduate!':''}</span></div>`).join('');
+  $('bpTl').innerHTML=out.map(([s,p])=>`<div data-t="${termType(s)}"><b>${semLong(s)}</b><span><span class="yr ${termType(s)[0]==='O'?'odd':'even'} sm">${TTN[termType(s)]}</span> ${p.map(id=>esc(label(id,s))).join(' · ')}${p.includes('m694')?' · Comprehensive Exit Exam · graduate!':''}</span></div>`).join('');
   const f=[];
   out.forEach(([s,p])=>{const n=p.filter(x=>!/^e/.test(x)).length;
     if(p.includes('m500')&&/^SM/.test(s))f.push(`Tip: MUE 500 lands in ${semLong(s)}. Many students prefer it in a 15-week fall term.`);
@@ -1062,7 +1166,7 @@ function drawWS(){
 $('wsF').addEventListener('click',e=>{const b=e.target.closest('button');if(b){wsC=b.dataset.c;drawWS()}});
 
 /* ---------- finish line ---------- */
-const FA=[["g0","Check DegreeWorks with your advisor: what's left?"],["g1","Pick your Final Project topic and faculty mentor"],["g2","Confirm your electives count"],["g3","Talk with Dr. Fowler about the Comprehensive Exit Exam timeline"],["g4","Register for MUE 694 in your final semester"]];
+const FA=[["g0","Check DegreeWorks with your advisor: what's left?"],["g1","Pick your Final Project topic and faculty mentor"],["g2","Confirm your electives count"],["g3","Talk with Dr. Fowler about the Comprehensive Exit Exam timeline"],["g4","Register for MUE 694 (it can run alongside your other courses) and plan your Exit Exam for the same term"]];
 const FB=[["g5","Apply to graduate in RamPortal (Feb 1 · Jun 1 · Oct 1)"],["g6","Apply for the Comprehensive Exit Exam by the deadline"],["g7","Complete your MUE 694 Final Project"],["g8","Pass the Comprehensive Exit Exam"],["g9","3.0 cumulative GPA"],["g10","RSVP for Commencement and celebrate!"]];
 const FK='gradhub-finish-v1';let fin={};try{fin=JSON.parse(localStorage.getItem(FK)||'{}')||{}}catch(e){fin={}}
 const drawFin=(el,a)=>{$(el).innerHTML=a.map(([id,t])=>`<li><input type="checkbox" id="${id}"${fin[id]?' checked':''}><label for="${id}">${esc(t)}</label></li>`).join('')};
