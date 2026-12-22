@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>RamBand website</title>
+<meta name="claude:search" content="A photo-rich website for a university marching band, with pages for the band's history and videos, how to join and audition, a member handbook and syllabus, alumni, a filterable season calendar and contacts. Deep purple and gold, with full-width performance photos, icon cards and a sticky top menu. Also a band handbook, recruiting site or member portal.">
+<meta name="description" content="West Chester University INCOMPARABLE Golden Rams Marching Band: history, auditions, member handbook, alumni and the 2027 calendar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700&family=Carlito:ital,wght@0,400;0,700;1,400&display=swap">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#home" aria-label="RamBand home">
+      <img src="img/logo-wordmark-reverse.png" alt="INCOMPARABLE">
+      <span>West Chester University<br>Golden Rams Marching Band</span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false"><i data-i="menu"></i></button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="#about"><i data-i="history"></i>About</a>
+      <a href="#join"><i data-i="star"></i>Join</a>
+      <a href="#members"><i data-i="users"></i>Members</a>
+      <a href="#alumni"><i data-i="graduation-cap"></i>Alumni</a>
+      <a href="#calendar"><i data-i="calendar-days"></i>Calendar</a>
+      <a href="#contact"><i data-i="mail"></i>Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- ================= HOME ================= -->
+<section class="view" id="v-home" data-view="home">
+  <div class="hero">
+    <div class="ph"><img src="img/hero-boa.jpg" alt="The RamBand performs its 2026 show on a red, white and blue field at the Bands of America Grand National Championships in Lucas Oil Stadium"></div>
+    <div class="wrap">
+      <h1 class="wm-h"><img class="wm" src="img/logo-wordmark-reverse.png" alt="West Chester University INCOMPARABLE Golden Rams Marching Band"></h1>
+      <p>A marching band since 1930 and a band program since 1889. About 350 musicians and performers from over 60 majors, one RamFam, and our centennial in 2030 just ahead. We'd love to have you with us.</p>
+      <div class="btns">
+        <a class="btn gold" href="#join"><i data-i="star"></i>Join the RamFam</a>
+        <a class="btn line" href="#calendar"><i data-i="calendar-days"></i>2027 Calendar</a>
+      </div>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>1930</b><span>Marching band founded</span></div>
+    <div class="stat"><b>~350</b><span>Members in 2026</span></div>
+    <div class="stat"><b>60+</b><span>Academic majors</span></div>
+    <div class="stat"><b>3×</b><span>Grand Nationals featured exhibition</span></div>
+    <div class="stat stat-logo"><img src="img/logo-sudler-2019.png" alt="2019 Sudler Trophy recipient"><span>First in NCAA Division II</span></div>
+  </div>
+
+  <div class="band">
+    <div class="wrap">
+      <div id="nextHome"></div>
+    </div>
+  </div>
+
+  <div class="band soft">
+    <div class="wrap">
+      <div class="sec-head"><p class="kicker">Find your way</p><h2>Where are you in the journey?</h2></div>
+      <div class="grid">
+        <a class="door" href="#join"><img src="img/trumpets.jpg" alt="Trumpet line in plumed shakos playing under the lights" style="object-position:62% 40%"><div><h3><i data-i="star"></i>Prospective members</h3><p>Auditions, key dates and how to join.</p></div></a>
+        <a class="door" href="#members"><img src="img/gameday/roar.jpg" alt="A RamBand member with Ram claws up on game day" style="object-position:50% 30%"><div><h3><i data-i="users"></i>Current members</h3><p>Handbook, training camp and syllabus.</p></div></a>
+        <a class="door" href="#alumni"><img src="img/hug.jpg" alt="A member in uniform shares a hug with family in the stands" style="object-position:55% 40%"><div><h3><i data-i="graduation-cap"></i>Alumni and families</h3><p>Stay connected and come home.</p></div></a>
+        <a class="door" href="#about"><img src="img/history/1969-band-3.jpg" alt="The 1969 Golden Rams Marching Band in plumed shakos" style="object-position:50% 40%"><div><h3><i data-i="history"></i>Our story</h3><p>From the 1889 Normal Band to the Rose Parade.</p></div></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="band deep">
+    <div class="wrap">
+      <div class="sec-head"><p class="kicker">The RamBand Way</p><h2>We perform with PRIDE</h2><p class="lede">Five core values guide every rehearsal, every rep and every performance.</p></div>
+      <div class="pride" id="prideHome"></div>
+    </div>
+  </div>
+
+  <div class="band cent">
+    <div class="wrap" id="centHome"></div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="view" id="v-about" data-view="about" hidden>
+  <div class="banner"><img src="img/banner-about.jpg" alt="" style="object-position:50% 40%"><div class="wrap"><p class="kicker">About the RamBand</p><h1>Nearly 100 Years of INCOMPARABLE</h1><p>The largest student organization at West Chester University, and one of the most honored college marching bands in the country.</p></div></div>
+
+  <div class="band">
+    <div class="wrap split">
+      <div>
+        <p class="kicker">Who we are</p>
+        <h2>A band, a family, a classroom</h2>
+        <p class="lede">Membership in the RamBand means forming lasting friendships, enjoying once-in-a-lifetime performances, and growing as a person well beyond the football field.</p>
+        <p>We engage our community at local parades, entertain crowds at WCU football games, and put our talents on display at regional and national festivals in front of thousands of students, educators and fans of the marching arts. While the size and scope of each event change week to week, our goal stays the same: inspiring audiences through INCOMPARABLE performance standards.</p>
+        <p>Our members come from more than 60 majors. Music majors march beside nursing, business, education and science students, and everyone carries the same 130-year tradition.</p>
+      </div>
+      <div class="pic wide"><img src="img/directors.jpg" alt="Dr. Yozviak, Dr. Gumble and Dr. Morrison with Ram horns up on the home field" style="object-position:50% 35%"></div>
+    </div>
+    <div class="wrap">
+      <div class="note">
+        <p class="kicker">A note from our directors</p>
+        <p>Welcome to the RamFam! Every season we get to watch something remarkable happen: musicians and performers from more than 60 majors come together and become one band and one family. We are proud of the shows we put on the field, and we are even prouder of the people who march in them.</p>
+        <p>Here you will find a place to grow as a musician and as a leader, a team that has your back, and friends for life. Whether you are joining us for the first time, coming home as an alum or cheering from the stands, thank you for being part of our story. We can't wait to make music with you. Go Rams!</p>
+        <div class="sigs">
+          <div><b>Dr. Adam Gumble</b><small>Director of Athletic Bands</small></div>
+          <div><b>Dr. Hannah Morrison</b><small>Associate Director of Bands</small></div>
+          <div><b>Dr. Andrew Yozviak</b><small>Director of Bands</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band soft">
+    <div class="wrap">
+      <div class="sec-head"><p class="kicker">Our history</p><h2>From the Normal Band to our 2030 centennial</h2><p class="lede">Pick an era, or see the whole story. Tap any photo to see it larger.</p></div>
+      <div class="era" id="eraBtns"></div>
+      <ol class="tl" id="timeline"></ol>
+      <p class="credit">Sources: our 2019 Sudler Trophy application, our 2020 Rose Parade application, the WCU Marching Band History page and WCU news releases (2019, 2022, 2026).</p>
+    </div>
+  </div>
+
+  <div class="band deep rose">
+    <div class="wrap">
+      <div class="sec-head"><p class="kicker">Photo highlights</p><h2 id="galTitle">The road to Pasadena</h2><p class="lede" id="galLede"></p></div>
+      <div class="era" id="galTabs"></div>
+      <div class="mosaic" id="rose"></div>
+    </div>
+  </div>
+
+  <div class="band cent">
+    <div class="wrap" id="centAbout"></div>
+  </div>
+
+  <div class="band deep">
+    <div class="wrap">
+      <div class="sec-head"><p class="kicker">Watch</p><h2>See us in action</h2><p class="lede">Every video opens on YouTube.</p></div>
+      <div class="vids" id="vids"></div>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap">
+      <div class="sec-head"><p class="kicker">Directors through the years</p><h2>The people who built the tradition</h2></div>
+      <div class="staff" id="legacy"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= JOIN ================= -->
+<section class="view" id="v-join" data-view="join" hidden>
+  <div class="banner"><img src="img/banner-join.jpg" alt="" style="object-position:65% 35%"><div class="wrap"><p class="kicker">Prospective members</p><h1>Join the RamFam</h1><p>Every major is welcome. If you play a wind instrument, percussion, or want to spin with the color guard, there is a place for you here.</p><div class="btns" style="margin-top:22px"><a class="btn gold" aria-disabled="true" role="link"><i data-i="clipboard-check"></i>Membership form opens March 4</a><a class="btn line" href="#calendar"><i data-i="calendar-days"></i>Key dates</a></div></div></div>
+
+  <div class="band">
+    <div class="wrap">
+      <div class="sec-head"><p class="kicker">Four steps</p><h2>How to join for 2027</h2></div>
+      <ol class="steps">
+        <li><h3>Membership form</h3><p class="when">Opens Thu, March 4</p><p>Complete the 2027 Membership Form so we know you are coming. The link goes live here on March 4.</p></li>
+        <li><h3>Audition</h3><p class="when">Due Sat, May 15</p><p>Winds, battery and front ensemble submit audition materials by May 15. Color guard auditions are in person. <span class="tbd">Guard date TBD</span></p></li>
+        <li><h3>Orientation camp</h3><p class="when">Sun, June 6 or June 27</p><p>Expected for new wind members, student leaders and all percussion. Meet your section and start learning the music.</p></li>
+        <li><h3>Training camp</h3><p class="when">Aug 13 to Aug 21</p><p>Leadership, guard and percussion move in Fri, Aug 13. Winds move in Sat, Aug 14. Preview show for friends and family Sat, Aug 21.</p></li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="band soft">
+    <div class="wrap">
+      <div class="sec-head"><p class="kicker">Auditions</p><h2>Find your section</h2><p class="lede">Every audition is due by Saturday, May 15, 2027 unless noted.</p></div>
+      <div class="grid">
+        <div class="card"><img class="cimg" src="img/hornline-night.jpg" alt="The wind line plays under the lights" style="object-position:40% 50%"><h3><i data-i="music"></i>Winds</h3><p>Woodwinds, brass and mellophones. Submit your recording through the 2027 Musician Audition Submission Form.</p><p class="when"><b>Due:</b> Sat, May 15</p></div>
+        <div class="card"><img class="cimg" src="img/snare.jpg" alt="A snare drummer performs in uniform" style="object-position:55% 40%"><h3><i data-i="drum"></i>Battery</h3><p>Snare, tenors, bass and cymbals. Battery materials and video guidelines are in the audition packet.</p><p><b>Due:</b> Sat, May 15</p></div>
+        <div class="card"><img class="cimg" src="img/sugar/marimba.jpg" alt="The front ensemble under the lights" style="object-position:50% 40%"><h3><i data-i="sparkles"></i>Front ensemble</h3><p>Keyboards, auxiliary percussion and electronics. <span class="tbd">Results date TBD</span></p><p><b>Due:</b> Sat, May 15</p></div>
+        <div class="card"><img class="cimg" src="img/guard-gold.jpg" alt="The color guard spins purple and gold flags" style="object-position:50% 60%"><h3><i data-i="flag"></i>Color guard</h3><p>Flag, rifle, sabre and dance. Auditions are held in person on campus.</p><p><span class="tbd">2027 date TBD</span></p></div>
+      </div>
+      <div class="btns" style="margin-top:22px"><a class="btn" href="https://docs.google.com/document/d/14SUZwryJJohpw1InW0awLitAbmtPs_Xn6FAjMUHT3wE/edit?usp=sharing"><i data-i="book-open"></i>Audition information</a></div>
+      <p class="credit">The audition information link opens our current packet. The 2027 packet replaces it once it is published.</p>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap split">
+      <div class="pic"><img src="img/sabre.jpg" alt="A color guard member performs with a sabre" style="object-position:60% 50%"></div>
+      <div>
+        <p class="kicker">Questions from students and families</p>
+        <h2>Frequently asked</h2>
+        <div class="faq">
+          <details><summary>Do I have to be a music major?</summary><p>No. Our members come from more than 60 majors across campus. Music majors and non-majors march side by side.</p></details>
+          <details><summary>Is the RamBand a class?</summary><p>Yes. Marching Band is a credit-bearing course (ENS 311). Your grade comes from individual and ensemble performance responsibilities and off-field responsibilities.</p></details>
+          <details><summary>When does the band rehearse?</summary><p>Fall rehearsals are Monday, Wednesday and Friday, 3:15 to 5:15 PM.</p></details>
+          <details><summary>Do I need my own instrument?</summary><p>We provide instruments for members of the mellophone, baritone, tuba and percussion sections. Members of all other sections bring their own instrument. Reach out if you have a question about a specific instrument.</p></details>
+          <details><summary>Are there fees involved?</summary><p>Fees are set season by season. Typically, members take part in a $250 Fair Share Fundraiser that covers costs associated with uniforms, equipment and transportation. Bigger trips carry a larger Fair Share target. Color guard members pay a uniform fee, and they keep their uniform!</p></details>
+          <details><summary>What does training camp cost?</summary><p>At check-in, members receive their uniform shirt, hat, lanyard and a meal card for Commons Dining Hall through Wednesday. Matte black Dinkle marching shoes are $45 if you need them.</p></details>
+          <details><summary>Can my family see me perform?</summary><p>Absolutely. Families can join the 33rd annual Friends and Family Band on Saturday, August 21, and catch us at home games all fall.</p></details>
+          <details><summary>Can I visit first?</summary><p>Yes. WCU Accepted Student Days are Saturday, March 20 and Saturday, April 17, 2027, and we'd love to meet you. Email us to plan a visit.</p></details>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MEMBERS ================= -->
+<section class="view" id="v-members" data-view="members" hidden>
+  <div class="banner"><img src="img/banner-members.jpg" alt="" style="object-position:50% 40%"><div class="wrap"><p class="kicker">Current members</p><h1>2027 Member Handbook</h1><p>Everything you need for the season in one place. Vets, your roles grow with experience. New members, the nerves give way to belonging fast. Teamwork makes the dream work!</p></div></div>
+  <div class="band" id="m-org">
+    <div class="wrap">
+      <div class="sec-head"><p class="kicker">How this handbook is organized</p><h2>Built on TRUST, defined by PRIDE, lived through our <span class="incab"><span>INCOMPAR</span><span>ABILITIES</span></span></h2><p class="lede">Everything we do as the RamBand grows from one foundation, one set of values and four abilities we carry every day. Tap one to jump there.</p></div>
+      <div class="abil org">
+        <a href="#m-found"><span class="chap-n">1</span><h3><i data-i="landmark"></i>Our Foundation</h3><p><b>TRUST:</b> Teaching, Relationships, Unity, Systems, Tradition. How the RamBand is built and led.</p></a>
+        <a href="#m-way"><span class="chap-n">2</span><h3><i data-i="heart"></i>Our Values</h3><p><b>PRIDE:</b> Professional, Respectful, Inspiring, Dedicated, Excellent. Who we are.</p></a>
+        <a href="#m-abilities"><span class="chap-n">3</span><h3><i data-i="award"></i>Our Abilities</h3><p><b>RAMS:</b> Responsibility, Availability, Malleability, Sustainability. What we do every day.</p></a>
+      </div>
+      <p class="credit">Draft for the 2027 season. Dates and details may change.</p>
+    </div>
+  </div>
+
+  <div class="band soft found" id="m-found">
+    <div class="wrap">
+      <div class="sec-head"><p class="kicker">1 · Our Foundation</p><h2>Built on TRUST</h2><p class="lede">Five pillars hold up everything we build together.</p></div>
+      <div class="pillars five">
+        <div><i class="pl">T</i><b>Teaching</b><span>We are all teachers and we are all students. We learn from each other, and we work together.</span></div>
+        <div><i class="pl">R</i><b>Relationships</b><span>Organizations are networks of relationships, built through conversation, ownership and understanding.</span></div>
+        <div><i class="pl">U</i><b>Unity</b><span>We are better as one. Everyone matters, and different doesn't mean wrong.</span></div>
+        <div><i class="pl">S</i><b>Systems</b><span>We don't rise to our goals, we fall to our systems.</span></div>
+        <div><i class="pl">T</i><b>Tradition</b><span>Our tradition is being non-traditional: INspiring, INnovative, INCOMPARABLE.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band deep way" id="m-way">
+    <div class="wrap">
+      <div class="sec-head"><p class="kicker">2 · Our Values</p><h2>Defined by PRIDE</h2><p class="lede" style="color:#efe6f4">The RamBand Way. Five values we bring to every rehearsal, every performance and every person.</p></div>
+      <div class="pride" id="prideMembers"></div>
+    </div>
+  </div>
+
+  <div class="band gwash" id="m-abilities">
+    <div class="wrap">
+      <div class="sec-head"><p class="kicker">3 · Our <span class="incab"><span>INCOMPAR</span><span>ABILITIES</span></span></p><h2>Lived through our <span class="incab"><span>INCOMPAR</span><span>ABILITIES</span></span></h2><p class="lede">Four abilities carry every RamBand member through the season, and together they spell <b style="color:var(--accent)">RAMS</b>. The rest of this handbook falls under one of them.</p></div>
+      <div class="abil">
+        <a href="#m-resp"><span class="chap-n">R</span><h3><i data-i="shield-check"></i>Responsibility</h3><p>Own your part. Know your music, your spot, your equipment and our policies, and take care of everything entrusted to you.</p></a>
+        <a href="#m-avail"><span class="chap-n">A</span><h3><i data-i="clock"></i>Availability</h3><p>Be present and reachable. Show up on time, every time, and stay connected so the band can count on you.</p></a>
+        <a href="#m-flex"><span class="chap-n">M</span><h3><i data-i="sparkles"></i>Malleability</h3><p>Stay flexible. Schedules shift, drill changes and roles grow, and we meet every change with a positive attitude.</p></a>
+        <a href="#m-sust"><span class="chap-n">S</span><h3><i data-i="hand-heart"></i>Sustainability</h3><p>Take care of yourself and each other, so you can give your best all season long and for years to come.</p></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="band chap" id="m-resp">
+    <div class="wrap"><div class="chap-in"><span class="chap-n">R</span><div><p class="kicker"><span class="incab"><span>INCOMPAR</span><span>ABILITIES</span></span></p><h2>Responsibility</h2><p class="lede">Own your part. Know your music, your spot, your equipment and our policies, and take care of everything entrusted to you.</p></div></div></div>
+  </div>
+
+  <div class="band soft" id="m-ready">
+    <div class="wrap">
+      <div class="sec-head"><p class="kicker">Preparation</p><h2>Your to-do list</h2><p class="lede">Check items off as you go. Your checkmarks stay in this browser.</p></div>
+      <div class="split" style="align-items:start">
+        <div><h3>March to June</h3><div class="prog"><i id="p1"></i></div><ul class="todo" id="todo1"></ul></div>
+        <div><h3>July and August</h3><div class="prog"><i id="p2"></i></div><ul class="todo" id="todo2"></ul></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap">
+      <div class="grid">
+        <div class="card"><h3><i data-i="calendar-days"></i>Orientation camps</h3><p><b>Sun, June 6 and Sun, June 27, 2027</b></p><p>Expected for all new wind members, student leaders and all percussionists. Encouraged for returning winds.</p><table class="sched" id="orient"></table></div>
+        <div class="card"><h3><i data-i="footprints"></i>Dinkles</h3><p>Winds and percussion wear matte black Dinkle Vanguards. Order through our shoe form for $45; payment at pick-up (cash, or check to "WCU Foundation").</p><p><b>Order by:</b> Aug 15 <span class="tbd">Date to confirm</span></p></div>
+        <div class="card"><h3><i data-i="shirt"></i>Uniform fittings</h3><p>Size yourself in the G2 Performance app. Tuck in your shirt, wear fitted clothes, remove shoes, and enter your correct height. Log-in details come through GroupSpot.</p><p><b>Size by:</b> Aug 12 <span class="tbd">Date to confirm</span></p></div>
+        <div class="card"><h3><i data-i="message-square"></i>GroupSpot</h3><p>Our main communication app. Add your photo, instrument and graduating class, and join your section chat. Your section captain can help.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band soft">
+    <div class="wrap split" style="align-items:start">
+      <div>
+        <p class="kicker">Our responsibilities</p>
+        <h2>To ourselves, our school, each other</h2>
+        <p><b>To yourself.</b> You have the primary responsibility for developing your own abilities. What you put in is what you get out, and the directors are always available for guidance and encouragement.</p>
+        <p><b>To the school.</b> West Chester University gives us resources and support, and we give back the best possible service to our community.</p>
+        <p><b>To each other.</b> We always do what is best for the welfare of all of us. The word "band" means we are banded together.</p>
+        <p class="credit">Any member who brings discredit to the organization, in band, in class, on a trip or online, may lose privileges or, in severe cases, membership.</p>
+      </div>
+      <div class="pic"><img src="img/dms-linc.jpg" alt="Our drum majors with Dr. Gumble at Lincoln Financial Field" style="object-position:50% 35%"></div>
+    </div>
+  </div>
+
+  <div class="band" id="m-uniform">
+    <div class="wrap split">
+      <div>
+        <p class="kicker">Uniform</p>
+        <h2>Full uniform, every time</h2>
+        <ul>
+          <li>Black Dinkle marching shoes, matte finish</li><li>Black socks</li><li>Marching band pants</li><li>Uniform undershirt (issued at camp)</li><li>Jacket, jacket skirt and gauntlets</li><li>White gloves</li><li>Shako and plume</li><li>Hair above the collar or up under the shako</li>
+        </ul>
+        <p>Uniforms are issued at training camp, where you review and sign the Uniform Code of Conduct. Damaged or lost parts carry repair or replacement fees.</p>
+      </div>
+      <div class="pic"><img src="img/gameday/snare.jpg" alt="A snare drummer in the full RamBand uniform on the home field" style="object-position:50% 30%"></div>
+    </div>
+  </div>
+
+  <div class="band soft" id="m-syllabus">
+    <div class="wrap">
+      <div class="sec-head"><p class="kicker">ENS 311-01 and ENS 311-02</p><h2>Course syllabus</h2><p class="lede">"Through the arts, and especially the divine art of music, can man's highest aspirations ... restore his soul." Howard Hanson</p></div>
+      <div class="split" style="align-items:start">
+        <div>
+          <h3 style="margin-bottom:10px">How grades work</h3>
+          <div class="grade">
+            <div><span>Individual (Level 1) musical and visual responsibilities</span><b>40%</b><span class="bar"><i style="width:40%"></i></span></div>
+            <div><span>Ensemble (Level 2) musical and visual responsibilities</span><b>40%</b><span class="bar"><i style="width:40%"></i></span></div>
+            <div><span>Off-field responsibilities</span><b>20%</b><span class="bar"><i style="width:20%"></i></span></div>
+          </div>
+          <p style="margin-top:14px">Consistent effort and a growth mindset most often lead to the best results in this course.</p>
+        </div>
+        <div>
+          <h3 style="margin-bottom:10px">What we study</h3>
+          <ul><li>Individual and ensemble performance techniques</li><li>Rehearsal structure and procedures</li><li>Performance programming: field shows, parades and special events</li><li>Performance practice across styles, genres and time periods</li><li>Intra- and interpersonal development</li></ul>
+          <p>Outcomes include teamwork, critical thinking, goal setting, self-discipline and the sheer joy of performance.</p>
+        </div>
+      </div>
+      <div style="margin-top:20px">
+        <details class="acc"><summary><i data-i="scroll-text"></i>Marching Band Constitution</summary><div><p>The syllabus and the Constitution are our governing documents. Please read the <a href="https://docs.google.com/document/d/12ZrGwaTIpFPf2MvSyox1OWL8h4CnKnL77NRNRLAlmik/edit?usp=sharing">Marching Band Constitution</a>.</p></div></details>
+        <details class="acc"><summary><i data-i="shield-check"></i>Anti-hazing</summary><div><p>West Chester University strictly prohibits hazing, based on Pennsylvania State Law (Act 175). Willingness to participate never makes hazing acceptable. Review the <a href="https://www.wcupa.edu/_services/STU/studentLeadershipInvolvement/hazingPrevention.aspx">WCU Anti-Hazing website</a>; the compliance form is completed at training camp check-in.</p></div></details>
+        <details class="acc"><summary><i data-i="heart"></i>Diversity and belonging</summary><div><p>Everyone in our rehearsal space should feel safe. In line with WCU's mission, acts of insensitivity or discrimination are not tolerated. Our directors are trained allies, and we are here to talk.</p></div></details>
+        <details class="acc"><summary><i data-i="badge-check"></i>Accommodations and academic integrity</summary><div><p>If you have an accommodation letter, share it with us as early as possible so we can support you. Accommodations cannot be applied retroactively. Contact the Office of Services for Students with Disabilities at 610-436-2564 or ossd@wcupa.edu. All members follow the university's academic integrity standards.</p></div></details>
+        <details class="acc"><summary><i data-i="triangle-alert"></i>Reporting and emergency preparedness</summary><div><p>Faculty are required to report incidents of sexual violence to the university's Title IX Coordinator. Sign up for WCU ALERT for emergency text messages. To report an emergency, call Public Safety at 610-436-3311.</p></div></details>
+      </div>
+    </div>
+  </div>
+
+  <div class="band chap" id="m-avail">
+    <div class="wrap"><div class="chap-in"><span class="chap-n">A</span><div><p class="kicker"><span class="incab"><span>INCOMPAR</span><span>ABILITIES</span></span></p><h2>Availability</h2><p class="lede">Be present and reachable. Show up on time, every time, and stay connected so the band can count on you.</p></div></div></div>
+  </div>
+
+  <div class="band soft" id="m-attend">
+    <div class="wrap">
+      <div class="sec-head"><p class="kicker">Attendance</p><h2>Perfect attendance is the norm</h2><p class="lede">Attendance at all rehearsals, sectionals and performances is a course expectation, because ensemble skills can only be built together.</p></div>
+      <ol class="absence">
+        <li><b>Step 1 · Form</b>Complete the <a href="https://forms.gle/zCEQYiz1d74DfDSn9">Absence Request Form</a> in advance.</li>
+        <li><b>Step 2 · Email</b>Winds email Dr. Morrison. Guard, drumline and front ensemble email your caption director and copy Dr. Morrison.</li>
+        <li><b>Step 3 · Response</b>Within 7 to 10 days, Dr. Morrison lets you know whether the absence is excused.</li>
+      </ol>
+      <details class="acc" style="margin-top:16px"><summary><i data-i="info"></i>Who to email, by section</summary><div><table class="res" id="absenceTo"></table></div></details>
+      <details class="acc"><summary><i data-i="circle-check"></i>Excused and unexcused absences</summary><div>
+        <p><b>May be excused</b> (case by case, with documentation): illness (email before rehearsal), emergencies, weddings approved 30 days ahead, funerals or religious observance, drum corps or winter activities listed on the schedule, and university-sanctioned events.</p>
+        <p><b>Not valid reasons:</b> forgetting, personal activities (vacations, parties, concerts), unlisted drum corps or winter activities, jobs and homework.</p>
+        <p>Excessive absences, excused or not, may lower the final grade or lead to withdrawal from the ensemble. Playoff conflicts for drum corps, indoor or PASIC require a meeting with Dr. Morrison and proof of registration and airfare.</p>
+      </div></details>
+    </div>
+  </div>
+
+  <div class="band" id="m-links">
+    <div class="wrap">
+      <div class="sec-head"><p class="kicker">Important links</p><h2>Apps and resources</h2><p class="lede">Download GroupSpot, UDBapp Pro and Google Drive. Musicians also need Beam and G2 Performance. Hold off on UDB and Beam until training camp.</p></div>
+      <div class="links" id="mlinks"></div>
+      <p class="credit">Pregame Opener, ABC Rams fight song and all pregame music must be memorized by training camp.</p>
+    </div>
+  </div>
+
+  <div class="band chap" id="m-flex">
+    <div class="wrap"><div class="chap-in"><span class="chap-n">M</span><div><p class="kicker"><span class="incab"><span>INCOMPAR</span><span>ABILITIES</span></span> · Flexibility</p><h2>Malleability</h2><p class="lede">Stay flexible. Schedules shift, drill changes and roles grow, and we meet every change with a positive attitude.</p></div></div></div>
+  </div>
+
+  <div class="band" id="m-camp">
+    <div class="wrap">
+      <div class="split" style="margin-bottom:24px"><div class="sec-head" style="margin:0"><p class="kicker">August 13 to 21</p><h2>Training camp, day by day</h2><p class="lede">Pick a day. Detailed daily schedules and spirit days are shared in August.</p></div><div class="pic wide"><img src="img/camp-keys.jpg" alt="A front ensemble member rehearses on marimba during summer training camp" style="object-position:70% 40%"></div></div>
+      <div class="days" id="days"></div>
+      <div class="dayview" id="dayview" style="color:var(--ink)"></div>
+    </div>
+  </div>
+
+  <div class="band soft">
+    <div class="wrap">
+      <div class="grid">
+        <div class="card"><h3><i data-i="clock"></i>Time</h3><p>Times listed are when group activity begins. Arrive early enough to be ready physically, mentally and emotionally. Schedules can shift, so stay updated through GroupSpot. Failing to plan is planning to fail!</p></div>
+        <div class="card"><h3><i data-i="utensils"></i>Meals</h3><p>Meal cards cover three meals a day at Commons Dining Hall from move-in through Wednesday dinner. Cards are collected Thursday morning. Weekend breakfast is a light continental spread at Swope.</p></div>
+        <div class="card"><h3><i data-i="list-checks"></i>Camp checklist</h3><p>Instrument and equipment, memorized music, phone with UDB Pro and Google Drive, marching lyre, sneakers, a large water jug, pencils and highlighter, a dry towel (trust us), sunscreen, sunglasses or a hat, and snacks.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band chap" id="m-sust">
+    <div class="wrap"><div class="chap-in"><span class="chap-n">S</span><div><p class="kicker"><span class="incab"><span>INCOMPAR</span><span>ABILITIES</span></span></p><h2>Sustainability</h2><p class="lede">Take care of yourself and each other, so you can give your best all season long and for years to come.</p></div></div></div>
+  </div>
+
+  <div class="band">
+    <div class="wrap">
+      <div class="grid">
+        <div class="card"><h3><i data-i="sun"></i>Health and safety</h3><p>Marching band is an outdoor activity. Bring a one-gallon water jug and hydrate before every block. Apply sunscreen in the morning and again at meals. Your physical and mental health come first, so please tell us what you need.</p></div>
+        <div class="card"><h3><i data-i="heart"></i>Rest and balance</h3><p>Sleep, fuel and recovery are part of the job. Plan your week, keep up with classes, and talk to us early if things start to pile up. A healthy member makes a healthy band.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band soft" id="m-support">
+    <div class="wrap">
+      <div class="sec-head"><p class="kicker">You are not alone</p><h2>Student support resources</h2><p class="lede">If you are struggling in any way, please reach out. We move forward stronger, together.</p></div>
+      <div class="grid">
+        <div class="card"><h3><i data-i="phone"></i>Emergency</h3><table class="res"><tr><td>Public Safety (connects to 911)</td><td>610-436-3311</td></tr><tr><td>988 Suicide and Crisis Lifeline</td><td>Call or text 988</td></tr><tr><td>Crisis Text Line</td><td>Text START to 741-741</td></tr></table></div>
+        <div class="card"><h3><i data-i="hand-heart"></i>On campus</h3><table class="res"><tr><td>WCU Counseling Center, Mon to Fri 8 AM to 4 PM; walk-in triage 1 to 3 PM during the semester, no charge</td><td>610-436-2301</td></tr></table><p><a href="https://www.wcupa.edu/_services/counselingCenter/">Counseling Center website</a></p></div>
+        <div class="card"><h3><i data-i="map-pin"></i>Chester County</h3><table class="res"><tr><td>Crisis Intervention (Exton)</td><td>610-918-2100</td></tr><tr><td>Valley Creek Crisis Hotline</td><td>610-280-3279</td></tr><tr><td>Need to Talk? Warm Line</td><td>1-866-846-2722</td></tr><tr><td>Crime Victims Center (sexual assault)</td><td>610-692-7273</td></tr><tr><td>Crime Victims Center (other crimes)</td><td>610-692-7420</td></tr></table><p><a href="http://translifeline.org/">Trans Lifeline</a></p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ALUMNI ================= -->
+<section class="view" id="v-alumni" data-view="alumni" hidden>
+  <div class="banner"><img src="img/banner-alumni.jpg" alt="" style="object-position:50% 25%"><div class="wrap"><p class="kicker">Alumni and families</p><h1>Once a Ram, always a Ram</h1><p>Generations of Golden Rams built this tradition. Wherever life has taken you, you are part of the RamFam.</p></div></div>
+
+  <div class="band">
+    <div class="wrap">
+      <div class="grid">
+        <div class="card"><h3><i data-i="users-round"></i>Stay connected</h3><p>Our Facebook page is the band's communication hub for members, parents and alumni, with schedules, events and where to find us on the road.</p><a class="btn" href="https://www.facebook.com/WCURamBand/" style="align-self:flex-start"><i data-i="arrow-right"></i>Follow on Facebook</a></div>
+        <div class="card"><h3><i data-i="landmark"></i>Come home</h3><p>Join us in the stands at Homecoming and home games. The 2027 Homecoming date is still being set. <span class="tbd">TBA</span></p><a class="btn line" href="#calendar" style="align-self:flex-start"><i data-i="calendar-days"></i>See the calendar</a></div>
+        <div class="card"><h3><i data-i="gift"></i>Give back</h3><p>Gifts to the Marching Band Fund support travel, instruments, recruitment and the opportunities that shape our students, all the way to our 2030 centennial.</p><a class="btn gold" href="https://www.wcufoundation.org/g/donate" style="align-self:flex-start"><i data-i="heart"></i>Give to the RamBand</a><p class="credit">On the WCU Foundation page, search for the Marching Band Fund.</p></div>
+        <div class="card"><h3><i data-i="megaphone"></i>Share your story</h3><p>Where has the RamBand taken you? We'd love to hear from you and feature alumni stories with our current members.</p><a class="btn line" href="mailto:goldenramsmarchingband@gmail.com" style="align-self:flex-start"><i data-i="mail"></i>Email the Band Office</a></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band soft">
+    <div class="wrap split">
+      <div>
+        <img class="baa-logo" src="img/logo-baa.png" alt="WCU Alumni Association Bands Alumni Chapter">
+        <h2>Your Bands Alumni Association</h2>
+        <p class="lede">The Bands Alumni Chapter of the West Chester University Alumni Association provides performance, networking and fundraising opportunities for its members, the band ensembles it serves and the Wells School of Music.</p>
+        <p>The chapter connects members of past, present and future WCU bands, promotes lifelong involvement with band, and supports the long-term growth of scholarships and projects that benefit undergraduate WCU band members.</p>
+        <div class="btns" style="margin-top:20px">
+          <a class="btn gold" href="https://wcupabaa.com/"><i data-i="external-link"></i>Visit the Bands Alumni website</a>
+          <a class="btn line" href="https://www.facebook.com/wcupabaa"><span class="bi" data-b="facebook"></span>Bands Alumni on Facebook</a>
+        </div>
+      </div>
+      <div class="pic wide"><img src="img/alumni-band.jpg" alt="Bands Alumni Chapter members with their instruments behind the chapter banner" style="object-position:50% 50%"></div>
+    </div>
+  </div>
+
+  <div class="band deep">
+    <div class="wrap split">
+      <div class="pic"><img src="img/mom.jpg" alt="A member and parent smile together after a game"></div>
+      <div>
+        <p class="kicker">33rd annual · Saturday, August 21, 2027</p>
+        <h2>The INCOMPARABLE Friends and Family Band</h2>
+        <p class="lede">Parents, siblings, friends and alumni: we want you on the field!</p>
+        <p>No experience necessary. Our Friends and Family Band gives its one and only performance at the end-of-camp celebration in Farrell Stadium. Tuition is $30 and includes a WCU Band Booster T-shirt and your instrument, a semi-professional kazoo.</p>
+        <table class="sched" style="color:#fff;margin:6px 0 16px"><tr><td>8:00 AM</td><td>Registration and breakfast</td></tr><tr><td>9:00 AM</td><td>Rehearsal</td></tr><tr><td>11:30 AM</td><td>Lunch</td></tr><tr><td>1:00 PM</td><td>Performance</td></tr></table>
+        <p>Payment is due at training camp check-in, cash or check payable to "WCU Foundation". <span class="tbd">2027 registration link coming</span></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap">
+      <div class="sec-head"><p class="kicker">You were there</p><h2>Moments you helped make</h2></div>
+      <div class="grid" id="alumMoments"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CALENDAR ================= -->
+<section class="view" id="v-calendar" data-view="calendar" hidden>
+  <div class="banner"><img src="img/banner-calendar.jpg" alt="" style="object-position:50% 45%"><div class="wrap"><p class="kicker">2027 season</p><h1>RamBand calendar</h1><p>Tentative schedule as of December 22, 2026. Football sites and exhibition details are added as they are announced.</p><div class="btns" style="margin-top:22px"><a class="btn gold" href="https://calendar.google.com/calendar/u/0?cid=Z29sZGVucmFtc21hcmNoaW5nYmFuZEBnbWFpbC5jb20"><i data-i="calendar-plus"></i>Sync Google Calendar</a></div></div></div>
+  <div class="band">
+    <div class="wrap">
+      <div id="nextCal" style="margin-bottom:22px"></div>
+      <div class="era" id="calFilters"></div>
+      <div class="cal" id="cal"></div>
+      <p class="credit">Possible playoff dates TBD: attendance is required for games at WCU, with a pep band for away games. Venues and times are subject to change.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="view" id="v-contact" data-view="contact" hidden>
+  <div class="banner"><img src="img/banner-contact.jpg" alt="" style="object-position:70% 30%"><div class="wrap"><p class="kicker">Contact us</p><h1>We're here to help</h1><p>Please email with questions about grades, participation or absences so we have a written record. For bigger conversations, we're happy to set up a time to meet.</p></div></div>
+  <div class="band">
+    <div class="wrap">
+      <div class="grid" style="margin-bottom:28px">
+        <div class="card director"><div class="avatar">AG</div><div><small class="kicker" style="margin:0">Director</small><h3>Dr. Adam Gumble</h3><a href="mailto:agumble@wcupa.edu">agumble@wcupa.edu</a></div></div>
+        <div class="card director"><div class="avatar">HM</div><div><small class="kicker" style="margin:0">Associate Director of Bands</small><h3>Dr. Hannah Morrison</h3><a href="mailto:hmorrison@wcupa.edu">hmorrison@wcupa.edu</a></div></div>
+        <div class="card director"><div class="avatar"><i data-i="mail"></i></div><div><small class="kicker" style="margin:0">Questions?</small><h3>Band Office</h3><a href="mailto:goldenramsmarchingband@gmail.com">Email the Band Office</a></div></div>
+      </div>
+      <div class="split" style="align-items:start">
+        <div>
+          <h3 style="margin-bottom:10px">Our promise</h3>
+          <p>For questions we can answer briefly, we typically reply within 24 hours on weekdays. If it's time sensitive, please say so in the subject line. Communication is a two-way street, so please reply to staff and student leaders as soon as you can.</p>
+          <p>Attendance emails go to your caption director with Dr. Morrison copied.</p>
+        </div>
+        <div>
+          <h3 style="margin-bottom:10px">Find us</h3>
+          <table class="res">
+            <tr><td><i data-i="map-pin"></i> Swope Music Building, 817 S. High Street, West Chester, PA 19383</td><td></td></tr>
+            <tr><td>Wells School of Music</td><td>610-436-2739</td></tr>
+            <tr><td>Music Admissions (Brittany Grason)</td><td>610-436-3042</td></tr>
+            <tr><td>Social media and photo questions</td><td><a href="mailto:rambandsocialmedia@gmail.com">rambandsocialmedia@gmail.com</a></td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="band soft">
+    <div class="wrap">
+      <div class="sec-head"><p class="kicker">Our team</p><h2>Instruction and design staff</h2><p class="lede">A dedicated team of educators and designers supports every member.</p></div>
+      <div class="staff" id="staff"></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="row">
+      <div>
+        <img src="img/logo-wordmark-reverse.png" alt="INCOMPARABLE">
+        <p>West Chester University "INCOMPARABLE" Golden Rams Marching Band<br>Wells School of Music · #LiveINCOMPARABLE · #RamsUP</p>
+      </div>
+      <div>
+        <div class="soc" id="soc"></div>
+        <a class="tree" href="https://linktr.ee/wcuparamband"><i data-i="link"></i>All our links on Linktree</a>
+      </div>
+    </div>
+    <div class="fine"><span>Photos: Andrew Veres Photography</span><span>Draft preview, December 2026</span></div>
+  </div>
+</footer>
+
+<dialog class="lb" id="lb"><button class="x" id="lbx" aria-label="Close photo"><i data-i="x"></i></button><img id="lbimg" alt=""><p id="lbcap"></p></dialog>
+
+
+<nav class="rams" id="rams" aria-label="Jump to a Great Ability" hidden>
+  <a href="#m-resp" title="Responsibility"><b>R</b><span>Responsibility</span></a>
+  <a href="#m-avail" title="Availability"><b>A</b><span>Availability</span></a>
+  <a href="#m-flex" title="Malleability"><b>M</b><span>Malleability</span></a>
+  <a href="#m-sust" title="Sustainability"><b>S</b><span>Sustainability</span></a>
+  <button type="button" id="ramsTop" aria-label="Back to top"><i data-i="arrow-up"></i></button>
+</nav>
+<script src="js/icons.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>
