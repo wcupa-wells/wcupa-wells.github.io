@@ -600,6 +600,35 @@ main>.view{width:100%;grid-template-columns:minmax(0,1fr)}
   .page-head.grp .ph-photo{width:62%}
 }
 </style>
+<style id="hero-gradient-2027">
+.hero.hero2{display:flex;flex-direction:column;align-items:stretch;background:#2A1830;min-height:0}
+.hero2 .print{order:0;margin:0;position:relative;z-index:2}
+.hero2 .frame{position:relative;display:block}
+.hero2 .frame::before{display:none}
+.hero2 picture{display:block}
+.hero2 .print img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:center 85%;box-shadow:none}
+.hero2 .frame::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,24,48,0) 84%,#2A1830 100%)}
+.hero2 .print figcaption{display:none}
+.hero2 .hero-copy{order:1;align-self:stretch;max-width:none;margin:0;padding:8px var(--gut) clamp(30px,5vw,48px)}
+.hero2 .wm{z-index:1}
+/* laptops: shorter photo on top so the title and buttons stay on screen */
+@media(min-width:700px) and (max-width:1279px){
+  .hero2 .print img{aspect-ratio:21/9;object-position:center 80%}
+  .hero2 .hero-copy{padding-top:4px;gap:14px}
+  .hero2 h1{font-size:clamp(38px,4.6vw,52px);max-width:none}
+  .hero2 p{font-size:18px;max-width:60ch}
+}
+/* wide screens: photo beside the title, fading smoothly into purple on the left */
+@media(min-width:1280px){
+  .hero.hero2{display:grid;grid-template-columns:400px minmax(0,1fr);align-items:center;overflow:hidden}
+  .hero2 .print{grid-column:2;grid-row:1;z-index:1}
+  .hero2 .print img{width:140%;max-width:none;margin-left:-40%;aspect-ratio:1960/875;object-fit:fill}
+  .hero2 .frame::after{background:linear-gradient(180deg,#2A1830 0%,rgba(42,24,48,0) 10%,rgba(42,24,48,0) 90%,#2A1830 100%);left:-40%}
+  .hero2 .hero-copy{grid-column:1;grid-row:1;position:relative;z-index:3;padding:44px 20px 44px var(--gut);gap:18px}
+  .hero2 h1{font-size:clamp(44px,3.6vw,56px);max-width:none}
+  .hero2 p{font-size:17.5px}
+}
+</style>
 </head>
 <body>
 <div class="app">
@@ -632,7 +661,7 @@ main>.view{width:100%;grid-template-columns:minmax(0,1fr)}
       <div class="row"><a class="btn gold" href="#path">Plan My Path</a><a class="btn ghost" href="#checkin">Book a Check-In</a></div>
     </div>
     <figure class="print">
-      <span class="frame"><img src="photos/cohort-wells-shirts.jpg" alt="A smiling group of music teachers in purple and gray Wells School of Music shirts in front of a purple curtain" width="1400" height="932"></span>
+      <span class="frame"><picture><source media="(min-width:1280px)" srcset="photos/hero-wide.jpg"><img src="photos/cohort-wells-shirts.jpg" alt="A smiling group of music teachers in purple and gray Wells School of Music shirts in front of a purple curtain" width="1400" height="932"></picture></span>
       <figcaption>Music teachers, a summer at Wells, and a lot of joy.</figcaption>
     </figure>
     <span class="wm" aria-hidden="true">WELLS</span>
