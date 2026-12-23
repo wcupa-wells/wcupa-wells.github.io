@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Grad Student Hub</title>
-<meta name="claude:search" content="A student hub for graduate students in Music Education at the Wells School of Music: the M.M. in Music Education and graduate certificates in Orff-Schulwerk, Music Technology and Kodaly. Students check off degree or certificate requirements and plan when they will take the rest, then email that Check-Up to the department chair and graduate coordinator. Includes the course rotation, pacing tips, sample plans, summer institute courses mapped to requirements, a finish-line checklist and links, in purple and gold.">
+<meta name="claude:search" content="A student hub for graduate students in Music Education at the Wells School of Music: the M.M. in Music Education and graduate certificates in Orff-Schulwerk, Music Technology and Kodaly. Students check off degree or certificate requirements and plan when they will take the rest, then email that Check-Up to the department chair and graduate coordinator. Includes the course rotation, pacing tips, sample plans, summer institute courses mapped to requirements, a finish-line checklist, PA Level II certification tips and links, in purple and gold.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Questrial&family=Carlito:ital,wght@0,400;0,700;1,400&display=swap">
 <style>
@@ -377,6 +377,229 @@ footer{background:#fff}
 .callout.plan-cta p{margin:0}
 
 </style>
+<style id="intentional-2027">
+/* Dec 23 2026: a more intentional, less templated look (Emma and Caleb's feedback) */
+:root{--gut:clamp(16px,3.5vw,44px)}
+main.wrap{padding-top:8px}
+/* type: big, confident, mixed case */
+h1{font-family:var(--head);font-weight:600;text-transform:none;letter-spacing:-.01em;font-size:clamp(34px,5vw,56px);line-height:1.04;color:#382140}
+h2{font-family:var(--head);font-weight:600;text-transform:none;letter-spacing:-.005em;font-size:clamp(24px,2.6vw,30px);line-height:1.12;color:#382140;display:block;margin-bottom:14px}
+h2::before{content:none!important}
+h3{font-size:18px}
+.kick,.eyebrow{font-family:var(--body);font-weight:700;font-size:15px;letter-spacing:0;text-transform:none;color:#7A5600}
+.lede{font-size:20px;line-height:1.45;color:#4A3D55;max-width:60ch}
+/* page intros: no rule, just space and scale */
+.view>div:first-child:not([class]){border:0;padding:18px 0 6px}
+/* sections become full-width bands instead of boxed cards */
+.view{gap:0}
+.view>*{margin-bottom:28px}
+.view>section.panel,.view>.two{margin-inline:calc(-1*var(--gut));padding:clamp(28px,4vw,48px) var(--gut);border:0;border-radius:0;box-shadow:none;background:#fff;margin-bottom:0}
+.view>section.panel:nth-of-type(3n+2){background:#F4EFF8}
+.view>section.panel:nth-of-type(3n+3){background:#FFF7DE}
+.view>section.panel:nth-of-type(3n+3) h2{color:#382140}
+.view>.two{display:grid;background:#F4EFF8}
+.view>.two>.panel{background:transparent!important;border:0;box-shadow:none;padding:0;border-radius:0}
+.view>.callout,.view>.yrkey{margin-top:4px}
+.view>section.panel+.callout,.view>.two+.callout,.view>section.panel+div:not(.panel){margin-top:28px}
+/* cards: flat, square-ish, no accent bars */
+.card,.cards .card:nth-child(2n){border:1px solid #E3DCEA;border-top:1px solid #E3DCEA;border-radius:8px;box-shadow:none;transform:none!important;background:#fff}
+.card:hover{border-color:#382140;box-shadow:none}
+.card b{font-family:var(--head);font-weight:600;font-size:19px;letter-spacing:0;text-transform:none;color:#382140}
+a.card:hover b{text-decoration:underline;text-decoration-color:#FFC72C;text-decoration-thickness:3px;text-underline-offset:4px}
+.links a,.links a:nth-child(3n+2),.links a:nth-child(3n+3){border:1px solid #E3DCEA;border-left:1px solid #E3DCEA;border-radius:8px;box-shadow:none}
+.links a:hover{border-color:#382140}
+.stat,.sumgrid .stat:nth-child(2n){border:0;border-radius:8px;background:#fff;box-shadow:inset 0 0 0 1px #E3DCEA}
+.stat b{font-family:var(--head);font-weight:600;color:#382140}
+.tl div{border-radius:6px}
+.cat{border-radius:10px;box-shadow:none}
+.scroll{border-radius:8px}
+.btn{border-radius:8px}
+.callout,.callout.ok,.callout.plan-cta{border-radius:8px}
+.yrkey{border-radius:10px}
+/* home hero: words on the left, the picture on the right */
+.hero{background:#FFF7DE;border:0;border-radius:0;margin-inline:calc(-1*var(--gut));padding:clamp(28px,5vw,64px) var(--gut);display:grid;gap:24px;grid-template-columns:minmax(0,1fr);align-items:center}
+@media(min-width:900px){.hero{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}}
+.hero-copy{display:grid;gap:16px}
+.hero h1{font-size:clamp(38px,5.4vw,62px)}
+.hero p{font-size:20px;color:#3E3047}
+.hero strong{background:none;color:#382140;box-shadow:inset 0 -.38em 0 rgba(255,199,44,.75)}
+.hero-art{margin:0;display:grid;gap:10px}
+.hero-art svg{width:100%;height:auto;display:block}
+.hero-art figcaption{font-size:15px;color:#5F5568;text-align:center}
+.hero-art img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;display:block}
+/* photo strip (WSMI and home) */
+.photo-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-inline:calc(-1*var(--gut));padding:0 var(--gut) 8px}
+.photo-strip figure{margin:0;position:relative;overflow:hidden;border-radius:8px;background:#382140}
+.photo-strip img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.photo-strip figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 9px;font:600 14px var(--body);color:#fff;background:linear-gradient(transparent,rgba(30,14,36,.82))}
+
+
+.inline-photo{margin:6px 0 16px;max-width:720px}
+.inline-photo img{width:100%;aspect-ratio:16/8;object-fit:cover;border-radius:8px;display:block}
+.inline-photo figcaption{font-size:14px;color:#5F5568;margin-top:6px}
+.hero-art img{aspect-ratio:16/10;box-shadow:0 18px 40px rgba(56,33,64,.18)}
+
+.card.has-img{padding-top:0;overflow:hidden}
+.card-img{display:block;width:calc(100% + 44px);max-width:none;margin:0 -22px 8px;aspect-ratio:3/2;object-fit:cover}
+.photo-trio{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:6px}
+.photo-trio figure,.photo-strip figure{margin:0;position:relative;overflow:hidden;border-radius:8px;background:#382140}
+.photo-trio img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.photo-trio figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 9px;font:600 15px var(--body);color:#fff;background:linear-gradient(transparent,rgba(30,14,36,.82))}
+@media(min-width:1000px){.photo-strip{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+<style id="photo-led-2027">
+/* Dec 23 2026: photo-led art direction. Purple curtain, warm summer light, people making music. */
+:root{--plum:#382140;--plum-d:#26142C;--gold:#FFC72C;--goldl:#D4A129;--paper:#FBF7EE}
+body{background:var(--paper)}
+.grain{position:relative;isolation:isolate}
+.grain::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:3;opacity:.18;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.ph{display:block;width:100%;height:100%;object-fit:cover;filter:saturate(1.04) contrast(1.04)}
+/* ---------- home hero: dark program-book panel + layered print ---------- */
+.hero.hero2{background:var(--plum);color:#fff;border:0;border-radius:0;margin-inline:calc(-1*var(--gut));margin-top:-8px;padding:0;display:grid;grid-template-columns:minmax(0,1fr);overflow:hidden;box-shadow:none}
+.hero2 .hero-copy{padding:clamp(28px,5vw,64px) var(--gut);display:grid;gap:18px;align-content:center;position:relative;z-index:4}
+.hero2 .kick{color:var(--gold)!important;font-size:14px;letter-spacing:.02em}
+.hero2 h1{color:#fff;font-size:clamp(40px,5.6vw,70px);line-height:.98;max-width:11ch}
+.hero2 h1 em{font-style:normal;color:var(--gold)}
+.hero2 p{color:#E9E1F0;font-size:19px;max-width:44ch}
+.hero2 strong{color:#fff;background:none;box-shadow:inset 0 -.36em 0 rgba(255,199,44,.55)}
+.hero2 .btn.ghost{background:transparent!important;color:#fff!important;border:1px solid rgba(255,255,255,.55)!important}
+.hero2 .print{position:relative;margin:0 var(--gut) clamp(28px,4vw,48px);z-index:4}
+.hero2 .print::before{content:"";position:absolute;inset:18px -14px -14px 18px;background:var(--gold);z-index:-1}
+.hero2 .print img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.hero2 .print figcaption{font-size:14px;color:#CFC3DB;margin-top:22px}
+.hero2 .wm{position:absolute;right:-.06em;bottom:-.22em;font:700 clamp(120px,22vw,320px)/1 var(--head);color:rgba(255,255,255,.05);letter-spacing:-.04em;z-index:1;pointer-events:none;white-space:nowrap}
+@media(min-width:960px){.hero.hero2{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center;min-height:560px}.hero2 .print{margin:48px var(--gut) 48px 0}}
+/* ---------- page heads: title on paper, photo sliced in on a diagonal ---------- */
+.view>.page-head{position:relative;display:grid;grid-template-columns:minmax(0,1fr);margin:-8px calc(-1*var(--gut)) 28px;background:var(--plum);color:#fff;overflow:hidden;min-height:260px}
+.page-head .ph-text{position:relative;z-index:4;padding:clamp(28px,4vw,52px) var(--gut);display:grid;gap:10px;align-content:end}
+.page-head .kick{color:var(--gold)}
+.page-head h1{color:#fff;font-size:clamp(34px,4.6vw,58px)}
+.page-head .lede{color:#E9E1F0;max-width:52ch}
+.page-head .ph-photo{position:relative;min-height:220px}
+.page-head .ph-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(56,33,64,0) 55%,rgba(56,33,64,.55))}
+@media(min-width:900px){
+  .view>.page-head{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);min-height:340px}
+  .page-head .ph-photo{position:absolute;inset:0 0 0 auto;width:52%;clip-path:polygon(14% 0,100% 0,100% 100%,0 100%)}
+  .page-head .ph-photo::after{background:linear-gradient(90deg,rgba(56,33,64,.45),rgba(56,33,64,0) 40%)}
+  .page-head .ph-text{padding-right:0}
+}
+/* ---------- home: WSMI collage ---------- */
+.collage{display:grid;gap:8px;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:clamp(120px,15vw,190px);margin-top:10px;position:relative}
+.collage figure{margin:0;position:relative;overflow:hidden;background:var(--plum)}
+.collage figure img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s ease}
+.collage figure:hover img{transform:scale(1.035)}
+.collage figcaption{position:absolute;left:0;bottom:0;margin:10px;padding:5px 10px;background:rgba(38,20,44,.86);color:#fff;font:600 14px var(--body)}
+.collage .c1{grid-column:1/5;grid-row:span 2}
+.collage .c2{grid-column:5/7}
+.collage .c3{grid-column:5/7}
+.collage .say{grid-column:1/4;background:var(--gold);color:var(--plum);display:grid;align-content:center;padding:18px 22px;font:600 clamp(22px,2.6vw,34px)/1.08 var(--head)}
+.collage .say small{display:block;font:400 16px/1.4 var(--body);margin-top:8px;color:#4A3418}
+.collage .c4{grid-column:4/7}
+@media(max-width:700px){.collage{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:150px}.collage .c1{grid-column:1/3;grid-row:span 2}.collage .c2,.collage .c3{grid-column:auto}.collage .say,.collage .c4{grid-column:1/3}}
+.band-photos{background:var(--paper)!important}
+.band-photos h2{font-size:clamp(30px,3.6vw,46px)}
+/* ---------- home: journey tiles over photos ---------- */
+.journey{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.journey a{position:relative;display:grid;align-content:end;min-height:320px;padding:22px;color:#fff;text-decoration:none;overflow:hidden;background:var(--plum)}
+.journey a img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+.journey a::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(38,20,44,0) 30%,rgba(38,20,44,.9) 78%)}
+.journey a>*:not(img){position:relative;z-index:2}
+.journey a:hover img{transform:scale(1.04)}
+.journey b{font:600 clamp(24px,2.4vw,32px)/1.05 var(--head);color:#fff}
+.journey span{color:#EFE7F6;font-size:16px;max-width:42ch;margin-top:6px}
+.journey .go{margin-top:14px;justify-self:start;display:inline-flex;gap:8px;align-items:center;font:700 15px var(--body);color:var(--plum);background:var(--gold);padding:10px 16px}
+/* ---------- data band with photo texture ---------- */
+.texture{position:relative;background:var(--plum-d)!important;overflow:hidden}
+.texture>.tx{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;mix-blend-mode:luminosity;opacity:.28;pointer-events:none}
+.texture>*:not(.tx){position:relative;z-index:2}
+.texture h2{color:#fff!important}
+.texture .note,.texture>p{color:#E1D6EA}
+.texture .note a,.texture>p a{color:var(--gold)}
+.texture .scroll{background:#fff;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+/* ---------- why wells: offset rows ---------- */
+.rows{display:grid;gap:clamp(22px,3vw,36px)}
+.rows .row2{display:grid;grid-template-columns:minmax(0,1fr);align-items:center}
+.rows .row2 img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block}
+.rows .row2 .txt{background:#fff;padding:20px 22px;margin:-34px 14px 0;position:relative;box-shadow:0 14px 34px rgba(56,33,64,.14);border-top:4px solid var(--gold)}
+.rows .row2 .txt b{display:block;font:600 22px/1.1 var(--head);color:var(--plum);margin-bottom:6px}
+@media(min-width:900px){
+  .rows .row2{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
+  .rows .row2 .txt{margin:0 0 0 -60px}
+  .rows .row2:nth-child(even){grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+  .rows .row2:nth-child(even) img{order:2}
+  .rows .row2:nth-child(even) .txt{margin:0 -60px 0 0;order:1}
+}
+/* ---------- WSMI collage ---------- */
+.photo-strip.mosaic{display:grid;gap:8px;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(120px,14vw,180px);padding:0;margin:0 0 28px}
+.mosaic figure{border-radius:0}
+.mosaic img{width:100%;height:100%!important;aspect-ratio:auto!important;object-fit:cover}
+.mosaic .m-big{grid-column:span 2;grid-row:span 2}
+.mosaic .m-tall{grid-row:span 2}
+.mosaic .m-wide{grid-column:span 2}
+.mosaic .m-say{grid-column:span 2;background:var(--gold);color:var(--plum);display:grid;align-content:center;padding:16px 20px;font:600 clamp(20px,2.2vw,30px)/1.08 var(--head)}
+.mosaic .m-say small{font:400 15px/1.4 var(--body);color:#4A3418;margin-top:6px;display:block}
+@media(max-width:700px){.photo-strip.mosaic{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:140px}.mosaic .m-big,.mosaic .m-wide,.mosaic .m-say{grid-column:1/3}}
+/* ---------- small things ---------- */
+.inline-photo img{border-radius:0}
+.view>section.panel:nth-of-type(3n+3){background:#FFF6DA}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.collage figure img,.journey a img{transition:none}}
+
+
+.hero2 .print::before{content:none}
+.hero2 .frame{position:relative;display:block}
+.hero2 .frame::before{content:"";position:absolute;inset:18px -14px -14px 18px;background:var(--gold);z-index:-1}
+.hero2 .print figcaption{margin-top:26px}
+.hero2 .print img{aspect-ratio:16/10;object-position:center 85%}
+/* why wells: two columns, staggered */
+.rows{grid-template-columns:minmax(0,1fr)}
+.rows .row2,.rows .row2:nth-child(even){grid-template-columns:minmax(0,1fr)!important}
+.rows .row2 img,.rows .row2:nth-child(even) img{order:0!important;aspect-ratio:16/10}
+.rows .row2 .txt,.rows .row2:nth-child(even) .txt{order:0!important;margin:-40px 18px 0 18px!important}
+@media(min-width:900px){.rows{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px;row-gap:36px}.rows .row2:nth-child(even){margin-top:56px}.rows .row2:nth-child(3){margin-top:-20px}}
+.journey a.card{border:0;border-radius:0;box-shadow:none;background:var(--plum);gap:0;padding:22px}
+.journey a.card:hover{box-shadow:none}
+.journey a.card:hover b{text-decoration:none}
+
+/* Dec 23 fixes: nobody cut or covered in group photos */
+@media(min-width:900px){
+  .page-head .ph-photo{clip-path:none;width:46%}
+  .view>.page-head{grid-template-columns:minmax(0,1fr) 46%}
+  .page-head .ph-text{padding-right:28px}
+  .page-head h1{font-size:clamp(32px,3.6vw,52px)}
+  .page-head .ph-photo::before{content:"";position:absolute;left:-10px;top:0;bottom:0;width:10px;background:var(--gold);z-index:2}
+  .page-head .ph-photo::after{background:none}
+}
+.page-head .ph-photo::after{background:none}
+main>.view{width:100%;grid-template-columns:minmax(0,1fr)}
+.content>main.wrap{width:100%}
+.tips ul{color:#F3ECF8}
+.tips>.tx{opacity:.42;object-position:center 40%}
+.tips li strong{color:var(--gold)}
+.tips li{margin-bottom:6px}
+</style>
+<style id="gradient-heads-2027">
+.view>.page-head{display:block;position:relative;min-height:0;background:#2A1830}
+.view>.page-head::before{display:none}
+.page-head .ph-photo{position:relative;width:auto;height:auto;clip-path:none;min-height:0}
+.page-head .ph-photo::before{display:none}
+.page-head .ph-photo img.ph{display:block;width:100%;aspect-ratio:3/2;height:auto;object-fit:cover}
+.page-head .ph-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,24,48,0) 72%,#2A1830 100%)}
+.page-head.grp .ph-photo::after{background:linear-gradient(180deg,rgba(42,24,48,0) 86%,#2A1830 100%)}
+.page-head .ph-text{position:relative;z-index:4;padding:6px var(--gut) clamp(26px,4vw,44px)}
+@media(min-width:900px){
+  .view>.page-head{min-height:380px;display:flex;align-items:center}
+  .page-head .ph-photo{position:absolute;top:0;right:0;bottom:0;width:66%}
+  .page-head .ph-photo img.ph{height:100%;aspect-ratio:auto}
+  .page-head .ph-photo::after{background:linear-gradient(90deg,#2A1830 0%,rgba(42,24,48,.82) 12%,rgba(42,24,48,.35) 30%,rgba(42,24,48,0) 46%)}
+  .page-head.grp .ph-photo::after{background:linear-gradient(90deg,#2A1830 0%,rgba(42,24,48,.6) 6%,rgba(42,24,48,0) 18%)}
+  .page-head .ph-text{width:min(44%,560px);padding:clamp(36px,4vw,56px) 0 clamp(36px,4vw,56px) var(--gut);text-shadow:0 2px 18px rgba(20,8,26,.45)}
+  .page-head.grp .ph-text{width:min(36%,480px)}
+  .page-head.grp .ph-photo{width:62%}
+}
+</style>
 </head>
 <body>
 <div class="app">
@@ -401,21 +624,41 @@ footer{background:#fff}
 
 <!-- HOME -->
 <div class="view" id="v-home">
-  <div class="hero">
-    <p class="kick" style="color:var(--gold)">Master of Music in Music Education &amp; Graduate Certificates</p>
-    <h1>Your Next Chapter Starts Here!</h1>
-    <p>Online courses in the fall and spring, inspiring <strong>in-person summer intensives</strong> at the Wells School Music Institute, and a team that's with you every step. Built for working music teachers, wherever you teach.</p>
-    <div class="row"><a class="btn gold" href="#path">Plan My Path</a><a class="btn ghost" style="color:#fff;border-color:rgba(255,255,255,.5)" href="#checkin">Book a Check-In</a></div>
+  <div class="hero hero2 grain">
+    <div class="hero-copy">
+      <p class="kick">Master of Music in Music Education &amp; Graduate Certificates</p>
+      <h1>Your Next Chapter <em>Starts Here!</em></h1>
+      <p>Online courses in the fall and spring, inspiring <strong>in-person summer intensives</strong> at the Wells School Music Institute, and a team that's with you every step. Built for working music teachers, wherever you teach.</p>
+      <div class="row"><a class="btn gold" href="#path">Plan My Path</a><a class="btn ghost" href="#checkin">Book a Check-In</a></div>
+    </div>
+    <figure class="print">
+      <span class="frame"><img src="photos/cohort-wells-shirts.jpg" alt="A smiling group of music teachers in purple and gray Wells School of Music shirts in front of a purple curtain" width="1400" height="932"></span>
+      <figcaption>Music teachers, a summer at Wells, and a lot of joy.</figcaption>
+    </figure>
+    <span class="wm" aria-hidden="true">WELLS</span>
   </div>
   <div class="callout"><p><strong>Ace the Assessment Tests!</strong> Each test you pass at 70% or higher skips a review course: no zero-credit course to pay tuition for, and up to a semester less on your path. <a href="#tests">Get the study guide and start preparing</a></p></div>
-  <section class="panel">
-    <h2>Where Are You on Your Journey?</h2>
-    <div class="two">
-      <a class="card" href="#start"><b>I'm Exploring</b><span>Why WCU, how to apply, the Assessment Tests, sample plans, and our graduate certificates</span><span class="row" style="margin-top:8px"><span class="btn gold">Prospective Students</span></span></a>
-      <a class="card" href="#path"><b>I'm a Current Student</b><span>Plan My Path, My Check-Up, WSMI &amp; Summer, certificates, and the Finish Line</span><span class="row" style="margin-top:8px"><span class="btn">Current Students</span></span></a>
+  <section class="panel band-photos">
+    <h2>A Week at WSMI</h2>
+    <p>Week-long, in-person intensives where you play, move, create and take ideas straight back to your classroom.</p>
+    <div class="collage">
+      <figure class="c1"><img src="photos/orff-community.jpg" alt="Two teachers holding hands as part of a circle in a sunlit rehearsal room" loading="lazy" style="object-position:center 40%"><figcaption>Community</figcaption></figure>
+      <figure class="c2"><img src="photos/drumset-wide.jpg" alt="Teachers playing electronic drum kits while two instructors lead" loading="lazy"><figcaption>Drum Set</figcaption></figure>
+      <figure class="c3"><img src="photos/mmm-singers.jpg" alt="A teacher sings lead with a tambourine player and a keyboardist in a pop band rehearsal" loading="lazy" style="object-position:center 40%"><figcaption>Modern Music Making</figcaption></figure>
+      <div class="say">Play. Move. Create.<small>Then take it straight back to your students in the fall.</small></div>
+      <figure class="c4"><img src="photos/orff-ensemble.jpg" alt="Teachers playing an Orff ensemble of xylophones, chimes and congas" loading="lazy" style="object-position:center 50%"><figcaption>Orff</figcaption></figure>
     </div>
+    <p style="margin-top:14px"><a class="btn gold" href="#summer">See Summer 2027 at WSMI</a></p>
   </section>
   <section class="panel">
+    <h2>Where Are You on Your Journey?</h2>
+    <div class="journey">
+      <a class="card" href="#start"><img src="photos/orff-folk-dance.jpg" alt="" loading="lazy"><b>I'm Exploring</b><span>Why WCU, how to apply, the Assessment Tests, sample plans, and our graduate certificates</span><span class="go">Prospective Students</span></a>
+      <a class="card" href="#path"><img src="photos/movement-line.jpg" alt="Five teachers in Wells shirts moving together in a dance line" loading="lazy" style="object-position:center 55%"><b>I'm a Current Student</b><span>Plan My Path, My Check-Up, WSMI &amp; Summer, certificates, and the Finish Line</span><span class="go">Current Students</span></a>
+    </div>
+  </section>
+  <section class="panel texture">
+    <img class="tx" src="photos/orff-mallets.jpg" alt="" loading="lazy">
     <h2>The M.M. at a Glance</h2>
     <div class="scroll"><table class="stack"><thead><tr><th>Area</th><th>What It Includes</th><th>Credits</th></tr></thead><tbody>
       <tr><td><span class="tag core">Core</span> Music Education</td><td>MUE 500 Research, MUE 503 Philosophy, MUE 510 Current Trends, MUE 514 Technology, MUE 694 Final Project</td><td>15</td></tr>
@@ -432,16 +675,28 @@ footer{background:#fff}
 
 <!-- GETTING STARTED -->
 <div class="view" id="v-start" hidden>
-  <div><p class="kick">Prospective Students</p><h1>Welcome to the RamFam!</h1><p class="lede">Every plan is built around you: your teaching schedule, your summers, and your goals.</p></div>
+  <div class="page-head grain grp"><div class="ph-photo"><img class="ph" src="photos/cohort-small.jpg" alt="" style="object-position:center 40%"></div><div class="ph-text"><p class="kick">Prospective Students</p><h1>Welcome to the RamFam!</h1><p class="lede">Every plan is built around you: your teaching schedule, your summers, and your goals.</p></div></div>
   <div class="callout"><p><strong>Ace the Assessment Tests!</strong> Each test you pass at 70% or higher skips a review course: no zero-credit course to pay tuition for, and up to a semester less on your path. <a href="#tests">Get the study guide and start preparing</a></p></div>
   <section class="panel">
     <h2>Why the Wells School of Music?</h2>
-    <div class="cards">
-      <div class="card"><b>Built for Working Teachers</b><span>Core and concentration courses run online in the fall and spring, so you can keep teaching wherever you are.</span></div>
-      <div class="card"><b>Summers at WSMI</b><span>Week-long, in-person intensives: Orff, Kodály, the Conducting Symposia, Songwriting, Modern Music Making, and more.</span></div>
-      <div class="card"><b>Your Classroom, Your Project</b><span>The MUE 694 Final Project lets you dig into a question from your own teaching.</span></div>
-      <div class="card"><b>A Team Behind You</b><span>Advising from the department chair and Graduate Coordinator from day one through Commencement.</span></div>
+    <div class="rows">
+      <div class="row2"><img src="photos/songwriting-guitar.jpg" alt="Two students writing music together with a guitar and a computer" loading="lazy" style="object-position:center 50%"><div class="txt"><b>Built for Working Teachers</b><span>Core and concentration courses run online in the fall and spring, so you can keep teaching wherever you are.</span></div></div>
+      <div class="row2"><img src="photos/mmm-bass.jpg" alt="An instructor with a bass guitar leads a band of teachers on stage" loading="lazy" style="object-position:center 40%"><div class="txt"><b>Summers at WSMI</b><span>Week-long, in-person intensives: Orff, Kodály, the Conducting Symposia, Songwriting, Modern Music Making, and more.</span></div></div>
+      <div class="row2"><img src="photos/tech-lab.jpg" alt="Teachers working together at keyboards and computers in the music tech lab" loading="lazy" style="object-position:center 45%"><div class="txt"><b>Your Classroom, Your Project</b><span>The MUE 694 Final Project lets you dig into a question from your own teaching.</span></div></div>
+      <div class="row2"><img src="photos/score-feedback.jpg" alt="An instructor pointing to a score while a teacher marks it with a red pen" loading="lazy"><div class="txt"><b>A Team Behind You</b><span>Advising from the department chair and Graduate Coordinator from day one through Commencement.</span></div></div>
     </div>
+  </section>
+  <section class="panel" id="level2">
+    <h2>Working Toward PA Level II?</h2>
+    <p>Many of our M.M. students teach in Pennsylvania on a Level I (Instructional I) certificate. Your M.M. courses can help you earn your Level II (permanent) certificate.</p>
+    <div class="cards">
+      <div class="card"><b>Your M.M. Credits Count</b><span>Level II asks for 24 credits earned after your bachelor's degree, with at least 6 in music or professional practice. Your M.M. courses count toward that total.</span></div>
+      <div class="card"><b>Show Your Credits</b><span>Order an official WCU transcript through Parchment in <a href="https://wcupa.edu/ramportal" target="_blank" rel="noopener">RamPortal</a>, and enter the recipient's email (PDE or your district) in the order form.</span></div>
+      <div class="card"><b>Teaching Counts Too</b><span>PDE also asks for 3 years of satisfactory, full-time PA teaching on your Level I, a PDE-approved induction program, and a Level II assessment from your employer. PDE sets the rules on which service counts.</span></div>
+      <div class="card"><b>You Apply to PDE</b><span>WCU recommends you for Level I. Level II is between you and PDE, often with help from your district, and you apply in TIMS. Not certified yet? Focus on Level I first.</span></div>
+    </div>
+    <div class="row" style="margin-top:14px"><a class="btn gold" href="https://www.pa.gov/en/agencies/education/programs-and-services/educators/certification/current-pa-educators/level-i-to-level-ii.html" target="_blank" rel="noopener">PDE: Level I to Level II</a><a class="btn ghost" href="https://www.pa.gov/agencies/education/programs-and-services/educators/certification/help/certification-faqs/level-ii-certification.html" target="_blank" rel="noopener">PDE Level II FAQs</a></div>
+    <p class="note" style="margin-top:8px">Questions about certification? Dr. Ashley Rowe, Office of Certification (ARowe@wcupa.edu), can point you in the right direction. PDE's rules decide what counts, so check their pages for the latest.</p>
   </section>
   <section class="panel">
     <h2>Your First Steps</h2>
@@ -467,7 +722,7 @@ footer{background:#fff}
     <div class="tl" id="pTl"></div>
     <p class="note" style="margin-top:10px" id="pEst"></p>
     <div class="callout plan-cta"><p><strong>Want to go faster or slower?</strong> These are just samples. Tell us how many courses fit each fall, spring and summer, and see exactly when you could finish.</p><p style="margin-top:10px"><a class="btn gold" href="#path">Build My Own Plan</a></p></div>
-    <p class="note">Sample plans built from our two-year graduate course rotation and the draft Summer 2027 WSMI schedule. Course offerings can change, and your actual plan depends on your assessment tests, transfer credit, and course availability.</p>
+    <p class="note">Sample plans built from our two-year graduate course rotation and the Summer 2027 WSMI schedule. Course offerings can change, and your actual plan depends on your assessment tests, transfer credit, and course availability.</p>
   </section>
   <section class="panel">
     <h2>What to Bring to Your First Meeting</h2>
@@ -480,7 +735,7 @@ footer{background:#fff}
 
 <!-- TESTS -->
 <div class="view" id="v-tests" hidden>
-  <div><p class="kick">Prospective Students</p><h1>Ace the Assessment Tests!</h1><p class="lede">Each test you pass at 70% or higher skips a review course: no zero-credit course to pay tuition for, and up to a semester less on your path.</p></div>
+  <div class="page-head grain"><div class="ph-photo"><img class="ph" src="photos/notation-help.jpg" alt="" style="object-position:center 12%"></div><div class="ph-text"><p class="kick">Prospective Students</p><h1>Ace the Assessment Tests!</h1><p class="lede">Each test you pass at 70% or higher skips a review course: no zero-credit course to pay tuition for, and up to a semester less on your path.</p></div></div>
   <section class="panel" id="gat">
     <h2>Prepare for the Graduate Assessment Tests</h2>
     <p>Two online tests in D2L, 90 minutes each, proctored with Proctorio (Google Chrome required). Dr. Fowler grants access, and then you can take them any time. <strong>Finish them four weeks before your first semester (recommended), and no later than two weeks before.</strong> Give yourself several weeks to review!</p>
@@ -495,7 +750,7 @@ footer{background:#fff}
 
 <!-- TRANSFER -->
 <div class="view" id="v-transfer" hidden>
-  <div><p class="kick">Transfer Credit</p><h1>Bring Your Credits With You!</h1><p class="lede">Graduate courses you've already taken elsewhere may count toward your WCU degree. Every request is approved case by case.</p></div>
+  <div class="page-head grain"><div class="ph-photo"><img class="ph" src="photos/tech-lab.jpg" alt="" style="object-position:center 45%"></div><div class="ph-text"><p class="kick">Transfer Credit</p><h1>Bring Your Credits With You!</h1><p class="lede">Graduate courses you've already taken elsewhere may count toward your WCU degree. Every request is approved case by case.</p></div></div>
   <section class="panel">
     <h2>The Basics</h2>
     <div class="sumgrid">
@@ -531,7 +786,7 @@ footer{background:#fff}
 
 <!-- ASSISTANTSHIPS -->
 <div class="view" id="v-ga" hidden>
-  <div><p class="kick">Graduate Assistantships</p><h1>Join Our Team!</h1><p class="lede">A limited number of full-time Graduate Assistantships are available each year. GAs earn tuition support and a stipend while working alongside our faculty.</p></div>
+  <div class="page-head grain"><div class="ph-photo"><img class="ph" src="photos/songwriting-guitar.jpg" alt="" style="object-position:center 50%"></div><div class="ph-text"><p class="kick">Graduate Assistantships</p><h1>Join Our Team!</h1><p class="lede">A limited number of full-time Graduate Assistantships are available each year. GAs earn tuition support and a stipend while working alongside our faculty.</p></div></div>
   <div class="callout"><p><strong>The big date: February 15.</strong> To be considered, you must be accepted to West Chester University by February 15. Most assistantships begin in the fall.</p></div>
   <section class="panel">
     <h2>What a Full-Time GA Receives</h2>
@@ -571,7 +826,7 @@ footer{background:#fff}
 
 <!-- CHECK-UP -->
 <div class="view" id="v-checkup" hidden>
-  <div><p class="kick">My Check-Up</p><h1>Where Am I on the Path?</h1><p class="lede">Choose your program, then mark each requirement done, waived, or planned, and when you plan to take it. Send it to us and we'll fine-tune your plan together.</p></div>
+  <div class="page-head grain"><div class="ph-photo"><img class="ph" src="photos/orff-ensemble.jpg" alt="" style="object-position:center 55%"></div><div class="ph-text"><p class="kick">My Check-Up</p><h1>Where Am I on the Path?</h1><p class="lede">Choose your program, then mark each requirement done, waived, or planned, and when you plan to take it. Send it to us and we'll fine-tune your plan together.</p></div></div>
   <div class="callout"><p><strong>Complete the MUE Progress Check Each Semester.</strong><br>This shows the WSOM which courses you still need.<br>Please use your <strong>personal email address</strong> (Gmail, Yahoo, etc.) to use the MUE Progress Check, not your wcupa.edu account.<br><a class="btn gold" style="margin-top:10px" href="https://script.google.com/macros/s/AKfycbw8GGIsYjKbYsX5Z3mKzyVh00ttC-p8NNOHLUH-eje-DrqfGckxVHKV8zWqnhmcMLIm/exec" target="_blank" rel="noopener">Open the MUE Progress Check</a></p></div>
   <section class="panel">
     <div class="field"><label>My program</label><div class="seg prog" role="group" aria-label="Program" id="cuProg"></div></div>
@@ -608,7 +863,8 @@ footer{background:#fff}
 
 <!-- PLAN MY PATH -->
 <div class="view" id="v-path" hidden>
-  <div><p class="kick">Plan My Path</p><h1>Pace It Your Way!</h1><p class="lede">Tell us when you'd like to start and how many courses fit your life, and we'll map out how you can finish. Then fine-tune it in My Check-Up.</p></div>
+  <div class="page-head grain"><div class="ph-photo"><img class="ph" src="photos/movement-line.jpg" alt="" style="object-position:center 55%"></div><div class="ph-text"><p class="kick">Plan My Path</p><h1>Pace It Your Way!</h1><p class="lede">Tell us when you'd like to start and how many courses fit your life, and we'll map out how you can finish. Then fine-tune it in My Check-Up.</p></div></div>
+  
   <div class="callout"><p><strong>Complete the MUE Progress Check Each Semester.</strong><br>This shows the WSOM which courses you still need.<br>Please use your <strong>personal email address</strong> (Gmail, Yahoo, etc.) to use the MUE Progress Check, not your wcupa.edu account.<br><a class="btn gold" style="margin-top:10px" href="https://script.google.com/macros/s/AKfycbw8GGIsYjKbYsX5Z3mKzyVh00ttC-p8NNOHLUH-eje-DrqfGckxVHKV8zWqnhmcMLIm/exec" target="_blank" rel="noopener">Open the MUE Progress Check</a></p></div>
   <section class="panel" id="bp">
     <h2>Build My Plan</h2>
@@ -652,7 +908,8 @@ footer{background:#fff}
     </tbody></table></div>
     <p class="note" style="margin-top:8px">From our two-year graduate course rotation. Offerings can change, so always confirm sections in RamPortal before you register.</p>
   </section>
-  <section class="panel">
+  <section class="panel texture tips">
+    <img class="tx" src="photos/orff-circle.jpg" alt="" loading="lazy">
     <h2>Pacing Tips From Our Team</h2>
     <ul style="margin:0">
       <li><strong>MUE 500 often works best in a 15-week term.</strong> It's reading and writing heavy, and many students prefer fall over the condensed 5-week summer session.</li>
@@ -672,9 +929,21 @@ footer{background:#fff}
 
 <!-- SUMMER -->
 <div class="view" id="v-summer" hidden>
-  <div><p class="kick">WSMI &amp; Summer</p><h1>Summer Is Where the Magic Happens!</h1><p class="lede">The Wells School Music Institute (WSMI) brings music educators together for online courses and week-long, in-person intensives. Here's where each Summer 2027 course can count.</p></div>
+  <div class="page-head grain"><div class="ph-photo"><img class="ph" src="photos/movement-arms.jpg" alt="" style="object-position:center 30%"></div><div class="ph-text"><p class="kick">WSMI &amp; Summer</p><h1>Summer Is Where the Magic Happens!</h1><p class="lede">The Wells School Music Institute (WSMI) brings music educators together for online courses and week-long, in-person intensives. Here's where each Summer 2027 course can count.</p></div></div>
+  <div class="photo-strip mosaic" id="wsmiPhotos">
+    <figure class="m-big"><img src="photos/singing-game.jpg" alt="Two teachers laughing as they hold hands in a Kodály singing game" loading="lazy" style="object-position:center 30%"><figcaption>Kodály</figcaption></figure>
+    <figure class="m-tall"><img src="photos/orff-movement.jpg" alt="A teacher dancing in the middle of a circle during a movement class" loading="lazy" style="object-position:center 35%"><figcaption>Movement</figcaption></figure>
+    <figure class=""><img src="photos/drumset.jpg" alt="Teachers with headphones playing electronic drum kits" loading="lazy"><figcaption>Drum Set</figcaption></figure>
+    <figure class=""><img src="photos/orff-instruments.jpg" alt="Teachers playing Orff xylophones and metallophones" loading="lazy"><figcaption>Orff</figcaption></figure>
+    <figure class="m-wide"><img src="photos/mmm-band.jpg" alt="A Modern Music Making class with guitars, bass, a microphone and a tambourine on stage" loading="lazy" style="object-position:center 50%"><figcaption>Modern Music Making</figcaption></figure>
+    <div class="m-say">One week can change your teaching.<small>Week-long, in-person intensives every summer, plus online courses.</small></div>
+    <figure class=""><img src="photos/tech-lab-class.jpg" alt="A class creating music in the computer lab, with keyboards and a guitar" loading="lazy" style="object-position:center 50%"><figcaption>Songwriting</figcaption></figure>
+    <figure class=""><img src="photos/line-game.jpg" alt="Two lines of teachers holding hands during a partner game" loading="lazy" style="object-position:center 30%"><figcaption>Games</figcaption></figure>
+    <figure class=""><img src="photos/cohort-classroom.jpg" alt="A summer class of teachers in Wells shirts posing together" loading="lazy"><figcaption>Your Cohort</figcaption></figure>
+    <figure class=""><img src="photos/orff-graduates.jpg" alt="Music teachers on stage holding their Orff Schulwerk level certificates" loading="lazy"><figcaption>Certificates</figcaption></figure>
+  </div>
   <div class="callout ok"><p><strong>Is WSMI required? No!</strong> Every required M.M. course runs online in the fall or spring, so you can finish the degree without any summer or WSMI courses. Summers are a great way to move faster or pick up electives. Most fall and spring electives meet in person on campus, so ask us about online elective options. Want to see a fall-and-spring-only plan? Set <em>Courses each summer</em> to None in <a href="#path">Build My Plan</a>.</p></div>
-  <div class="callout"><p><strong>Draft schedule:</strong> Summer 2027 dates below are from our planning draft and may change. The official schedule will be posted on the <a href="https://www.wcupa.edu/music/wsmi.aspx" target="_blank" rel="noopener">WSMI website</a>. Confirm with your advisor how a course counts before you register.</p></div>
+  <div class="callout"><p><strong>The Summer 2027 schedule is posted!</strong> These dates match the <a href="https://www.wcupa.edu/music/wsmi.aspx" target="_blank" rel="noopener">WSMI website</a>, and enrollment opens in early spring. Confirm with your advisor how a course counts before you register.</p></div>
   <section class="panel">
     <h2>Summer 2027 Courses for Graduate Students</h2>
     <div class="row" style="margin-bottom:12px" role="group" aria-label="Filter by area" id="wsF">
@@ -696,17 +965,18 @@ footer{background:#fff}
       <div class="card pw"><h3>The Commercial Music Pathway</h3><span class="pill">9–12 credits</span><p>Meet your students where their music lives! Get behind the kit, learn the technology behind today's music, write songs with your students, and launch modern band and popular-music experiences in your school. This pathway is built for educators ready to grow programs that reach every student!</p><ul><li>MUE 545 Drumset: Jun 21–25</li><li>MUE 514 Technology for Music Educators: Jun 28–Jul 30 (online)</li><li>MUE 556 Songwriting for Music Educators: Jul 6–12 (hybrid)</li><li>MUE 555 Modern Music Making: Jul 26–30</li></ul></div>
     </div>
     </div>
-    <div class="scroll" id="wsTbl"><table class="stack"><thead><tr><th>Course</th><th>Counts Toward</th><th>Dates (Draft)</th><th>Format</th></tr></thead><tbody id="wsBody"></tbody></table></div>
+    <div class="scroll" id="wsTbl"><table class="stack"><thead><tr><th>Course</th><th>Counts Toward</th><th>Dates</th><th>Format</th></tr></thead><tbody id="wsBody"></tbody></table></div>
   </section>
 </div>
 
 <!-- CERTIFICATES -->
 <div class="view" id="v-certs" hidden>
-  <div><p class="kick">Graduate Certificates</p><h1>Grow Your Toolkit!</h1><p class="lede">Focused, credit-bearing credentials for in-service music educators, designed around your summers. Each one appears on your WCU academic record.</p></div>
+  <div class="page-head grain grp"><div class="ph-photo"><img class="ph" src="photos/orff-graduates.jpg" alt="" style="object-position:center 58%"></div><div class="ph-text"><p class="kick">Graduate Certificates</p><h1>Grow Your Toolkit!</h1><p class="lede">Focused, credit-bearing credentials for in-service music educators, designed around your summers. Each one appears on your WCU academic record.</p></div></div>
   <div class="callout"><p><strong>Working on the M.M. too?</strong> Certificate courses can often count as M.M. supportive electives. Talk with us so your plan makes every credit count!</p></div>
   <section class="panel">
     <h2>Orff-Schulwerk Certificate <span class="pill">18 credits · 3 summers</span></h2>
     <p>Active, joyful music making through singing, speech, movement, recorder, and the Orff instrumentarium. Levels run in person at WSMI each June.</p>
+    <figure class="inline-photo"><img src="photos/orff-circle.jpg" alt="Orff Schulwerk students standing in a large circle on the concert hall stage" loading="lazy"><figcaption>Orff levels meet on the concert hall stage at WSMI.</figcaption></figure>
     <div class="cert">
       <div class="lvl"><b>Summer 1</b><span>Level I: MUE 570 Basic Musicianship (2), MUE 571 Recorder (1), MUE 572 Movement (1) · 4 credits</span></div>
       <div class="lvl"><b>Summer 2</b><span>Level II: MUE 573 Basic Musicianship (2), MUE 574 Recorder (1), MUE 575 Movement (1), MUE 579 Recorder Ensemble I (1), MUE 580 Movement I (1) · 6 credits</span></div>
@@ -742,7 +1012,7 @@ footer{background:#fff}
 
 <!-- LET'S TALK -->
 <div class="view" id="v-checkin" hidden>
-  <div><p class="kick">Let's Talk</p><h1>We're Here for You!</h1><p class="lede">A quick conversation goes a long way. Book a Check-In whenever your plan changes, a question comes up, or you're ready to start your Final Project.</p></div>
+  <div class="page-head grain"><div class="ph-photo"><img class="ph" src="photos/singing-game.jpg" alt="" style="object-position:center 35%"></div><div class="ph-text"><p class="kick">Let's Talk</p><h1>We're Here for You!</h1><p class="lede">A quick conversation goes a long way. Book a Check-In whenever your plan changes, a question comes up, or you're ready to start your Final Project.</p></div></div>
   <div class="two">
     <section class="panel">
       <h2>Book a Check-In</h2>
@@ -780,7 +1050,7 @@ footer{background:#fff}
 
 <!-- FINISH -->
 <div class="view" id="v-finish" hidden>
-  <div><p class="kick">Finish Line</p><h1>You're Almost There!</h1><p class="lede">Your final-year checklist, from your Final Project to Commencement. Tick items off as you go; your checks stay in this browser only.</p></div>
+  <div class="page-head grain grp"><div class="ph-photo"><img class="ph" src="photos/cohort-wells-shirts.jpg" alt="" style="object-position:center 55%"></div><div class="ph-text"><p class="kick">Finish Line</p><h1>You're Almost There!</h1><p class="lede">Your final-year checklist, from your Final Project to Commencement. Tick items off as you go; your checks stay in this browser only.</p></div></div>
   <div class="two">
     <section class="panel">
       <h2>The Year Before You Finish</h2>
@@ -809,7 +1079,7 @@ footer{background:#fff}
 
 <!-- HELP -->
 <div class="view" id="v-help" hidden>
-  <div><p class="kick">Help &amp; Contacts</p><h1>We're Here to Help!</h1><p class="lede">Questions are always welcome. Here's who to reach and the best way to reach them.</p></div>
+  <div class="page-head grain grp"><div class="ph-photo"><img class="ph" src="photos/cohort-classroom.jpg" alt="" style="object-position:center 50%"></div><div class="ph-text"><p class="kick">Help &amp; Contacts</p><h1>We're Here to Help!</h1><p class="lede">Questions are always welcome. Here's who to reach and the best way to reach them.</p></div></div>
   <section class="panel">
     <h2>Your Team</h2>
     <div class="cards">
@@ -838,7 +1108,7 @@ footer{background:#fff}
 
 <!-- LINKS -->
 <div class="view" id="v-links" hidden>
-  <div><p class="kick">Links</p><h1>Everything in One Place</h1></div>
+  <div class="page-head grain"><div class="ph-photo"><img class="ph" src="photos/orff-mallets.jpg" alt="" style="object-position:center 55%"></div><div class="ph-text"><p class="kick">Links</p><h1>Everything in One Place</h1></div></div>
   <div class="links" id="lk"></div>
 </div>
 
@@ -1195,6 +1465,7 @@ const LK=[
  ["Theory Test Description","What the theory test covers (PDF)","https://recap.wcupa.edu/music/documents/GPT%20Theory%20Description.pdf"],
  ["Transfer Credit Request Form","For graduate credit from another school","https://gradadmissions.wcupa.edu/register/transfercredits"],
  ["Transfer Pre-Approval Form","Before taking a course elsewhere (PDF)","https://www.wcupa.edu/_admissions/SCH_DGR/documents/Graduate%20Transfer%20of%20Credit%20Pre-Approval%20form-New.pdf"],
+ ["PA Level II Certification","PDE's Level I to Level II steps","https://www.pa.gov/en/agencies/education/programs-and-services/educators/certification/current-pa-educators/level-i-to-level-ii.html"],
  ["Graduate Assistantships","Tuition waiver, stipend, how to apply","https://www.wcupa.edu/_admissions/sch_dgr/assistantships.aspx"],
  ["Book a Check-In","Dr. Gumble's booking page",BOOK]];
 $('lk').innerHTML=LK.map(([t,d,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener"><b>${esc(t)}</b><span>${esc(d)}</span></a>`).join('');
@@ -1252,5 +1523,9 @@ function subs(){var n=document.getElementById('sub');if(n)n.querySelectorAll('a[
 document.querySelectorAll('.jump button[data-to]').forEach(function(b){dec(b,b.dataset.to)});
 var n=document.getElementById('sub');if(n){subs();new MutationObserver(subs).observe(n,{childList:true})}
 })();</script>
+<script id="reveal-js">(function(){if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var els=document.querySelectorAll('.collage>*,.rows .row2,.mosaic>*,.journey a,.inline-photo');
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -40px 0px'});
+els.forEach(function(el){el.classList.add('reveal');io.observe(el)});})();</script>
 </body>
 </html>
