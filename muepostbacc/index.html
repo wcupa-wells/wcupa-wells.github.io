@@ -4,14 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Post-Bacc Hub</title>
+<meta name="claude:search" content="WCU Post-Baccalaureate Music Education certification hub: requirements, course path planner, personal check-up, APS and Teacher Candidacy, field experience, student teaching, and contacts.">
 <meta name="claude:search" content="A student hub for the Post-Baccalaureate Teacher Certification in Music Education at the Wells School of Music. Students follow getting-started steps, check off certification requirements by category and plan when they will take the rest, then email that Check-Up to the department chair. Includes summer institute courses mapped to requirement categories, online APS and teacher candidacy steps, field and student teaching guidance, a finish-line checklist and links, in purple and gold.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Questrial&family=Carlito:ital,wght@0,400;0,700;1,400&display=swap">
 <style>
 :root{color-scheme:light dark;
-  --purple:#2D1B4E;--purple-2:light-dark(#46306F,#8E74C4);--gold:#F0B730;--gold-ink:light-dark(#7A5A00,#F0B730);
+  --purple:#382140;--purple-2:light-dark(#5A3A6E,#8E74C4);--gold:#FFC72C;--gold-ink:light-dark(#7A5A00,#FFC72C);
   --bg:light-dark(#FBFAFD,#141020);--surface:light-dark(#FFFFFF,#1D172C);--tint:light-dark(#F3EFF8,#251D38);--line:light-dark(#DED7EA,#3A3052);
-  --fg:light-dark(#211833,#EEE9F6);--muted:light-dark(#5E5470,#B4AACB);--link:light-dark(#46306F,#F0B730);
+  --fg:light-dark(#211833,#EEE9F6);--muted:light-dark(#5E5470,#B4AACB);--link:light-dark(#5A3A6E,#FFC72C);
   --ok:light-dark(#1F7A4D,#7BD3A4);--ok-bg:light-dark(#E3F4EA,#163126);--warn:light-dark(#8A5A00,#F3C565);--warn-bg:light-dark(#FFF2D1,#352812);--bad:light-dark(#A3283A,#F29AA7);--bad-bg:light-dark(#FBE4E7,#3A1A21);
   --head:"Century Gothic","Questrial","Avenir Next",sans-serif;--body:"Calibri","Carlito","Segoe UI",system-ui,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -54,14 +55,14 @@ main{padding-block:28px 56px}
 .card span{font-size:15px;color:var(--muted)}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;gap:8px;font-size:15px;background:var(--purple);color:#fff;border:0;border-radius:8px;padding:10px 16px;cursor:pointer;text-decoration:none}
-.btn.gold{background:var(--gold);color:#2D1B4E}
+.btn.gold{background:var(--gold);color:#382140}
 .btn.ghost{background:transparent;color:var(--fg);border:1px solid var(--line)}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .note{font-size:14px;color:var(--muted)}
 .confirm{display:inline-block;background:var(--warn-bg);color:var(--warn);border-radius:4px;padding:0 6px;font-size:13px;font-weight:700}
 .steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:12px}
 .steps li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start}
-.steps li::before{content:counter(s);font-family:var(--head);width:32px;height:32px;border-radius:50%;background:var(--gold);color:#2D1B4E;display:grid;place-items:center}
+.steps li::before{content:counter(s);font-family:var(--head);width:32px;height:32px;border-radius:50%;background:var(--gold);color:#382140;display:grid;place-items:center}
 .callout{border-left:4px solid var(--gold);background:var(--tint);border-radius:8px;padding:12px 14px}
 .callout p{margin:0;max-width:none}
 /* profile picker */
@@ -106,7 +107,7 @@ th{background:var(--purple);color:#fff;font:400 14px var(--head);text-align:left
 td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:top}
 tr:nth-child(even) td{background:var(--tint)}
 .tag{display:inline-block;font-size:13px;font-weight:700;border-radius:999px;padding:1px 9px;margin:2px 4px 2px 0;background:var(--tint);color:var(--purple-2)}
-.tag.c1{background:#E8E1F5;color:#46306F}.tag.c2{background:#DDEBF7;color:#1D4E79}.tag.c3{background:#FFF2D1;color:#7A5A00}.tag.c4{background:#E3F4EA;color:#1F7A4D}
+.tag.c1{background:#E8E1F5;color:#5A3A6E}.tag.c2{background:#DDEBF7;color:#1D4E79}.tag.c3{background:#FFF2D1;color:#7A5A00}.tag.c4{background:#E3F4EA;color:#1F7A4D}
 .links{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
 .links a{display:grid;gap:2px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);text-decoration:none;color:var(--fg)}
 .links a:hover{border-color:var(--gold)}
@@ -114,8 +115,8 @@ tr:nth-child(even) td{background:var(--tint)}
 .links a span{font-size:14px;color:var(--muted)}
 .fin{list-style:none;padding:0;margin:0;display:grid;gap:8px}
 .fin li{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
-.fin input{width:22px;height:22px;margin-top:2px;accent-color:#46306F}
-.celebrate{background:var(--gold);color:#2D1B4E;border-radius:14px;padding:22px;text-align:center}
+.fin input{width:22px;height:22px;margin-top:2px;accent-color:#5A3A6E}
+.celebrate{background:var(--gold);color:#382140;border-radius:14px;padding:22px;text-align:center}
 .celebrate h2{border:0;margin:0 0 6px;padding:0}.celebrate p{margin:0 auto}
 footer{border-top:1px solid var(--line);padding-block:20px;color:var(--muted);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
@@ -126,28 +127,28 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-betw
 <style id="studio-skin">
 /* Studio look: dark purple side navigation, soft white cards, gold accents */
 :root{
-  --purple:#22133A;--purple-2:light-dark(#4B2E83,#B8A3E3);--gold:#F2B53A;--gold-ink:light-dark(#7A5600,#F2B53A);
+  --purple:#382140;--purple-2:light-dark(#5A3A6E,#B8A3E3);--gold:#FFC72C;--gold-ink:light-dark(#7A5600,#FFC72C);
   --bg:light-dark(#F5F3F8,#120C1E);--surface:light-dark(#FFFFFF,#1C1530);--tint:light-dark(#F8F6FB,#241B3A);--line:light-dark(#E8E4EF,#33284A);
-  --fg:light-dark(#22133A,#EEE9F6);--muted:light-dark(#6B6180,#B4AACB);--link:light-dark(#4B2E83,#F2B53A);
+  --fg:light-dark(#382140,#EEE9F6);--muted:light-dark(#6B6180,#B4AACB);--link:light-dark(#5A3A6E,#FFC72C);
   --head:"Century Gothic","Questrial","Avenir Next",sans-serif;--body:"Calibri","Carlito","Segoe UI",system-ui,sans-serif;
-  --card-shadow:0 1px 2px rgba(34,19,58,.05),0 4px 16px rgba(34,19,58,.04);
+  --card-shadow:0 1px 2px rgba(56,33,64,.05),0 4px 16px rgba(56,33,64,.04);
 }
 body{background:var(--bg)}
 .app{display:flex;flex-wrap:wrap;min-height:100vh;align-items:stretch;align-content:flex-start}
-.side{flex:1 1 100%;position:sticky;top:0;z-index:50;background:rgba(34,19,58,.88);-webkit-backdrop-filter:saturate(160%) blur(16px);backdrop-filter:saturate(160%) blur(16px);
+.side{flex:1 1 100%;position:sticky;top:0;z-index:50;background:rgba(56,33,64,.88);-webkit-backdrop-filter:saturate(160%) blur(16px);backdrop-filter:saturate(160%) blur(16px);
   border-bottom:1px solid rgba(255,255,255,.12);color:#fff;padding:10px 14px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
 .side-brand{display:block;line-height:0;padding:0 8px}
 .side-logo{width:118px;height:auto;filter:none}
-.side-sub{font-family:var(--head);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#F2B53A;padding:0 8px}
+.side-sub{font-family:var(--head);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#FFC72C;padding:0 8px}
 .side-sub{display:none}
 .menu-btn{margin-left:auto;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#fff;font:700 15px var(--body);cursor:pointer}
 .side .tabs{display:none;flex:1 1 100%;flex-direction:column;gap:2px;margin:0;max-height:calc(100vh - 80px);overflow-y:auto;padding:6px 0 4px}
 .side.open .tabs{display:flex}
-.side.open .menu-btn{background:#F2B53A;color:#22133A;border-color:#F2B53A}
+.side.open .menu-btn{background:#FFC72C;color:#382140;border-color:#FFC72C}
 .side .tab{display:flex;align-items:center;gap:10px;flex:none;min-height:44px;padding:0 14px;border-radius:10px;background:transparent;color:#D9D2E3;opacity:1;
   font-family:var(--body);font-size:16px;letter-spacing:0;text-transform:none;text-decoration:none;white-space:nowrap}
 .side .tab:hover{background:rgba(255,255,255,.07);color:#fff}
-.side .tab[aria-current=page]{background:rgba(242,181,58,.14);color:#F2B53A;font-weight:700}
+.side .tab[aria-current=page]{background:rgba(255,199,44,.14);color:#FFC72C;font-weight:700}
 .side .tab .ic{flex:none}
 .side-help{display:none}
 @media(max-width:959px){html{scroll-padding-top:76px}}
@@ -157,17 +158,17 @@ body{background:var(--bg)}
 .topbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding-top:24px;width:100%}
 .crumb{font-size:14px;color:var(--muted)}
 .topnote{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px 6px 5px 12px}
-.pillb{font-family:var(--head);font-size:11px;letter-spacing:.12em;text-transform:uppercase;background:#22133A;color:#F2B53A;border-radius:999px;padding:3px 10px}
+.pillb{font-family:var(--head);font-size:11px;letter-spacing:.12em;text-transform:uppercase;background:#382140;color:#FFC72C;border-radius:999px;padding:3px 10px}
 @media(min-width:960px){
   .app{flex-wrap:nowrap}
   .content{flex:1 1 0}
-  .side{flex:0 0 268px;position:sticky;top:0;height:100vh;overflow-y:auto;padding:30px 18px 22px;gap:26px;flex-direction:column;flex-wrap:nowrap;align-items:stretch;background:#22133A;-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom:0}
+  .side{flex:0 0 268px;position:sticky;top:0;height:100vh;overflow-y:auto;padding:30px 18px 22px;gap:26px;flex-direction:column;flex-wrap:nowrap;align-items:stretch;background:#382140;-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom:0}
   .side-sub{display:block}
   .side .tabs{max-height:none;padding:0}
   .side-logo{width:184px}
   .menu-btn{display:none}
   .side .tabs{display:flex;flex-direction:column;overflow:visible}
-  .side-help{display:grid;gap:4px;margin-top:auto;background:#2E1C4C;border-radius:14px;padding:18px}
+  .side-help{display:grid;gap:4px;margin-top:auto;background:#4A2D55;border-radius:14px;padding:18px}
   .side-help b{font-size:15px}.side-help span{font-size:14px;color:#C9BEDB;margin-bottom:10px}
   .side-help .btn{min-height:42px;font-size:14px}
 }
@@ -178,25 +179,25 @@ h3{font-family:var(--head);font-weight:400;font-size:16px;letter-spacing:.04em;t
 .kick,.eyebrow{font-family:var(--head);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-ink)}
 .lede{color:var(--muted)}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:26px 28px;box-shadow:var(--card-shadow)}
-.hero{background:#22133A;border-radius:20px;padding:clamp(26px,4vw,44px);gap:18px}
+.hero{background:#382140;border-radius:20px;padding:clamp(26px,4vw,44px);gap:18px}
 .hero h1{font-size:clamp(32px,4.6vw,48px);color:#fff}
-.hero .kick{color:#F2B53A}
-.hero p{color:#D9D2E3}.hero strong{color:#F2B53A}
+.hero .kick{color:#FFC72C}
+.hero p{color:#D9D2E3}.hero strong{color:#FFC72C}
 .hero .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)!important}
 .hero .kick{font-size:12px;margin:0}
 .cards{gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
 .card{border-radius:16px;padding:22px;gap:8px;box-shadow:var(--card-shadow);transition:box-shadow .2s,transform .2s,border-color .2s}
-.card:hover{border-color:var(--line);box-shadow:0 10px 28px rgba(34,19,58,.10);transform:translateY(-2px)}
+.card:hover{border-color:var(--line);box-shadow:0 10px 28px rgba(56,33,64,.10);transform:translateY(-2px)}
 .card b{font-size:17px;letter-spacing:.04em;text-transform:uppercase}
 .btn{font-family:var(--body);font-weight:700;font-size:16px;border-radius:12px;min-height:46px;padding:10px 20px;letter-spacing:0;text-transform:none}
-.btn.gold{background:#F2B53A;color:#22133A}
+.btn.gold{background:#FFC72C;color:#382140}
 .btn.ghost{background:var(--surface);border:1px solid var(--line);color:var(--fg)}
 .callout{border:1px solid light-dark(#F2D488,#5A4520);border-radius:14px;background:light-dark(#FFF7E3,#2A2113);padding:16px 18px}
 .callout.warn{border-color:light-dark(#F2C7A0,#5A3520)}
-.steps li::before{background:#22133A;color:#F2B53A;border-radius:10px}
+.steps li::before{background:#382140;color:#FFC72C;border-radius:10px}
 .seg{border-radius:12px;background:var(--surface);border:1px solid var(--line);padding:4px;gap:4px}
 .seg button,.seg a{border-radius:9px}
-.seg button[aria-pressed=true],.seg a[aria-current=page]{background:#22133A;color:#fff}
+.seg button[aria-pressed=true],.seg a[aria-current=page]{background:#382140;color:#fff}
 .tl div{border-radius:12px;background:var(--surface)}
 .cat{border-radius:16px;box-shadow:var(--card-shadow);border:1px solid var(--line)}
 .field input,.field textarea,.field select,.ctl select{border-radius:10px;background:var(--surface)}
@@ -209,13 +210,13 @@ td{border-top:1px solid var(--line)}
 .scroll{border-radius:12px}
 .tag{border-radius:999px}
 .links a{border-radius:14px;box-shadow:var(--card-shadow)}
-.links a:hover{border-color:var(--line);box-shadow:0 8px 22px rgba(34,19,58,.09)}
+.links a:hover{border-color:var(--line);box-shadow:0 8px 22px rgba(56,33,64,.09)}
 .fin li{border-radius:12px;background:var(--surface)}
-.celebrate{border-radius:20px;background:#F2B53A;color:#22133A}
+.celebrate{border-radius:20px;background:#FFC72C;color:#382140}
 footer{border-top:1px solid var(--line);margin-top:auto}
-:focus-visible{outline:3px solid #F2B53A;outline-offset:2px}
-.goldword{color:light-dark(#A87600,#F2B53A)}
-.promise .goldword,.hero .goldword{color:#F2B53A}
+:focus-visible{outline:3px solid #FFC72C;outline-offset:2px}
+.goldword{color:light-dark(#A87600,#FFC72C)}
+.promise .goldword,.hero .goldword{color:#FFC72C}
 @media(prefers-reduced-motion:reduce){.card,.card:hover{transition:none;transform:none}}
 #bp .ctl button[aria-pressed=true]{background:var(--tint);color:var(--purple-2);border-color:var(--purple-2)}
 #bp .tl div{grid-template-columns:96px 1fr}
@@ -267,26 +268,165 @@ h3,.card b{font-weight:500}
 
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <style id="welcome-tour">
-.tour-on{outline:3px solid #F2B53A!important;outline-offset:5px;border-radius:12px;animation:tourPulse 1.6s ease-in-out 2}
+.tour-on{outline:3px solid #FFC72C!important;outline-offset:5px;border-radius:12px;animation:tourPulse 1.6s ease-in-out 2}
 @keyframes tourPulse{50%{outline-offset:9px}}
 @media(prefers-reduced-motion:reduce){.tour-on{animation:none}}
-.tour-card{position:fixed;right:24px;bottom:24px;z-index:1000;width:min(360px,calc(100vw - 32px));background:#22133A;color:#fff;border:2px solid #F2B53A;border-radius:16px;padding:18px 18px 14px;box-shadow:0 18px 50px rgba(20,8,40,.35);font-family:var(--body,Calibri,Carlito,sans-serif)}
+.tour-card{position:fixed;right:24px;bottom:24px;z-index:1000;width:min(360px,calc(100vw - 32px));background:#382140;color:#fff;border:2px solid #FFC72C;border-radius:16px;padding:18px 18px 14px;box-shadow:0 18px 50px rgba(20,8,40,.35);font-family:var(--body,Calibri,Carlito,sans-serif)}
 .tour-card[hidden]{display:none}
-.tour-card .tour-step{font:12px var(--head,'Century Gothic',sans-serif);letter-spacing:.18em;text-transform:uppercase;color:#F2B53A;margin:0 0 4px}
+.tour-card .tour-step{font:12px var(--head,'Century Gothic',sans-serif);letter-spacing:.18em;text-transform:uppercase;color:#FFC72C;margin:0 0 4px}
 .tour-card h2{font:400 20px var(--head,'Century Gothic',sans-serif);text-transform:uppercase;margin:0 0 6px;color:#fff;letter-spacing:.02em}
 .tour-card p.tour-text{margin:0 0 12px;font-size:16px;line-height:1.45;color:#EDE6F7}
 .tour-card .tour-row{display:flex;gap:8px;align-items:center}
 .tour-card button{font:700 15px var(--body,Calibri,Carlito,sans-serif);border-radius:999px;min-height:40px;padding:8px 16px;cursor:pointer;border:1px solid rgba(255,255,255,.45);background:transparent;color:#fff}
-.tour-card button.tour-next{background:#F2B53A;border-color:#F2B53A;color:#22133A;margin-left:auto}
+.tour-card button.tour-next{background:#FFC72C;border-color:#FFC72C;color:#382140;margin-left:auto}
 .tour-card button.tour-skip{border:0;padding-inline:6px;text-decoration:underline;font-weight:400}
 .tour-link{font:700 13px var(--body,Calibri,Carlito,sans-serif);border:1px solid var(--line,#ddd);background:transparent;color:inherit;border-radius:999px;padding:6px 12px;cursor:pointer;min-height:34px;margin-left:auto;margin-right:10px}
 @media(max-width:600px){.tour-card{left:16px;right:16px;bottom:16px;width:auto}}
 </style>
 <style id="sub-icons">#sub a,.jump button{display:inline-flex;align-items:center;gap:8px}#sub a .si,.jump button .si{flex:0 0 auto;opacity:.85}#sub a[aria-current=page] .si{opacity:1}#sub[hidden]{display:none!important}
-.btn.ghost[aria-pressed=true]{background:#22133A;color:#fff;border-color:#22133A}
+.btn.ghost[aria-pressed=true]{background:#382140;color:#fff;border-color:#382140}
 </style>
 </head>
 <body>
+<style id="fx-family">
+/* Dec 23 2026: photo-led look shared by the student hubs (matches the Grad Hub), always light */
+:root:root:root{color-scheme:light;
+  --purple:#382140;--purple-2:#5A3A6E;--gold:#FFC72C;--gold-ink:#7A5600;--gold-line:#D4A129;--deep:#2A1830;
+  --bg:#FBF7EE;--surface:#fff;--tint:#F4EFF8;--line:#E3DCEA;--fg:#2A1A33;--muted:#5F5568;--link:#5A3A6E;--on-purple:#fff;
+  --ok:#1F7A4D;--ok-bg:#E3F4EA;--warn:#7A4E00;--warn-bg:#FFF2D1;--bad:#A3283A;--bad-bg:#FBE4E7;
+  --band2:#F4EFF8;--band3:#FFF6DA;--gut:clamp(16px,3.5vw,44px);--card-shadow:none}
+body{background:var(--bg);color:var(--fg)}
+.side{background:rgba(56,33,64,.95)}
+@media(min-width:960px){.side{background:#382140}.side-help{background:#4A2D55}}
+.side .tab[aria-current=page]{background:rgba(255,199,44,.16);color:#FFC72C}
+main.wrap{padding-top:8px;width:100%}
+.view{gap:0;grid-template-columns:minmax(0,1fr);width:100%}
+.view>*{margin-bottom:26px;min-width:0}
+/* type */
+h1{font-family:var(--head);font-weight:600;text-transform:none;letter-spacing:-.01em;font-size:clamp(34px,4.6vw,54px);line-height:1.04;color:var(--purple)}
+h2{font-family:var(--head);font-weight:600;text-transform:none;letter-spacing:-.005em;font-size:clamp(24px,2.6vw,31px);line-height:1.12;color:var(--purple);border:0;padding:0;margin-bottom:14px}
+h2.big{font-size:clamp(28px,3.4vw,42px)}
+h3{font-family:var(--body);font-weight:700;font-size:18px;letter-spacing:0;text-transform:none;color:var(--purple-2)}
+.kick,.eyebrow{font-family:var(--body);font-weight:700;font-size:15px;letter-spacing:0;text-transform:none;color:var(--gold-ink)}
+.lede{font-size:19px;line-height:1.45;color:#4A3D55;max-width:60ch}
+/* tab openers: photo on the right, melting into purple */
+.view>.fx-head{position:relative;margin:-8px calc(-1*var(--gut)) 26px;background:var(--deep);color:#fff;overflow:hidden}
+.fx-head .fx-photo{position:relative}
+.fx-head .fx-photo img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;object-position:var(--pm,center 30%)}
+.fx-head .fx-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,24,48,0) 78%,#2A1830 100%)}
+.fx-head .fx-text{position:relative;z-index:3;padding:6px var(--gut) clamp(26px,4vw,40px);display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.fx-head h1{color:#fff;margin:0}.fx-head .goldword,.fx-head .climb{color:var(--gold);text-shadow:none}
+.fx-head .kick,.fx-head .eyebrow{color:var(--gold);margin:0}.fx-head .lede{color:#E9E1F0;margin:0;font-size:18px}
+@media(min-width:900px){
+  .view>.fx-head:not(.fx-hero){min-height:390px;display:flex;align-items:center}
+  .fx-head:not(.fx-hero) .fx-photo{position:absolute;inset:0 0 0 auto;width:var(--w,64%)}
+  .fx-head:not(.fx-hero) .fx-photo img{height:100%;aspect-ratio:auto;object-position:var(--pd,var(--pm,center 30%))}
+  .fx-head:not(.fx-hero) .fx-photo::after{background:linear-gradient(90deg,#2A1830 0%,rgba(42,24,48,.72) calc(var(--f,40%)*.35),rgba(42,24,48,.25) calc(var(--f,40%)*.7),rgba(42,24,48,0) var(--f,40%))}
+  .fx-head:not(.fx-hero) .fx-text{width:var(--t,min(43%,520px));padding:clamp(34px,4vw,54px) 0 clamp(34px,4vw,54px) var(--gut)}
+  .fx-head:not(.fx-hero) h1{font-size:clamp(34px,3.7vw,52px)}
+}
+/* home hero: taller, bigger type */
+.view>.fx-head.fx-hero{margin-bottom:0}
+.fx-hero .fx-photo img{aspect-ratio:16/11}
+.fx-hero h1{font-size:clamp(38px,5.2vw,62px);line-height:1}
+.fx-hero p{color:#E9E1F0;font-size:19px;max-width:46ch;margin:0}
+.fx-hero strong{color:#fff;background:none;box-shadow:inset 0 -.36em 0 rgba(255,199,44,.5)}
+.fx-hero .btn.ghost{background:transparent!important;color:#fff!important;border:1px solid rgba(255,255,255,.55)!important}
+@media(min-width:700px) and (max-width:1279px){.fx-hero .fx-photo img{aspect-ratio:21/9}.fx-hero .fx-text{gap:12px}.fx-hero p{max-width:66ch}}
+@media(min-width:1280px){.view>.fx-head.fx-hero{min-height:var(--hh,510px);display:flex;align-items:center}
+  .fx-hero .fx-photo{position:absolute;inset:0 0 0 auto;width:var(--w,65%)}
+  .fx-hero .fx-photo img{height:100%;aspect-ratio:auto;object-position:var(--pd,var(--pm,center 30%))}
+  .fx-hero .fx-photo::after{background:linear-gradient(90deg,#2A1830 0%,rgba(42,24,48,.6) calc(var(--f,14%)*.4),rgba(42,24,48,0) var(--f,14%))}
+  .fx-hero .fx-text{width:var(--t,36%);padding:32px 0 32px var(--gut);gap:14px}
+  .fx-hero h1{font-size:clamp(38px,3.1vw,48px)}.fx-hero p{font-size:18px}}
+/* sections: full-width bands, no boxes */
+.view>section{margin-inline:calc(-1*var(--gut));margin-bottom:0;padding:clamp(28px,4vw,50px) var(--gut);border:0;border-radius:0;box-shadow:none;background:#fff;scroll-margin-top:0}
+.view>section:nth-of-type(3n+2){background:var(--band2)}
+.view>section:nth-of-type(3n+3){background:var(--band3)}
+.view>section+.callout,.view>section+.privacy,.view>section+div,.view>section+p{margin-top:26px}
+.view>section .panel{border:1px solid var(--line);border-radius:8px;box-shadow:none;padding:18px 20px;background:#fff}
+.view>.two{margin-top:26px}
+.jump,.filters{border-radius:10px}.jump button,.filters button{font-family:var(--body);font-size:16px;border-radius:7px}
+.filters button[aria-pressed=true],.vseg button[aria-pressed=true],.seg button[aria-selected=true]{background:#382140;color:#fff}
+/* small parts, flatter and squarer */
+.btn{border-radius:8px;background:#382140}.btn.gold{background:#FFC72C;color:#382140}.btn.ghost{background:#fff;color:#382140;border:1px solid #382140}
+.card,.lk,.links a,details,.expect>div,.goal,.sem,.ph-step,.who-card,.check li,.rt-row,.tbl,.scroll,.stat,.fin li,.cat{border-radius:8px;box-shadow:none}
+.card:hover{transform:none;border-color:#382140;box-shadow:none}
+.card b{font-family:var(--head);font-weight:600;font-size:20px;letter-spacing:0;text-transform:none;color:#382140}
+.lk strong,summary,.goal .t,.ph-step strong{font-weight:600}
+.callout{border-radius:8px;background:#FFF8E3;border:1px solid #F0DB98}
+.callout.warn{border-color:#EBC48F}
+.steps li::before{background:#FFC72C;color:#382140;border-radius:50%;font-weight:600}
+th{background:#F4EFF8;color:#382140;font:600 14px var(--body);letter-spacing:0;text-transform:none;border-bottom:2px solid #D9CCE6}
+.tbl,.scroll{background:#fff}
+.chairs th{color:#382140}
+.year>h3,.cal h3{font-family:var(--head);font-weight:600;font-size:19px;letter-spacing:0;text-transform:none;color:#382140}
+.promise{border-radius:8px}
+footer{background:#fff}
+/* photo tiles (home doors) */
+.fx-doors{display:grid;gap:8px;grid-template-columns:minmax(0,1fr);margin:8px calc(-1*var(--gut)) 0!important;padding:0}
+.fx-door{position:relative;display:flex;flex-direction:column;background:var(--deep);color:#fff;text-decoration:none;overflow:hidden;border:0;border-radius:0;padding:0;gap:0;transition:none;transform:none!important}
+.fx-door .fx-im{position:relative;flex:1 1 auto;min-height:210px;overflow:hidden}
+.fx-door .fx-im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--p,center 30%);transition:transform .9s ease}
+.fx-door .fx-im::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,24,48,0) 76%,#2A1830 100%)}
+.fx-door:hover .fx-im img{transform:scale(1.035)}
+.fx-door .fx-tx{position:relative;z-index:2;padding:4px 20px 20px;display:grid;gap:4px;align-content:start}
+.fx-door .who{font:700 15px var(--body);letter-spacing:0;text-transform:none;color:var(--gold)}
+.fx-door .what{font:600 clamp(24px,2.4vw,31px)/1.06 var(--head);color:#fff}
+.fx-door .goldword{color:inherit;text-shadow:none}
+.fx-door .go{margin:4px 0 0;font-size:16px;line-height:1.35;color:#DDD2E6}
+.fx-door:hover .what{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:3px;text-underline-offset:5px}
+.fx-door:focus-visible{outline-offset:-4px}
+@media(min-width:760px){.fx-doors{grid-template-columns:repeat(6,minmax(0,1fr))}.fx-door{grid-column:span 2}.fx-door.big{grid-column:span 4}.fx-door.half{grid-column:span 3}.fx-door .fx-im{min-height:230px}.fx-door.big .fx-im{min-height:320px}.fx-door.big .what{font-size:clamp(30px,3.6vw,46px)}}
+/* photo beside words */
+.fx-split{display:grid;gap:26px;grid-template-columns:minmax(0,1fr);align-items:center}
+.fx-split>*{min-width:0}
+.fx-fig{margin:0;position:relative}
+.fx-fig img{display:block;width:100%;aspect-ratio:var(--ar,3/2);object-fit:cover;object-position:var(--p,center)}
+.fx-fig figcaption{position:absolute;left:0;bottom:0;padding:6px 12px;background:#382140;color:#fff;font:600 15px var(--body)}
+@media(min-width:900px){.fx-split{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:44px}.fx-split.flip>.fx-fig{order:-1}.fx-split .fx-fig{margin-right:calc(-1*var(--gut));align-self:stretch}.fx-split.flip .fx-fig{margin:0 0 0 calc(-1*var(--gut))}.fx-split .fx-fig img{height:100%;min-height:320px;aspect-ratio:auto}}
+.view>section.fx-split{overflow:hidden}
+@media(min-width:900px){.view>section.fx-split>.fx-fig{margin-block:calc(-1*clamp(28px,4vw,50px))}}
+/* dark band with a photo under it */
+.view>section.fx-tex{position:relative;background:#26142C;color:#fff;overflow:hidden}
+.fx-tex>.fx-tximg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--p,center);mix-blend-mode:luminosity;opacity:.34;pointer-events:none}
+.fx-tex>*:not(.fx-tximg){position:relative;z-index:2}
+.fx-tex h2,.fx-tex h2.big{color:#fff}.fx-tex>p,.fx-tex>div>p{color:#EADFF2}.fx-tex .eyebrow{color:var(--gold)}
+.fx-tex .cal li{background:#fff;color:var(--fg);border-radius:6px}
+/* photo strip with labels */
+.fx-strip{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr));margin:6px 0 22px}
+.fx-strip figure{margin:0;position:relative;overflow:hidden;min-height:0}
+.fx-strip img{display:block;width:100%;height:100%;aspect-ratio:4/3;object-fit:cover;object-position:var(--p,center)}
+.fx-strip figcaption{position:absolute;left:0;bottom:0;padding:5px 11px;background:#382140;color:#fff;font:600 15px var(--body)}
+.fx-strip .wide{grid-column:span 2}.fx-strip .wide img{aspect-ratio:8/3}
+@media(min-width:760px){.fx-strip{grid-template-columns:repeat(4,minmax(0,1fr))}.fx-strip .wide img{aspect-ratio:auto}}
+@media(max-width:759px){.fx-strip .wide img{aspect-ratio:16/8}}
+/* gentle entrance */
+.fx-rv{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}.fx-rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.fx-rv{opacity:1;transform:none;transition:none}.fx-door .fx-im img{transition:none}}
+@media print{.fx-rv{opacity:1;transform:none}}
+/* photo inside a fold-out section */
+@media(min-width:900px){.fx-split.in{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);align-items:start}.fx-split.in .fx-fig{margin:0}.fx-split.in .fx-fig img{height:auto;min-height:0;aspect-ratio:var(--ar,4/3)}}
+
+/* Post-Bacc: teachers learning together. Conducting symposium hero, WSMI classrooms on every tab */
+.fx-hero .row{margin-top:4px}.fx-hero .btn{padding:10px 14px;font-size:15.5px}
+.view>.fx-hero+.callout{margin:0 calc(-1*var(--gut));border-radius:0;border:0;background:#FFC72C;padding:16px var(--gut)}.fx-hero+.callout a{color:#382140}
+.view>section:has(>.fx-doors){padding-bottom:0;background:#382140;color:#fff}.view>section:has(>.fx-doors) h2{color:#fff}.view>section:has(>.fx-doors)>p{color:#EADFF2}.view>section:has(>.fx-doors)>.note{padding-bottom:26px}.view>section:has(>.fx-doors)>.note a{color:#FFC72C}
+.fx-doors>.fx-door{padding:0}
+.fx-door b{font:600 clamp(23px,2.2vw,29px)/1.08 var(--head)!important;color:#fff}
+.card.fx-door .fx-tx>span:not(.tag):not(.row){color:#E1D6EA;font-size:16.5px;line-height:1.42}
+.card.fx-door .fx-tx .row .btn{font-size:16px;color:#382140!important;background:#FFC72C}
+.card.fx-door .tag{font-size:13px;color:#5C4300;background:#FFE9A8}
+.fx-door .fx-tx{padding-bottom:24px;gap:8px}
+@media(min-width:760px){.fx-door .fx-im{flex:0 0 310px}}
+.fx-bleed{margin:calc(-1*clamp(28px,4vw,50px)) calc(-1*var(--gut)) 28px}.fx-bleed img{aspect-ratio:21/9;max-height:360px}
+.fx-bleed::after{content:"";position:absolute;inset:auto 0 0;height:34%;background:linear-gradient(180deg,rgba(42,24,48,0),rgba(42,24,48,.55))}
+.view>section>h2~h2{margin-top:26px}
+#sub{border-radius:8px;margin-bottom:16px}
+.celebrate{margin-inline:calc(-1*var(--gut));margin-bottom:0;border-radius:0;padding:34px var(--gut)}.celebrate h2{font-size:clamp(28px,3.4vw,42px)}
+.rqc{border-radius:8px}
+.view>.links{margin-top:0}
+</style>
 <div class="app">
 <aside class="side">
   <a class="side-brand" href="#home" aria-label="Post-Bacc Hub home"><img class="side-logo" src="wells-logo-reverse.png" alt="Wells School of Music, West Chester University" width="900" height="337"></a>
@@ -309,12 +449,10 @@ h3,.card b{font-weight:500}
 
 <!-- HOME -->
 <div class="view" id="v-home">
-  <div class="hero">
-    <p class="kick" style="color:var(--gold)">Post-Baccalaureate Teacher Certification in Music Education</p>
+  <div class="fx-head fx-hero" style="--pm:center 30%;--pd:center 40%;--w:62%;--f:15%;--t:41%;--hh:540px"><div class="fx-photo"><img src="photos/mentor-podium.jpg" alt=""></div><div class="fx-text"><p class="kick" style="color:var(--gold)">Post-Baccalaureate Teacher Certification in Music Education</p>
     <h1>Your Pathway to the Classroom Starts Here!</h1>
     <p><strong>Plan</strong> your courses, <strong>share</strong> your progress, and <strong>connect</strong> with people ready to help you cross the finish line!</p>
-    <div class="row"><a class="btn gold" href="#path"><svg class="bi" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h7"/></svg>Plan My Path</a><a class="btn ghost" style="color:#fff;border-color:rgba(255,255,255,.5)" href="#checkup"><svg class="bi" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h11"/></svg>Do My Check-Up</a><a class="btn ghost" style="color:#fff;border-color:rgba(255,255,255,.5)" href="#checkin"><svg class="bi" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>Book a Check-In</a><a class="btn ghost" style="color:#fff;border-color:rgba(255,255,255,.5)" href="#reqs"><svg class="bi" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg>See the Requirements</a></div>
-  </div>
+    <div class="row"><a class="btn gold" href="#path"><svg class="bi" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h7"/></svg>Plan My Path</a><a class="btn ghost" style="color:#fff;border-color:rgba(255,255,255,.5)" href="#checkup"><svg class="bi" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h11"/></svg>Do My Check-Up</a><a class="btn ghost" style="color:#fff;border-color:rgba(255,255,255,.5)" href="#checkin"><svg class="bi" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>Book a Check-In</a><a class="btn ghost" style="color:#fff;border-color:rgba(255,255,255,.5)" href="#reqs"><svg class="bi" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg>See the Requirements</a></div></div></div>
   <div class="callout"><p><strong>Action required for every Cert Student:</strong> submit the online <strong>APS &amp; Teacher Candidacy form</strong> in RamPortal, even if you already have a draft or paper APS. <a href="#aps">See how</a></p></div>
   <section class="panel" id="reqs">
     <h2>Program Requirements</h2>
@@ -325,12 +463,13 @@ h3,.card b{font-weight:500}
   </section>
   <section class="panel">
     <h2>Where Are You on Your Journey?</h2>
-    <div class="two">
-      <a class="card" href="#start"><b>I'm Exploring</b><span>How the program works, which pathway fits you, sample timelines, and booking your first Check-In</span><span class="row" style="margin-top:8px"><span class="btn gold">Prospective Students</span></span></a>
-      <a class="card" href="#path"><b>I'm a Current Cert Student</b><span>Plan My Path, My Check-Up, WSMI &amp; Summer, APS &amp; Candidacy, Field &amp; Student Teaching, and the Finish Line</span><span class="row" style="margin-top:8px"><span class="btn">Current Students</span></span></a>
+    <div class="fx-doors">
+      <a class="card fx-door half" style="--p:center 10%" href="#start"><span class="fx-im"><img src="photos/listening.jpg" alt=""></span><span class="fx-tx"><b>I'm Exploring</b><span>How the program works, which pathway fits you, sample timelines, and booking your first Check-In</span><span class="row" style="margin-top:8px"><span class="btn gold">Prospective Students</span></span></span></a>
+      <a class="card fx-door half" style="--p:center 0%" href="#path"><span class="fx-im"><img src="photos/bass-recorder.jpg" alt=""></span><span class="fx-tx"><b>I'm a Current Cert Student</b><span>Plan My Path, My Check-Up, WSMI &amp; Summer, APS &amp; Candidacy, Field &amp; Student Teaching, and the Finish Line</span><span class="row" style="margin-top:8px"><span class="btn">Current Students</span></span></span></a>
     </div>
   </section>
   <section class="panel" id="overview">
+    <figure class="fx-fig fx-bleed" style="--p:center 38%"><img src="photos/rehearsal-room.jpg" alt="Conducting symposium participants rehearsing together in a bright Wells School of Music room"></figure>
     <h2>About the Program</h2>
     <p>The Post-Baccalaureate Teacher Certification in Music Education is for people who already hold a bachelor's degree and want to earn <strong>Pennsylvania Instructional I certification in Music (PK-12)</strong>. Whether you're coming from another field, hold a music degree without education training, or are already teaching music, there's a pathway designed for you!</p>
     <p>Your plan is built around what you've already done. We review your transcripts and experience together, then map out an individualized <strong>Approved Program of Study (APS)</strong>, so the number of credits varies by student. Much of the program fits around a working life: Chapter 49 courses are online year-round, and music pedagogy happens in the summer at WSMI on our campus.</p>
@@ -345,10 +484,10 @@ h3,.card b{font-weight:500}
   <section class="panel">
     <h2>Three Pathways</h2>
     <p>Which one sounds like you? Tap a pathway to build a sample plan for it.</p>
-    <div class="cards">
-      <a class="card" href="#path" data-bg="md"><b>Music Degree (Non-Ed)</b><span class="tag c3" style="justify-self:start">Most common</span><span>You hold a music degree in performance, theory, composition, or similar. If your transcript matches our undergraduate standard, Category 1 is satisfied and you focus on Categories 2 to 4. Often about 1.5 years.</span></a>
-      <a class="card" href="#path" data-bg="ms"><b>Teaching Now (MSTE)</b><span>You're a full-time music teacher of record. You may complete student teaching in your own classroom through the Modified Student Teaching Experience, with a WCU supervisor observing.</span></a>
-      <a class="card" href="#path" data-bg="nm"><b>Non-Music Degree</b><span>Your bachelor's degree is in another field. You'll work in all four categories, showing Category 1 musicianship through artifacts and assigned courses or lessons. Usually about 2 years or more.</span></a>
+    <div class="fx-doors">
+      <a class="card fx-door " style="--p:center 10%" href="#path" data-bg="md"><span class="fx-im"><img src="photos/baton.jpg" alt=""></span><span class="fx-tx"><b>Music Degree (Non-Ed)</b><span class="tag c3" style="justify-self:start">Most common</span><span>You hold a music degree in performance, theory, composition, or similar. If your transcript matches our undergraduate standard, Category 1 is satisfied and you focus on Categories 2 to 4. Often about 1.5 years.</span></span></a>
+      <a class="card fx-door " style="--p:60% 10%" href="#path" data-bg="ms"><span class="fx-im"><img src="photos/teacher-hearts.jpg" alt=""></span><span class="fx-tx"><b>Teaching Now (MSTE)</b><span>You're a full-time music teacher of record. You may complete student teaching in your own classroom through the Modified Student Teaching Experience, with a WCU supervisor observing.</span></span></a>
+      <a class="card fx-door " style="--p:45% 5%" href="#path" data-bg="nm"><span class="fx-im"><img src="photos/guitar-learn.jpg" alt=""></span><span class="fx-tx"><b>Non-Music Degree</b><span>Your bachelor's degree is in another field. You'll work in all four categories, showing Category 1 musicianship through artifacts and assigned courses or lessons. Usually about 2 years or more.</span></span></a>
     </div>
     <p class="note" style="margin-top:10px">Want the details? See sample timelines in <a href="#start">Getting Started</a> or read the <a href="https://docs.google.com/document/d/1VDa_U_k8x8DkjBTVMujTD_Te7t_qvCJQ1Cw-fd9Vnlg/edit" target="_blank" rel="noopener">WSOM Post-Bacc Handbook</a>.</p>
   </section>
@@ -357,7 +496,7 @@ h3,.card b{font-weight:500}
 
 <!-- GETTING STARTED -->
 <div class="view" id="v-start" hidden>
-  <div><p class="kick">Getting Started</p><h1>Welcome to the Team!</h1><p class="lede">Every plan is individualized. Here's how we build yours together.</p></div>
+  <div class="fx-head" style="--pm:center 10%;--pd:center 10%;--f:6%;--w:58%"><div class="fx-photo"><img src="photos/wells-five.jpg" alt=""></div><div class="fx-text"><p class="kick">Getting Started</p><h1>Welcome to the Team!</h1><p class="lede">Every plan is individualized. Here's how we build yours together.</p></div></div>
   <section class="panel">
     <h2>Your First Steps</h2>
     <ol class="steps">
@@ -380,7 +519,7 @@ h3,.card b{font-weight:500}
     <p id="pDesc"></p>
     <div class="tl" id="pTl"></div>
     <p class="note" style="margin-top:10px" id="pEst"></p>
-    <p class="note">Sample plans starting Spring 2027, built from Spring 2027 offerings, the draft Summer 2027 WSMI schedule, and our two-year graduate course rotation. Course offerings can change, and your actual plan depends on your transcripts, prior experience, and course availability. Want a plan built around your own pace? <a href="#path">Try Plan My Path</a>.</p>
+    <p class="note">Sample plans starting Spring 2027, built from Spring 2027 offerings, the Summer 2027 WSMI schedule, and our two-year graduate course rotation. Course offerings can change, and your actual plan depends on your transcripts, prior experience, and course availability. Want a plan built around your own pace? <a href="#path">Try Plan My Path</a>.</p>
   </section>
   <section class="panel">
     <h2>What to Bring to Your First Meeting</h2>
@@ -393,7 +532,7 @@ h3,.card b{font-weight:500}
 
 <!-- PLAN MY PATH -->
 <div class="view" id="v-path" hidden>
-  <div><p class="kick">Plan My Path</p><h1>Pace It Your Way!</h1><p class="lede">New to the program? Tell us a little about your background and how many courses fit your life, and we'll map out a path to student teaching. Then fine-tune it in My Check-Up.</p></div>
+  <div class="fx-head" style="--pm:center 20%;--pd:center 10%;--f:22%"><div class="fx-photo"><img src="photos/drumset-class.jpg" alt=""></div><div class="fx-text"><p class="kick">Plan My Path</p><h1>Pace It Your Way!</h1><p class="lede">New to the program? Tell us a little about your background and how many courses fit your life, and we'll map out a path to student teaching. Then fine-tune it in My Check-Up.</p></div></div>
   <section class="panel" id="bp">
     <h2>Build My Plan</h2>
     <p>Answer a few quick questions and we'll place each requirement in a term when it usually runs.</p>
@@ -409,7 +548,7 @@ h3,.card b{font-weight:500}
     <div class="tl" id="bpTl"></div>
     <div id="bpFlags"></div>
     <div class="row" style="margin-top:12px"><button type="button" class="btn gold" id="bpUse">Use This Plan in My Check-Up</button><button type="button" class="btn ghost" id="bpCopy">Copy Plan</button></div>
-    <p class="note" id="bpMsg">Anything you've already marked Done or Waived in My Check-Up is left out. Plans are built from our two-year graduate rotation and the draft Summer 2027 WSMI schedule, so offerings can change. Your official plan is the APS we build together.</p>
+    <p class="note" id="bpMsg">Anything you've already marked Done or Waived in My Check-Up is left out. Plans are built from our two-year graduate rotation and the Summer 2027 WSMI schedule, so offerings can change. Your official plan is the APS we build together.</p>
   </section>
   <section class="panel">
     <h2>Pacing Tips From Our Team</h2>
@@ -425,7 +564,7 @@ h3,.card b{font-weight:500}
 
 <!-- CHECK-UP -->
 <div class="view" id="v-checkup" hidden>
-  <div><p class="kick">My Check-Up</p><h1>Where Am I on the Path?</h1><p class="lede">Mark each requirement as done, waived, or planned, and choose when you plan to take it. When you're finished, send it to us and we'll update your plan together.</p></div>
+  <div class="fx-head" style="--pm:center 10%;--pd:center 0%;--f:26%"><div class="fx-photo"><img src="photos/writing.jpg" alt=""></div><div class="fx-text"><p class="kick">My Check-Up</p><h1>Where Am I on the Path?</h1><p class="lede">Mark each requirement as done, waived, or planned, and choose when you plan to take it. When you're finished, send it to us and we'll update your plan together.</p></div></div>
   <section class="panel">
     <div class="two">
       <div class="field"><label for="cuName">Your name</label><input id="cuName" autocomplete="name"></div>
@@ -460,7 +599,7 @@ h3,.card b{font-weight:500}
 
 <!-- CHECK-IN -->
 <div class="view" id="v-checkin" hidden>
-  <div><p class="kick">Check-In</p><h1>Let's Talk!</h1><p class="lede">A quick conversation goes a long way. Book a Check-In any time your plan changes, a question comes up, or you just want to make sure you're on track.</p></div>
+  <div class="fx-head" style="--pm:center 25%;--pd:center 22%;--f:8%;--w:58%"><div class="fx-photo"><img src="photos/song-partners.jpg" alt=""></div><div class="fx-text"><p class="kick">Check-In</p><h1>Let's Talk!</h1><p class="lede">A quick conversation goes a long way. Book a Check-In any time your plan changes, a question comes up, or you just want to make sure you're on track.</p></div></div>
   <div class="two">
     <section class="panel">
       <h2>Book a Check-In</h2>
@@ -496,8 +635,8 @@ h3,.card b{font-weight:500}
 
 <!-- SUMMER -->
 <div class="view" id="v-summer" hidden>
-  <div><p class="kick">WSMI &amp; Summer</p><h1>Summer Is Where the Magic Happens!</h1><p class="lede">Orff or Kodály for Traditional Methods, MWE 536 for Ensemble Methods, and MUE 530 for Special Learners. Most Category 3 Music Pedagogy courses run in the summer through the Wells School Music Institute (WSMI). Here's what each course can count toward.</p></div>
-  <div class="callout"><p><strong>Draft schedule:</strong> Summer 2027 dates below are from our planning draft and may change. The official schedule will be posted on the <a href="https://www.wcupa.edu/music/wsmi.aspx" target="_blank" rel="noopener">WSMI website</a>. Always confirm placement on your APS with Dr. Gumble before you register.</p></div>
+  <div class="fx-head" style="--pm:center 25%;--pd:center 25%;--f:7%;--w:58%"><div class="fx-photo"><img src="photos/kodaly-hands.jpg" alt=""></div><div class="fx-text"><p class="kick">WSMI &amp; Summer</p><h1>Summer Is Where the Magic Happens!</h1><p class="lede">Orff or Kodály for Traditional Methods, MWE 536 for Ensemble Methods, and MUE 530 for Special Learners. Most Category 3 Music Pedagogy courses run in the summer through the Wells School Music Institute (WSMI). Here's what each course can count toward.</p></div></div>
+  <div class="callout"><p><strong>The Summer 2027 schedule is posted!</strong> These dates match the <a href="https://www.wcupa.edu/music/wsmi.aspx" target="_blank" rel="noopener">WSMI website</a>, and enrollment opens in early spring. Always confirm placement on your APS with Dr. Gumble before you register.</p></div>
   <section class="panel">
     <h2>Summer 2027 Courses for Post-Bacc Students</h2>
     <div class="row" style="margin-bottom:12px" role="group" aria-label="Filter by category" id="wsF">
@@ -505,14 +644,14 @@ h3,.card b{font-weight:500}
       <button type="button" class="btn ghost" data-c="1" aria-pressed="false">Category 1</button>
       <button type="button" class="btn ghost" data-c="3" aria-pressed="false">Category 3</button>
     </div>
-    <div class="scroll"><table class="stack"><thead><tr><th>Course</th><th>Counts Toward</th><th>Dates (Draft)</th><th>Format</th></tr></thead><tbody id="wsBody"></tbody></table></div>
+    <div class="scroll"><table class="stack"><thead><tr><th>Course</th><th>Counts Toward</th><th>Dates</th><th>Format</th></tr></thead><tbody id="wsBody"></tbody></table></div>
     <p class="note" style="margin-top:10px">Category 2 (Chapter 49) courses run online in summer, fall, and spring. Check RamPortal for summer sections.</p>
   </section>
 </div>
 
 <!-- APS -->
 <div class="view" id="v-aps" hidden>
-  <div><p class="kick">APS &amp; Candidacy</p><h1>Make It Official!</h1><p class="lede">Your Approved Plan of Study (APS) maps your whole pathway. The online form in RamPortal now serves as both your official APS and your application for Teacher Candidacy.</p></div>
+  <div class="fx-head" style="--pm:center 50%;--pd:center 30%;--f:24%;--w:60%"><div class="fx-photo"><img src="photos/hands-form.jpg" alt=""></div><div class="fx-text"><p class="kick">APS &amp; Candidacy</p><h1>Make It Official!</h1><p class="lede">Your Approved Plan of Study (APS) maps your whole pathway. The online form in RamPortal now serves as both your official APS and your application for Teacher Candidacy.</p></div></div>
   <div class="callout"><p><strong>Required for ALL Post-Bacc students, new and current.</strong> A draft, paper, or emailed APS alone is no longer enough. Courses taken without an approved APS on file may not count toward certification.</p></div>
   <section class="panel">
     <h2>Submit the Online APS &amp; Teacher Candidacy Form</h2>
@@ -554,7 +693,7 @@ h3,.card b{font-weight:500}
 
 <!-- FIELD -->
 <div class="view" id="v-field" hidden>
-  <div><p class="kick">Field &amp; Student Teaching</p><h1>Lead Your Classroom!</h1><p class="lede">Every Pennsylvania educator moves through four stages of field experience, from observing a classroom to running one as a student teacher.</p></div>
+  <div class="fx-head" style="--pm:center 50%;--pd:center 12%;--f:7%;--w:59%"><div class="fx-photo"><img src="photos/guitar-class.jpg" alt=""></div><div class="fx-text"><p class="kick">Field &amp; Student Teaching</p><h1>Lead Your Classroom!</h1><p class="lede">Every Pennsylvania educator moves through four stages of field experience, from observing a classroom to running one as a student teacher.</p></div></div>
   <div class="callout"><p><strong>New PDE requirements (October 2026):</strong> PDE's new Field Experience Guidelines raise Stage 3 (pre-student teaching) to a minimum of 150 hours. The Music Education Department is working out how to meet this and will communicate with you. Until you hear from us, the current requirements on this page apply.</p></div>
   <section class="panel">
     <h2>The Four Stages</h2>
@@ -620,7 +759,7 @@ h3,.card b{font-weight:500}
 
 <!-- FINISH -->
 <div class="view" id="v-finish" hidden>
-  <div><p class="kick">Finish Line</p><h1>You're Almost There!</h1><p class="lede">Your final-year checklist, from Praxis to your Pennsylvania certificate. Tick items off as you go; your checks stay in this browser only.</p></div>
+  <div class="fx-head" style="--pm:center 20%;--pd:center 22%;--f:24%"><div class="fx-photo"><img src="photos/guitar-joy.jpg" alt=""></div><div class="fx-text"><p class="kick">Finish Line</p><h1>You're Almost There!</h1><p class="lede">Your final-year checklist, from Praxis to your Pennsylvania certificate. Tick items off as you go; your checks stay in this browser only.</p></div></div>
   <div class="two">
     <section class="panel">
       <h2>The Year Before Student Teaching</h2>
@@ -644,7 +783,7 @@ h3,.card b{font-weight:500}
 
 <!-- HELP -->
 <div class="view" id="v-help" hidden>
-  <div><p class="kick">Help &amp; Contacts</p><h1>We're Here to Help!</h1><p class="lede">Questions are always welcome. Here's who to reach and the best way to reach them.</p></div>
+  <div class="fx-head" style="--pm:center 5%;--pd:center 2%;--f:10%;--w:60%"><div class="fx-photo"><img src="photos/mentor-score.jpg" alt=""></div><div class="fx-text"><p class="kick">Help &amp; Contacts</p><h1>We're Here to Help!</h1><p class="lede">Questions are always welcome. Here's who to reach and the best way to reach them.</p></div></div>
   <section class="panel">
     <h2>Your Team</h2>
     <div class="cards">
@@ -676,7 +815,7 @@ h3,.card b{font-weight:500}
 
 <!-- LINKS -->
 <div class="view" id="v-links" hidden>
-  <div><p class="kick">Links</p><h1>Everything in One Place</h1></div>
+  <div class="fx-head" style="--pm:center 50%;--pd:center 45%;--f:20%;--w:62%"><div class="fx-photo"><img src="photos/song-lab.jpg" alt=""></div><div class="fx-text"><p class="kick">Links</p><h1>Everything in One Place</h1></div></div>
   <div class="links" id="lk"></div>
 </div>
 
@@ -1022,9 +1161,9 @@ var s0=null;try{s0=localStorage.getItem(KEY)}catch(e){}
 if(!s0&&(!location.hash||location.hash==='#home'))setTimeout(start,700);
 })();</script>
 <style id="studio-top">
-.to-top{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));z-index:40;width:52px;height:52px;border-radius:50%;border:2px solid #F2B53A;background:#22133A;color:#F2B53A;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 24px rgba(20,8,40,.28);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .2s,transform .2s}
+.to-top{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));z-index:40;width:52px;height:52px;border-radius:50%;border:2px solid #FFC72C;background:#382140;color:#FFC72C;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 24px rgba(20,8,40,.28);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .2s,transform .2s}
 .to-top.show{opacity:1;transform:none;pointer-events:auto}
-.to-top:hover{background:#F2B53A;color:#22133A}
+.to-top:hover{background:#FFC72C;color:#382140}
 @media(prefers-reduced-motion:reduce){.to-top{transition:none}}
 .hero .btn{display:inline-flex;align-items:center;gap:8px}.hero .btn .bi{flex:0 0 auto}
 #v-home .card span.btn:not(.gold){color:#fff}
@@ -1041,5 +1180,8 @@ function subs(){var n=document.getElementById('sub');if(n)n.querySelectorAll('a[
 document.querySelectorAll('.jump button[data-to]').forEach(function(b){dec(b,b.dataset.to)});
 var n=document.getElementById('sub');if(n){subs();new MutationObserver(subs).observe(n,{childList:true})}
 })();</script>
+<script id="fx-reveal">(function(){if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var els=document.querySelectorAll('.fx-door,.fx-split>*,.fx-strip figure'),io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -6% 0px'});
+els.forEach(function(el){el.classList.add('fx-rv');io.observe(el)});})();</script>
 </body>
 </html>

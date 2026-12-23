@@ -1,15 +1,15 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><style id="welcome-tour">
-.tour-on{outline:3px solid #F2B53A!important;outline-offset:5px;border-radius:12px;animation:tourPulse 1.6s ease-in-out 2}
+.tour-on{outline:3px solid #FFC72C!important;outline-offset:5px;border-radius:12px;animation:tourPulse 1.6s ease-in-out 2}
 @keyframes tourPulse{50%{outline-offset:9px}}
 @media(prefers-reduced-motion:reduce){.tour-on{animation:none}}
-.tour-card{position:fixed;right:24px;bottom:24px;z-index:1000;width:min(360px,calc(100vw - 32px));background:#22133A;color:#fff;border:2px solid #F2B53A;border-radius:16px;padding:18px 18px 14px;box-shadow:0 18px 50px rgba(20,8,40,.35);font-family:var(--body,Calibri,Carlito,sans-serif)}
+.tour-card{position:fixed;right:24px;bottom:24px;z-index:1000;width:min(360px,calc(100vw - 32px));background:#382140;color:#fff;border:2px solid #FFC72C;border-radius:16px;padding:18px 18px 14px;box-shadow:0 18px 50px rgba(20,8,40,.35);font-family:var(--body,Calibri,Carlito,sans-serif)}
 .tour-card[hidden]{display:none}
-.tour-card .tour-step{font:12px var(--head,'Century Gothic',sans-serif);letter-spacing:.18em;text-transform:uppercase;color:#F2B53A;margin:0 0 4px}
+.tour-card .tour-step{font:12px var(--head,'Century Gothic',sans-serif);letter-spacing:.18em;text-transform:uppercase;color:#FFC72C;margin:0 0 4px}
 .tour-card h2{font:400 20px var(--head,'Century Gothic',sans-serif);text-transform:uppercase;margin:0 0 6px;color:#fff;letter-spacing:.02em}
 .tour-card p.tour-text{margin:0 0 12px;font-size:16px;line-height:1.45;color:#EDE6F7}
 .tour-card .tour-row{display:flex;gap:8px;align-items:center}
 .tour-card button{font:700 15px var(--body,Calibri,Carlito,sans-serif);border-radius:999px;min-height:40px;padding:8px 16px;cursor:pointer;border:1px solid rgba(255,255,255,.45);background:transparent;color:#fff}
-.tour-card button.tour-next{background:#F2B53A;border-color:#F2B53A;color:#22133A;margin-left:auto}
+.tour-card button.tour-next{background:#FFC72C;border-color:#FFC72C;color:#382140;margin-left:auto}
 .tour-card button.tour-skip{border:0;padding-inline:6px;text-decoration:underline;font-weight:400}
 .tour-link{font:700 13px var(--body,Calibri,Carlito,sans-serif);border:1px solid var(--line,#ddd);background:transparent;color:inherit;border-radius:999px;padding:6px 12px;cursor:pointer;min-height:34px;margin-left:auto;margin-right:10px}
 @media(max-width:600px){.tour-card{left:16px;right:16px;bottom:16px;width:auto}}
@@ -17,28 +17,29 @@
 <style id="sub-icons">#sub a,.jump button{display:inline-flex;align-items:center;gap:8px}#sub a .si,.jump button .si{flex:0 0 auto;opacity:.85}#sub a[aria-current=page] .si{opacity:1}</style>
 </head><body>
 <title>MUE Student Success Hub</title>
+<meta name="claude:search" content="Student Success Hub for WCU Music Education majors: sample course plans, GPA and retake calculators, Teacher Candidacy requirements, field experience, support, and key dates.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Questrial&family=Carlito:ital,wght@0,400;0,700;1,400&display=swap">
 <style>
 /* Layout: purple masthead + role tabs; each role gets its own single-column view with a short in-page section index. */
 :root{
-  --purple:#2D1B4E; --purple-2:#46306F; --gold:#F0B730; --gold-ink:#7A5A00;
+  --purple:#382140; --purple-2:#5A3A6E; --gold:#FFC72C; --gold-ink:#7A5A00;
   --bg:#FBFAFD; --surface:#FFFFFF; --tint:#F3EFF8; --line:#DED7EA;
-  --fg:#211833; --muted:#5E5470; --on-purple:#FFFFFF; --link:#46306F;
+  --fg:#211833; --muted:#5E5470; --on-purple:#FFFFFF; --link:#5A3A6E;
   --ok:#1F7A4D; --ok-bg:#E3F4EA; --warn:#8A5A00; --warn-bg:#FFF2D1; --bad:#A3283A; --bad-bg:#FBE4E7;
   --head:"Century Gothic","Questrial","Avenir Next","Futura",sans-serif;
   --body:"Calibri","Carlito","Segoe UI",system-ui,sans-serif;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#141020; --surface:#1D172C; --tint:#251D38; --line:#3A3052;
-  --fg:#EEE9F6; --muted:#B4AACB; --purple-2:#5B4390; --gold-ink:#F0B730;
-  --ok:#7BD3A4; --ok-bg:#163126; --warn:#F3C565; --warn-bg:#352812; --bad:#F29AA7; --bad-bg:#3A1A21; --link:#F0B730;
+  --fg:#EEE9F6; --muted:#B4AACB; --purple-2:#5B4390; --gold-ink:#FFC72C;
+  --ok:#7BD3A4; --ok-bg:#163126; --warn:#F3C565; --warn-bg:#352812; --bad:#F29AA7; --bad-bg:#3A1A21; --link:#FFC72C;
   color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#141020; --surface:#1D172C; --tint:#251D38; --line:#3A3052;
-  --fg:#EEE9F6; --muted:#B4AACB; --purple-2:#5B4390; --gold-ink:#F0B730;
-  --ok:#7BD3A4; --ok-bg:#163126; --warn:#F3C565; --warn-bg:#352812; --bad:#F29AA7; --bad-bg:#3A1A21; --link:#F0B730;
+  --fg:#EEE9F6; --muted:#B4AACB; --purple-2:#5B4390; --gold-ink:#FFC72C;
+  --ok:#7BD3A4; --ok-bg:#163126; --warn:#F3C565; --warn-bg:#352812; --bad:#F29AA7; --bad-bg:#3A1A21; --link:#FFC72C;
   color-scheme:dark}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -102,10 +103,10 @@ section{min-width:0}
 .two>*{min-width:0}
 .steps{counter-reset:s;list-style:none;padding:0;display:grid;gap:10px}
 .steps li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;max-width:none}
-.steps li::before{content:counter(s);font-family:var(--head);width:30px;height:30px;border-radius:50%;background:var(--gold);color:#2D1B4E;display:grid;place-items:center;font-size:15px}
+.steps li::before{content:counter(s);font-family:var(--head);width:30px;height:30px;border-radius:50%;background:var(--gold);color:#382140;display:grid;place-items:center;font-size:15px}
 .btn{display:inline-flex;align-items:center;gap:8px;font-size:14px;letter-spacing:.06em;text-transform:uppercase;background:var(--purple);color:#fff;border:0;border-radius:8px;padding:11px 16px;cursor:pointer;text-decoration:none}
 :root .btn{color:#fff}
-.btn.gold{background:var(--gold);color:#2D1B4E}
+.btn.gold{background:var(--gold);color:#382140}
 .btn.ghost{background:transparent;color:var(--fg);border:1px solid var(--line)}
 .note{font-size:14px;color:var(--muted)}
 .ph{background:var(--warn-bg);color:var(--warn);border-radius:4px;padding:0 5px;font-size:13px;white-space:nowrap}
@@ -180,7 +181,7 @@ h2.big{font-size:clamp(24px,3.4vw,32px);border:0;padding:0;margin:0}
 .climb{color:var(--purple-2);letter-spacing:.03em}
 :root[data-theme="dark"] .climb{color:var(--gold)}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .climb{color:var(--gold)}}
-.goldword{color:var(--gold);text-shadow:0 1px 0 rgba(45,27,78,.35)}
+.goldword{color:var(--gold);text-shadow:0 1px 0 rgba(56,33,64,.35)}
 /* calendar */
 .events{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;background:var(--purple);color:#E4DCF2;border-radius:14px;padding:22px;border-bottom:4px solid var(--gold)}
 .events>div{flex:1 1 320px;min-width:0}
@@ -201,7 +202,7 @@ h2.big{font-size:clamp(24px,3.4vw,32px);border:0;padding:0;margin:0}
 .cal .when{font-family:var(--head);font-size:14px;font-variant-numeric:tabular-nums}
 .cal .what strong{font-weight:700}
 .cal .what span{display:block;font-size:14px;color:var(--muted)}
-.cal .flag{display:inline-block;margin-left:8px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;background:var(--gold);color:#2D1B4E;border-radius:4px;padding:1px 6px;vertical-align:2px}
+.cal .flag{display:inline-block;margin-left:8px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;background:var(--gold);color:#382140;border-radius:4px;padding:1px 6px;vertical-align:2px}
 .areas{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
 .areas button{font:inherit;font-size:14px;background:var(--tint);color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:5px 12px;cursor:pointer}
 .areas button[aria-pressed="true"]{background:var(--purple);color:#fff;border-color:var(--purple)}
@@ -318,7 +319,7 @@ h2.big{font-size:clamp(24px,3.4vw,32px);border:0;padding:0;margin:0}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;gap:3px;margin:6px 0 10px}
 .seg button{font-family:var(--head);font-size:14px;letter-spacing:.04em;border:0;background:transparent;color:var(--fg);padding:7px 16px;border-radius:999px;cursor:pointer}
 .seg button[aria-selected="true"]{background:var(--purple);color:#fff}
-.seg button[data-track="gold"][aria-selected="true"]{background:var(--gold);color:#2D1B4E}
+.seg button[data-track="gold"][aria-selected="true"]{background:var(--gold);color:#382140}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted);margin-bottom:12px}
 .legend span{display:inline-flex;align-items:center;gap:6px}
 .sw{display:inline-block;width:12px;height:12px;border-radius:3px}
@@ -334,7 +335,7 @@ h2.big{font-size:clamp(24px,3.4vw,32px);border:0;padding:0;margin:0}
 .sem li{display:grid;grid-template-columns:minmax(84px,max-content) 1fr auto;gap:8px;padding:4px 12px;margin:0;max-width:none;font-size:14px;align-items:baseline}
 .sem li .c{font-variant-numeric:tabular-nums;font-weight:700;font-size:13px}
 .sem li .cr{font-variant-numeric:tabular-nums;color:var(--muted)}
-.sem li.mue .c{background:var(--gold);color:#2D1B4E;border-radius:3px;padding:0 4px;justify-self:start}
+.sem li.mue .c{background:var(--gold);color:#382140;border-radius:3px;padding:0 4px;justify-self:start}
 .sem li.cmin .c{outline:2px solid var(--purple-2);outline-offset:-2px;border-radius:3px;padding:0 4px;justify-self:start}
 .sem li.opt{color:var(--muted);font-style:italic}
 .checkpoint{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;background:var(--purple);color:#fff;border-radius:10px;padding:12px 16px;font-size:15px}
@@ -347,28 +348,28 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-betw
 <style id="studio-skin">
 /* Studio look: dark purple side navigation, soft white cards, gold accents */
 :root{
-  --purple:#22133A;--purple-2:light-dark(#4B2E83,#B8A3E3);--gold:#F2B53A;--gold-ink:light-dark(#7A5600,#F2B53A);
+  --purple:#382140;--purple-2:light-dark(#5A3A6E,#B8A3E3);--gold:#FFC72C;--gold-ink:light-dark(#7A5600,#FFC72C);
   --bg:light-dark(#F5F3F8,#120C1E);--surface:light-dark(#FFFFFF,#1C1530);--tint:light-dark(#F8F6FB,#241B3A);--line:light-dark(#E8E4EF,#33284A);
-  --fg:light-dark(#22133A,#EEE9F6);--muted:light-dark(#6B6180,#B4AACB);--link:light-dark(#4B2E83,#F2B53A);
+  --fg:light-dark(#382140,#EEE9F6);--muted:light-dark(#6B6180,#B4AACB);--link:light-dark(#5A3A6E,#FFC72C);
   --head:"Century Gothic","Questrial","Avenir Next",sans-serif;--body:"Calibri","Carlito","Segoe UI",system-ui,sans-serif;
-  --card-shadow:0 1px 2px rgba(34,19,58,.05),0 4px 16px rgba(34,19,58,.04);
+  --card-shadow:0 1px 2px rgba(56,33,64,.05),0 4px 16px rgba(56,33,64,.04);
 }
 body{background:var(--bg)}
 .app{display:flex;flex-wrap:wrap;min-height:100vh;align-items:stretch;align-content:flex-start}
-.side{flex:1 1 100%;position:sticky;top:0;z-index:50;background:rgba(34,19,58,.88);-webkit-backdrop-filter:saturate(160%) blur(16px);backdrop-filter:saturate(160%) blur(16px);
+.side{flex:1 1 100%;position:sticky;top:0;z-index:50;background:rgba(56,33,64,.88);-webkit-backdrop-filter:saturate(160%) blur(16px);backdrop-filter:saturate(160%) blur(16px);
   border-bottom:1px solid rgba(255,255,255,.12);color:#fff;padding:10px 14px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
 .side-brand{display:block;line-height:0;padding:0 8px}
 .side-logo{width:118px;height:auto;filter:none}
-.side-sub{font-family:var(--head);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#F2B53A;padding:0 8px}
+.side-sub{font-family:var(--head);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#FFC72C;padding:0 8px}
 .side-sub{display:none}
 .menu-btn{margin-left:auto;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#fff;font:700 15px var(--body);cursor:pointer}
 .side .tabs{display:none;flex:1 1 100%;flex-direction:column;gap:2px;margin:0;max-height:calc(100vh - 80px);overflow-y:auto;padding:6px 0 4px}
 .side.open .tabs{display:flex}
-.side.open .menu-btn{background:#F2B53A;color:#22133A;border-color:#F2B53A}
+.side.open .menu-btn{background:#FFC72C;color:#382140;border-color:#FFC72C}
 .side .tab{display:flex;align-items:center;gap:10px;flex:none;min-height:44px;padding:0 14px;border-radius:10px;background:transparent;color:#D9D2E3;opacity:1;
   font-family:var(--body);font-size:16px;letter-spacing:0;text-transform:none;text-decoration:none;white-space:nowrap}
 .side .tab:hover{background:rgba(255,255,255,.07);color:#fff}
-.side .tab[aria-current=page]{background:rgba(242,181,58,.14);color:#F2B53A;font-weight:700}
+.side .tab[aria-current=page]{background:rgba(255,199,44,.14);color:#FFC72C;font-weight:700}
 .side .tab .ic{flex:none}
 .side-help{display:none}
 @media(max-width:959px){html{scroll-padding-top:76px}}
@@ -378,17 +379,17 @@ body{background:var(--bg)}
 .topbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding-top:24px;width:100%}
 .crumb{font-size:14px;color:var(--muted)}
 .topnote{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px 6px 5px 12px}
-.pillb{font-family:var(--head);font-size:11px;letter-spacing:.12em;text-transform:uppercase;background:#22133A;color:#F2B53A;border-radius:999px;padding:3px 10px}
+.pillb{font-family:var(--head);font-size:11px;letter-spacing:.12em;text-transform:uppercase;background:#382140;color:#FFC72C;border-radius:999px;padding:3px 10px}
 @media(min-width:960px){
   .app{flex-wrap:nowrap}
   .content{flex:1 1 0}
-  .side{flex:0 0 268px;position:sticky;top:0;height:100vh;overflow-y:auto;padding:30px 18px 22px;gap:26px;flex-direction:column;flex-wrap:nowrap;align-items:stretch;background:#22133A;-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom:0}
+  .side{flex:0 0 268px;position:sticky;top:0;height:100vh;overflow-y:auto;padding:30px 18px 22px;gap:26px;flex-direction:column;flex-wrap:nowrap;align-items:stretch;background:#382140;-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom:0}
   .side-sub{display:block}
   .side .tabs{max-height:none;padding:0}
   .side-logo{width:184px}
   .menu-btn{display:none}
   .side .tabs{display:flex;flex-direction:column;overflow:visible}
-  .side-help{display:grid;gap:4px;margin-top:auto;background:#2E1C4C;border-radius:14px;padding:18px}
+  .side-help{display:grid;gap:4px;margin-top:auto;background:#4A2D55;border-radius:14px;padding:18px}
   .side-help b{font-size:15px}.side-help span{font-size:14px;color:#C9BEDB;margin-bottom:10px}
   .side-help .btn{min-height:42px;font-size:14px}
 }
@@ -399,25 +400,25 @@ h3{font-family:var(--head);font-weight:400;font-size:16px;letter-spacing:.04em;t
 .kick,.eyebrow{font-family:var(--head);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-ink)}
 .lede{color:var(--muted)}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:26px 28px;box-shadow:var(--card-shadow)}
-.hero{background:#22133A;border-radius:20px;padding:clamp(26px,4vw,44px);gap:18px}
+.hero{background:#382140;border-radius:20px;padding:clamp(26px,4vw,44px);gap:18px}
 .hero h1{font-size:clamp(32px,4.6vw,48px);color:#fff}
-.hero .kick{color:#F2B53A}
-.hero p{color:#D9D2E3}.hero strong{color:#F2B53A}
+.hero .kick{color:#FFC72C}
+.hero p{color:#D9D2E3}.hero strong{color:#FFC72C}
 .hero .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)!important}
 .hero .kick{font-size:12px;margin:0}
 .cards{gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
 .card{border-radius:16px;padding:22px;gap:8px;box-shadow:var(--card-shadow);transition:box-shadow .2s,transform .2s,border-color .2s}
-.card:hover{border-color:var(--line);box-shadow:0 10px 28px rgba(34,19,58,.10);transform:translateY(-2px)}
+.card:hover{border-color:var(--line);box-shadow:0 10px 28px rgba(56,33,64,.10);transform:translateY(-2px)}
 .card b{font-size:17px;letter-spacing:.04em;text-transform:uppercase}
 .btn{font-family:var(--body);font-weight:700;font-size:16px;border-radius:12px;min-height:46px;padding:10px 20px;letter-spacing:0;text-transform:none}
-.btn.gold{background:#F2B53A;color:#22133A}
+.btn.gold{background:#FFC72C;color:#382140}
 .btn.ghost{background:var(--surface);border:1px solid var(--line);color:var(--fg)}
 .callout{border:1px solid light-dark(#F2D488,#5A4520);border-radius:14px;background:light-dark(#FFF7E3,#2A2113);padding:16px 18px}
 .callout.warn{border-color:light-dark(#F2C7A0,#5A3520)}
-.steps li::before{background:#22133A;color:#F2B53A;border-radius:10px}
+.steps li::before{background:#382140;color:#FFC72C;border-radius:10px}
 .seg{border-radius:12px;background:var(--surface);border:1px solid var(--line);padding:4px;gap:4px}
 .seg button,.seg a{border-radius:9px}
-.seg button[aria-pressed=true],.seg a[aria-current=page]{background:#22133A;color:#fff}
+.seg button[aria-pressed=true],.seg a[aria-current=page]{background:#382140;color:#fff}
 .tl div{border-radius:12px;background:var(--surface)}
 .cat{border-radius:16px;box-shadow:var(--card-shadow);border:1px solid var(--line)}
 .field input,.field textarea,.field select,.ctl select{border-radius:10px;background:var(--surface)}
@@ -430,13 +431,13 @@ td{border-top:1px solid var(--line)}
 .scroll{border-radius:12px}
 .tag{border-radius:999px}
 .links a{border-radius:14px;box-shadow:var(--card-shadow)}
-.links a:hover{border-color:var(--line);box-shadow:0 8px 22px rgba(34,19,58,.09)}
+.links a:hover{border-color:var(--line);box-shadow:0 8px 22px rgba(56,33,64,.09)}
 .fin li{border-radius:12px;background:var(--surface)}
-.celebrate{border-radius:20px;background:#F2B53A;color:#22133A}
+.celebrate{border-radius:20px;background:#FFC72C;color:#382140}
 footer{border-top:1px solid var(--line);margin-top:auto}
-:focus-visible{outline:3px solid #F2B53A;outline-offset:2px}
-.goldword{color:light-dark(#A87600,#F2B53A)}
-.promise .goldword,.hero .goldword{color:#F2B53A}
+:focus-visible{outline:3px solid #FFC72C;outline-offset:2px}
+.goldword{color:light-dark(#A87600,#FFC72C)}
+.promise .goldword,.hero .goldword{color:#FFC72C}
 @media(prefers-reduced-motion:reduce){.card,.card:hover{transition:none;transform:none}}
 </style>
 <style id="studio-menu-grid">
@@ -476,15 +477,144 @@ h3,.card b{font-weight:500}
 .jump,.filters{display:flex;flex-wrap:wrap;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:6px;box-shadow:var(--card-shadow)}
 .jump button,.filters button{font-family:var(--head);font-size:15px;background:transparent;color:var(--fg);border:0;border-radius:10px;min-height:44px;padding:8px 14px;cursor:pointer}
 .jump button:hover,.filters button:hover{background:var(--tint)}
-.filters button[aria-pressed="true"]{background:#22133A;color:#fff}
+.filters button[aria-pressed="true"]{background:#382140;color:#fff}
 .vseg,.seg{border-radius:12px;background:var(--surface);border:1px solid var(--line);padding:4px;gap:4px}
 .vseg button,.seg button{border-radius:9px;min-height:40px;font-size:15px}
-.vseg button[aria-pressed="true"],.seg button[aria-selected="true"]{background:#22133A;color:#fff}
-.seg button[data-track="gold"][aria-selected="true"]{background:#F2B53A;color:#22133A}
+.vseg button[aria-pressed="true"],.seg button[aria-selected="true"]{background:#382140;color:#fff}
+.seg button[data-track="gold"][aria-selected="true"]{background:#FFC72C;color:#382140}
 </style>
 
 
 
+<style id="fx-family">
+/* Dec 23 2026: photo-led look shared by the student hubs (matches the Grad Hub), always light */
+:root:root:root{color-scheme:light;
+  --purple:#382140;--purple-2:#5A3A6E;--gold:#FFC72C;--gold-ink:#7A5600;--gold-line:#D4A129;--deep:#2A1830;
+  --bg:#FBF7EE;--surface:#fff;--tint:#F4EFF8;--line:#E3DCEA;--fg:#2A1A33;--muted:#5F5568;--link:#5A3A6E;--on-purple:#fff;
+  --ok:#1F7A4D;--ok-bg:#E3F4EA;--warn:#7A4E00;--warn-bg:#FFF2D1;--bad:#A3283A;--bad-bg:#FBE4E7;
+  --band2:#F4EFF8;--band3:#FFF6DA;--gut:clamp(16px,3.5vw,44px);--card-shadow:none}
+body{background:var(--bg);color:var(--fg)}
+.side{background:rgba(56,33,64,.95)}
+@media(min-width:960px){.side{background:#382140}.side-help{background:#4A2D55}}
+.side .tab[aria-current=page]{background:rgba(255,199,44,.16);color:#FFC72C}
+main.wrap{padding-top:8px;width:100%}
+.view{gap:0;grid-template-columns:minmax(0,1fr);width:100%}
+.view>*{margin-bottom:26px;min-width:0}
+/* type */
+h1{font-family:var(--head);font-weight:600;text-transform:none;letter-spacing:-.01em;font-size:clamp(34px,4.6vw,54px);line-height:1.04;color:var(--purple)}
+h2{font-family:var(--head);font-weight:600;text-transform:none;letter-spacing:-.005em;font-size:clamp(24px,2.6vw,31px);line-height:1.12;color:var(--purple);border:0;padding:0;margin-bottom:14px}
+h2.big{font-size:clamp(28px,3.4vw,42px)}
+h3{font-family:var(--body);font-weight:700;font-size:18px;letter-spacing:0;text-transform:none;color:var(--purple-2)}
+.kick,.eyebrow{font-family:var(--body);font-weight:700;font-size:15px;letter-spacing:0;text-transform:none;color:var(--gold-ink)}
+.lede{font-size:19px;line-height:1.45;color:#4A3D55;max-width:60ch}
+/* tab openers: photo on the right, melting into purple */
+.view>.fx-head{position:relative;margin:-8px calc(-1*var(--gut)) 26px;background:var(--deep);color:#fff;overflow:hidden}
+.fx-head .fx-photo{position:relative}
+.fx-head .fx-photo img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;object-position:var(--pm,center 30%)}
+.fx-head .fx-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,24,48,0) 78%,#2A1830 100%)}
+.fx-head .fx-text{position:relative;z-index:3;padding:6px var(--gut) clamp(26px,4vw,40px);display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.fx-head h1{color:#fff;margin:0}.fx-head .goldword,.fx-head .climb{color:var(--gold);text-shadow:none}
+.fx-head .kick,.fx-head .eyebrow{color:var(--gold);margin:0}.fx-head .lede{color:#E9E1F0;margin:0;font-size:18px}
+@media(min-width:900px){
+  .view>.fx-head:not(.fx-hero){min-height:390px;display:flex;align-items:center}
+  .fx-head:not(.fx-hero) .fx-photo{position:absolute;inset:0 0 0 auto;width:var(--w,64%)}
+  .fx-head:not(.fx-hero) .fx-photo img{height:100%;aspect-ratio:auto;object-position:var(--pd,var(--pm,center 30%))}
+  .fx-head:not(.fx-hero) .fx-photo::after{background:linear-gradient(90deg,#2A1830 0%,rgba(42,24,48,.72) calc(var(--f,40%)*.35),rgba(42,24,48,.25) calc(var(--f,40%)*.7),rgba(42,24,48,0) var(--f,40%))}
+  .fx-head:not(.fx-hero) .fx-text{width:var(--t,min(43%,520px));padding:clamp(34px,4vw,54px) 0 clamp(34px,4vw,54px) var(--gut)}
+  .fx-head:not(.fx-hero) h1{font-size:clamp(34px,3.7vw,52px)}
+}
+/* home hero: taller, bigger type */
+.view>.fx-head.fx-hero{margin-bottom:0}
+.fx-hero .fx-photo img{aspect-ratio:16/11}
+.fx-hero h1{font-size:clamp(38px,5.2vw,62px);line-height:1}
+.fx-hero p{color:#E9E1F0;font-size:19px;max-width:46ch;margin:0}
+.fx-hero strong{color:#fff;background:none;box-shadow:inset 0 -.36em 0 rgba(255,199,44,.5)}
+.fx-hero .btn.ghost{background:transparent!important;color:#fff!important;border:1px solid rgba(255,255,255,.55)!important}
+@media(min-width:700px) and (max-width:1279px){.fx-hero .fx-photo img{aspect-ratio:21/9}.fx-hero .fx-text{gap:12px}.fx-hero p{max-width:66ch}}
+@media(min-width:1280px){.view>.fx-head.fx-hero{min-height:var(--hh,510px);display:flex;align-items:center}
+  .fx-hero .fx-photo{position:absolute;inset:0 0 0 auto;width:var(--w,65%)}
+  .fx-hero .fx-photo img{height:100%;aspect-ratio:auto;object-position:var(--pd,var(--pm,center 30%))}
+  .fx-hero .fx-photo::after{background:linear-gradient(90deg,#2A1830 0%,rgba(42,24,48,.6) calc(var(--f,14%)*.4),rgba(42,24,48,0) var(--f,14%))}
+  .fx-hero .fx-text{width:var(--t,36%);padding:32px 0 32px var(--gut);gap:14px}
+  .fx-hero h1{font-size:clamp(38px,3.1vw,48px)}.fx-hero p{font-size:18px}}
+/* sections: full-width bands, no boxes */
+.view>section{margin-inline:calc(-1*var(--gut));margin-bottom:0;padding:clamp(28px,4vw,50px) var(--gut);border:0;border-radius:0;box-shadow:none;background:#fff;scroll-margin-top:0}
+.view>section:nth-of-type(3n+2){background:var(--band2)}
+.view>section:nth-of-type(3n+3){background:var(--band3)}
+.view>section+.callout,.view>section+.privacy,.view>section+div,.view>section+p{margin-top:26px}
+.view>section .panel{border:1px solid var(--line);border-radius:8px;box-shadow:none;padding:18px 20px;background:#fff}
+.view>.two{margin-top:26px}
+.jump,.filters{border-radius:10px}.jump button,.filters button{font-family:var(--body);font-size:16px;border-radius:7px}
+.filters button[aria-pressed=true],.vseg button[aria-pressed=true],.seg button[aria-selected=true]{background:#382140;color:#fff}
+/* small parts, flatter and squarer */
+.btn{border-radius:8px;background:#382140}.btn.gold{background:#FFC72C;color:#382140}.btn.ghost{background:#fff;color:#382140;border:1px solid #382140}
+.card,.lk,.links a,details,.expect>div,.goal,.sem,.ph-step,.who-card,.check li,.rt-row,.tbl,.scroll,.stat,.fin li,.cat{border-radius:8px;box-shadow:none}
+.card:hover{transform:none;border-color:#382140;box-shadow:none}
+.card b{font-family:var(--head);font-weight:600;font-size:20px;letter-spacing:0;text-transform:none;color:#382140}
+.lk strong,summary,.goal .t,.ph-step strong{font-weight:600}
+.callout{border-radius:8px;background:#FFF8E3;border:1px solid #F0DB98}
+.callout.warn{border-color:#EBC48F}
+.steps li::before{background:#FFC72C;color:#382140;border-radius:50%;font-weight:600}
+th{background:#F4EFF8;color:#382140;font:600 14px var(--body);letter-spacing:0;text-transform:none;border-bottom:2px solid #D9CCE6}
+.tbl,.scroll{background:#fff}
+.chairs th{color:#382140}
+.year>h3,.cal h3{font-family:var(--head);font-weight:600;font-size:19px;letter-spacing:0;text-transform:none;color:#382140}
+.promise{border-radius:8px}
+footer{background:#fff}
+/* photo tiles (home doors) */
+.fx-doors{display:grid;gap:8px;grid-template-columns:minmax(0,1fr);margin:8px calc(-1*var(--gut)) 0!important;padding:0}
+.fx-door{position:relative;display:flex;flex-direction:column;background:var(--deep);color:#fff;text-decoration:none;overflow:hidden;border:0;border-radius:0;padding:0;gap:0;transition:none;transform:none!important}
+.fx-door .fx-im{position:relative;flex:1 1 auto;min-height:210px;overflow:hidden}
+.fx-door .fx-im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--p,center 30%);transition:transform .9s ease}
+.fx-door .fx-im::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,24,48,0) 76%,#2A1830 100%)}
+.fx-door:hover .fx-im img{transform:scale(1.035)}
+.fx-door .fx-tx{position:relative;z-index:2;padding:4px 20px 20px;display:grid;gap:4px;align-content:start}
+.fx-door .who{font:700 15px var(--body);letter-spacing:0;text-transform:none;color:var(--gold)}
+.fx-door .what{font:600 clamp(24px,2.4vw,31px)/1.06 var(--head);color:#fff}
+.fx-door .goldword{color:inherit;text-shadow:none}
+.fx-door .go{margin:4px 0 0;font-size:16px;line-height:1.35;color:#DDD2E6}
+.fx-door:hover .what{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:3px;text-underline-offset:5px}
+.fx-door:focus-visible{outline-offset:-4px}
+@media(min-width:760px){.fx-doors{grid-template-columns:repeat(6,minmax(0,1fr))}.fx-door{grid-column:span 2}.fx-door.big{grid-column:span 4}.fx-door.half{grid-column:span 3}.fx-door .fx-im{min-height:230px}.fx-door.big .fx-im{min-height:320px}.fx-door.big .what{font-size:clamp(30px,3.6vw,46px)}}
+/* photo beside words */
+.fx-split{display:grid;gap:26px;grid-template-columns:minmax(0,1fr);align-items:center}
+.fx-split>*{min-width:0}
+.fx-fig{margin:0;position:relative}
+.fx-fig img{display:block;width:100%;aspect-ratio:var(--ar,3/2);object-fit:cover;object-position:var(--p,center)}
+.fx-fig figcaption{position:absolute;left:0;bottom:0;padding:6px 12px;background:#382140;color:#fff;font:600 15px var(--body)}
+@media(min-width:900px){.fx-split{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:44px}.fx-split.flip>.fx-fig{order:-1}.fx-split .fx-fig{margin-right:calc(-1*var(--gut));align-self:stretch}.fx-split.flip .fx-fig{margin:0 0 0 calc(-1*var(--gut))}.fx-split .fx-fig img{height:100%;min-height:320px;aspect-ratio:auto}}
+.view>section.fx-split{overflow:hidden}
+@media(min-width:900px){.view>section.fx-split>.fx-fig{margin-block:calc(-1*clamp(28px,4vw,50px))}}
+/* dark band with a photo under it */
+.view>section.fx-tex{position:relative;background:#26142C;color:#fff;overflow:hidden}
+.fx-tex>.fx-tximg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--p,center);mix-blend-mode:luminosity;opacity:.34;pointer-events:none}
+.fx-tex>*:not(.fx-tximg){position:relative;z-index:2}
+.fx-tex h2,.fx-tex h2.big{color:#fff}.fx-tex>p,.fx-tex>div>p{color:#EADFF2}.fx-tex .eyebrow{color:var(--gold)}
+.fx-tex .cal li{background:#fff;color:var(--fg);border-radius:6px}
+/* photo strip with labels */
+.fx-strip{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr));margin:6px 0 22px}
+.fx-strip figure{margin:0;position:relative;overflow:hidden;min-height:0}
+.fx-strip img{display:block;width:100%;height:100%;aspect-ratio:4/3;object-fit:cover;object-position:var(--p,center)}
+.fx-strip figcaption{position:absolute;left:0;bottom:0;padding:5px 11px;background:#382140;color:#fff;font:600 15px var(--body)}
+.fx-strip .wide{grid-column:span 2}.fx-strip .wide img{aspect-ratio:8/3}
+@media(min-width:760px){.fx-strip{grid-template-columns:repeat(4,minmax(0,1fr))}.fx-strip .wide img{aspect-ratio:auto}}
+@media(max-width:759px){.fx-strip .wide img{aspect-ratio:16/8}}
+/* gentle entrance */
+.fx-rv{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}.fx-rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.fx-rv{opacity:1;transform:none;transition:none}.fx-door .fx-im img{transition:none}}
+@media print{.fx-rv{opacity:1;transform:none}}
+/* photo inside a fold-out section */
+@media(min-width:900px){.fx-split.in{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);align-items:start}.fx-split.in .fx-fig{margin:0}.fx-split.in .fx-fig img{height:auto;min-height:0;aspect-ratio:var(--ar,4/3)}}
+
+.fx-pr{background:none;padding:0}.fx-pr p{font-size:19px}
+.fx-hero .climb{display:block;letter-spacing:0}
+.fx-door .go{margin-top:4px}
+.view>section.events{display:flex;border:0}
+.view>section.events p{max-width:60ch}
+#v-calendar>.fx-head{order:0}
+.ap ul{padding-left:20px}
+@media(min-width:760px){.fx-strip figure{height:250px}}
+</style>
 <div class="app">
 <aside class="side">
   <a class="side-brand" href="#home" aria-label="Student Success Hub home"><img class="side-logo" src="wells-logo-reverse.png" alt="Wells School of Music, West Chester University" width="900" height="337"></a>
@@ -511,24 +641,22 @@ h3,.card b{font-weight:500}
 
 <!-- HOME -->
 <div class="view" id="v-home">
-  <div>
-    <p class="eyebrow">MUE Student Success Hub</p>
+  <div class="fx-head fx-hero" style="--pm:center 14%;--pd:center 14%;--f:7%"><div class="fx-photo"><img src="photos/cellos-quad.jpg" alt=""></div><div class="fx-text"><p class="eyebrow">MUE Student Success Hub</p>
     <h1><span class="climb">RAMS CLIMB HIGHER:</span> Your Support Plan Starts Here!</h1>
+    <div class="promise fx-pr"><p>You are <strong>HERE</strong> because we believe in you! Use the materials on this site to build your <strong>plan</strong>, communicate your <strong>progress</strong>, and connect with the <strong>people</strong> ready to help you succeed.</p></div></div></div>
+  <div class="roles fx-doors">
+    <a class="role fx-door big" href="#plan" style="--p:center 62%"><span class="fx-im"><img src="photos/ramband-stands.jpg" alt=""></span><span class="fx-tx"><span class="who">My Plan</span><span class="what">Chart Your <span class="goldword">COURSE</span>!</span><span class="go">Track Guides, Plan Builder, Ensembles, RamPortal Links →</span></span></a>
+    <a class="role fx-door " href="#students" style="--p:center 40%"><span class="fx-im"><img src="photos/holiday-choir.jpg" alt=""></span><span class="fx-tx"><span class="who">Support</span><span class="what">Own Your <span class="goldword">PROGRESS</span>!</span><span class="go">GPA, Retakes, Academic Wellness Checks, LARC, Mentorship, Scholarships →</span></span></a>
+    <a class="role fx-door " href="#candidacy" style="--p:center 12%"><span class="fx-im"><img src="photos/jazz-sax.jpg" alt=""></span><span class="fx-tx"><span class="who">Teacher Candidacy</span><span class="what">Unlock Your <span class="goldword">PATHWAY</span>!</span><span class="go">Requirements, How to Apply, Maintenance, Dispositions →</span></span></a>
+    <a class="role fx-door " href="#field" style="--p:50% 30%"><span class="fx-im"><img src="photos/conducting.jpg" alt=""></span><span class="fx-tx"><span class="who">Field</span><span class="what">Lead Your <span class="goldword">CLASSROOM</span>!</span><span class="go">Stages 1–4, Student Teaching, Clearances, Certification →</span></span></a>
+    <a class="role fx-door " href="#calendar" style="--p:70% 60%"><span class="fx-im"><img src="photos/quad-dusk.jpg" alt=""></span><span class="fx-tx"><span class="who">Calendar</span><span class="what">Own Your <span class="goldword">TIME</span>!</span><span class="go">Key Dates, Deadlines, WSOM Calendar →</span></span></a>
   </div>
-  <div class="promise"><p>You are <strong>HERE</strong> because we believe in you! Use the materials on this site to build your <strong>plan</strong>, communicate your <strong>progress</strong>, and connect with the <strong>people</strong> ready to help you succeed.</p></div>
-  <div class="roles">
-    <a class="role" href="#plan"><span class="who">My Plan</span><span class="what">Chart Your <span class="goldword">COURSE</span>!</span><span class="go">Track Guides, Plan Builder, Ensembles, RamPortal Links →</span></a>
-    <a class="role" href="#students"><span class="who">Support</span><span class="what">Own Your <span class="goldword">PROGRESS</span>!</span><span class="go">GPA, Retakes, Academic Wellness Checks, LARC, Mentorship, Scholarships →</span></a>
-    <a class="role" href="#candidacy"><span class="who">Teacher Candidacy</span><span class="what">Unlock Your <span class="goldword">PATHWAY</span>!</span><span class="go">Requirements, How to Apply, Maintenance, Dispositions →</span></a>
-    <a class="role" href="#field"><span class="who">Field</span><span class="what">Lead Your <span class="goldword">CLASSROOM</span>!</span><span class="go">Stages 1–4, Student Teaching, Clearances, Certification →</span></a>
-    <a class="role" href="#calendar"><span class="who">Calendar</span><span class="what">Own Your <span class="goldword">TIME</span>!</span><span class="go">Key Dates, Deadlines, WSOM Calendar →</span></a>
-  </div>
-  <section class="panel" id="h-next">
+  <section class="panel fx-tex" id="h-next"><img class="fx-tximg" src="photos/choir-stage.jpg" alt="" style="--p:center 55%">
     <h2>Coming Up</h2>
     <div id="homeNext" class="cal"></div>
     <p style="margin-top:10px"><a class="btn ghost" href="#calendar">See All Dates</a></p>
   </section>
-  <section class="panel" id="h-about">
+  <section class="panel fx-split" id="h-about"><div>
     <h2>About This Hub</h2>
   <div class="ap">
     <p>This Hub puts <a href="https://www.wcupa.edu/actionplan" target="_blank" rel="noopener">WCU's Action Plan</a> into action for Music Education:</p>
@@ -540,16 +668,14 @@ h3,.card b{font-weight:500}
     </ul>
     <p class="drivers">Be Better. Think Bigger. Foster Moments.</p>
   </div>
-  </section>
+  </div><figure class="fx-fig" style="--p:45% 25%"><img src="photos/criterions.jpg" alt="Criterions Jazz Ensemble saxophone players at the Concert on the Quad"><figcaption>Concert on the Quad</figcaption></figure></section>
   <div class="privacy"><svg class="lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><p><strong>This site holds no student records.</strong> Nothing you type into the calculator is saved or sent. Meetings, notes, and Watch Lists live in WCU systems (Bookings, Navigate, and a restricted SharePoint space), and only the people who need them can see them.</p></div>
 </div>
 
 <!-- STUDENTS -->
 <div class="view" id="v-students" hidden>
-  <div>
-    <p class="eyebrow">Support</p>
-    <h1>Own Your <span class="goldword">PROGRESS</span>!</h1>
-  </div>
+  <div class="fx-head" style="--pd:60% 35%;--f:22%"><div class="fx-photo"><img src="photos/hug.jpg" alt=""></div><div class="fx-text"><p class="eyebrow">Support</p>
+    <h1>Own Your <span class="goldword">PROGRESS</span>!</h1></div></div>
   <div class="jump" aria-label="On this page"><button data-to="s-calc">Where Do I Stand?</button><button data-to="s-retake">Retake a Course</button><button data-to="s-book">Academic Wellness Check</button><button data-to="s-larc">LARC</button><button data-to="s-mentor">Peer Mentorship</button><button data-to="s-support">More Supports</button><button data-to="s-prof">Professional Expectations</button><button data-to="s-money">Scholarships</button><button data-to="s-options">Exploring Options</button></div>
 
   <section class="panel" id="s-calc">
@@ -620,11 +746,11 @@ h3,.card b{font-weight:500}
   </section>
 
   <section id="s-mentor">
-    <h2>NAfME-C Peer Mentorship</h2>
+    <h2>NAfME-C Peer Mentorship</h2><div class="fx-split in"><div>
     <p>Starting Spring 2027, juniors and seniors who've reached Teacher Candidacy mentor first-years and sophomores. It's 15 minutes a week: how the week went, what's due, and one goal before you meet again.</p>
     <ul><li><strong>It's your choice.</strong> No one is assigned a mentor. You opt in on your Action Plan.</li><li><strong>It's private.</strong> Your mentor never hears your grades from us, and never asks for them.</li><li>Led by our MUE Graduate Assistants, with monthly NAfME-C study halls.</li></ul>
     <p><a class="btn" href="#students" onclick="return false">I'm interested in a mentor</a> <span class="ph">Microsoft Form goes here</span></p>
-  </section>
+  </div><figure class="fx-fig" style="--p:center 20%"><img src="photos/clarinets-laughing.jpg" alt="Clarinet players laughing together at the Concert on the Quad"><figcaption>RamFam</figcaption></figure></div></section>
 
   <section id="s-support">
     <h2>More Supports</h2>
@@ -654,14 +780,14 @@ h3,.card b{font-weight:500}
   </section>
 
   <section class="panel" id="s-money">
-    <h2>Scholarships</h2>
+    <h2>Scholarships</h2><div class="fx-split in"><div>
     <p>WCU offers more than 180 scholarships through one General Scholarship Application, including awards for music majors. Most are one-time awards of about $500 to $2,000, and many don't require a FAFSA.</p>
     <ol class="steps">
       <li><span><strong>Apply every February.</strong> The 2027–28 application opens in February 2027, and decisions go out by July 1.</span></li>
       <li><span><strong>Log in with your RamNet ID</strong> and fill in your major, so the Wells School of Music awards you qualify for show up.</span></li>
       <li><span><strong>Read each description</strong> to check that you qualify, then apply to every one that fits.</span></li>
     </ol>
-    <p><a class="btn gold" href="https://wcupa.scholarships.ngwebsolutions.com/CMXAdmin/Cmx_Content.aspx?cpId=859" target="_blank" rel="noopener">Explore WCU scholarships</a></p>
+    <p><a class="btn gold" href="https://wcupa.scholarships.ngwebsolutions.com/CMXAdmin/Cmx_Content.aspx?cpId=859" target="_blank" rel="noopener">Explore WCU scholarships</a></p></div><figure class="fx-fig" style="--p:center 40%"><img src="photos/jazz-combo.jpg" alt="Jazz combo playing on stage at a scholarship event"><figcaption>Scholarship Recipients</figcaption></figure></div>
     <div class="two" style="margin-top:14px">
       <div><h3>Open Right Now</h3><p><strong>PASSHE Foundation Spring Scholarships:</strong> November 18, 2026 to January 20, 2027. Up to $2,000 a year for full-time students, first come, first served. <a href="https://passhefoundation.awardspring.com/" target="_blank" rel="noopener">Apply on AwardSpring</a></p></div>
       <div><h3>Your GPA Keeps Your Award</h3><p>The Golden Ram Award, Boundless Ram Grant, and Academic Excellence Scholarship need a 2.0 cumulative GPA, full-time enrollment, and 24 credits a year. The Council of Trustees Scholarship needs a 2.50. Another reason to <a href="#students" onclick="document.getElementById('s-calc').scrollIntoView({behavior:'smooth'});return false">check where you stand</a>.</p></div>
@@ -689,11 +815,9 @@ h3,.card b{font-weight:500}
 
 <!-- CANDIDACY -->
 <div class="view" id="v-candidacy" hidden>
-  <div>
-    <p class="eyebrow">Teacher Candidacy</p>
+  <div class="fx-head" style="--pm:center 5%;--pd:center 0%;--f:14%;--t:min(46%,530px);--w:56%"><div class="fx-photo"><img src="photos/choir-pair.jpg" alt=""></div><div class="fx-text"><p class="eyebrow">Teacher Candidacy</p>
     <h1>Unlock Your <span class="goldword">PATHWAY</span>!</h1>
-    <p class="lede">Teacher Candidacy is WCU's formal admission to educator preparation. It confirms you're on the path to Pennsylvania certification and unlocks the advanced professional courses, including field experience and student teaching. MUE students reach it by the end of the 5th semester, so they're ready for Field courses in Semester 6.</p>
-  </div>
+    <p class="lede">Teacher Candidacy is WCU's formal admission to educator preparation. It confirms you're on the path to Pennsylvania certification and unlocks the advanced professional courses, including field experience and student teaching. MUE students reach it by the end of the 5th semester, so they're ready for Field courses in Semester 6.</p></div></div>
   <div class="jump"><button data-to="t-req">Requirements</button><button data-to="t-mue">Where It Fits in MUE</button><button data-to="t-apply">How to Apply</button><button data-to="t-keep">Keeping It</button><button data-to="s-expect">Dispositions</button><button data-to="t-next">After Candidacy</button></div>
 
   <section class="panel" id="t-req">
@@ -773,11 +897,9 @@ h3,.card b{font-weight:500}
 
 <!-- PLAN -->
 <div class="view" id="v-plan" hidden>
-  <div>
-    <p class="eyebrow">Curriculum and Planning</p>
+  <div class="fx-head" style="--pm:70% 50%;--pd:center 55%;--f:12%;--w:60%"><div class="fx-photo"><img src="photos/yozviak.jpg" alt=""></div><div class="fx-text"><p class="eyebrow">Curriculum and Planning</p>
     <h1>Chart Your <span class="goldword">COURSE</span>!</h1>
-    <p class="lede">Sample four-year plans, requirements at a glance, and planning tools. For anything official, go to RamPortal.</p>
-  </div>
+    <p class="lede">Sample four-year plans, requirements at a glance, and planning tools. For anything official, go to RamPortal.</p></div></div>
   <div class="jump"><button data-to="p-tracks">Purple and Gold Tracks</button><button data-to="p-next">Plan Builder</button><button data-to="p-journeys">Navigate Journeys</button><button data-to="p-req">Requirements at a Glance</button><button data-to="p-ens">Ensembles</button><button data-to="p-gened">Recommended Gen Eds</button><button data-to="p-tools">Materials and Links</button></div>
 
   <section class="panel" id="p-tracks">
@@ -882,6 +1004,7 @@ h3,.card b{font-weight:500}
   <section class="panel" id="p-ens">
     <h2>Ensembles</h2>
     <p>You'll complete <strong>12 ensembles totaling 7 credits</strong>: 7 consecutive semesters of concert ensemble, 2 semesters of marching band, opera, or chamber orchestra (1 credit each), 2 non-major area ensembles, and 1 chamber ensemble. The approved lists below come from the plan of study that takes effect in Fall 2027. Check your Degree Audit for the requirements that apply to you. Hear them all on the <a href="#calendar">Calendar</a> tab.</p>
+    <div class="fx-strip"><figure style="--p:center 10%"><img src="photos/choir.jpg" alt="Choir members singing from their folders on stage"><figcaption>Choirs</figcaption></figure><figure style="--p:center 15%"><img src="photos/jazz-trumpet.jpg" alt="Trumpet soloist with a jazz ensemble"><figcaption>Jazz</figcaption></figure><figure style="--p:60% 40%"><img src="photos/percussion.jpg" alt="Percussion ensemble with a marimba soloist in a purple jacket"><figcaption>Percussion Ensemble</figcaption></figure><figure style="--p:60% 40%"><img src="photos/trumpets-night.jpg" alt="RamBand trumpets under the lights"><figcaption>RamBand</figcaption></figure></div>
     <div class="tbl"><table><thead><tr><th>Category</th><th>How Many</th><th>Approved Ensembles</th></tr></thead><tbody>
       <tr><td><strong>Concert Ensemble</strong></td><td>7 consecutive semesters (0.5 credit each)</td><td><strong>Instrumental:</strong> ENS 312 Concert Band, ENS 313 Wind Symphony, ENS 314 Wind Ensemble, ENS 335 Symphony Orchestra<br><strong>Vocal:</strong> ENS 321 Orpheus Singers, ENS 322 Allegro Voices, ENS 323 Mastersingers, ENS 324 Oriana Chorale, ENS 325 Concert Choir<br><strong>Keyboard/Guitar:</strong> any instrumental or vocal ensemble above, plus ENS 341 Criterions Jazz Ensemble, ENS 342 Statesmen Jazz Ensemble, INE 350 Guitar Ensemble (guitar only), MHL 310 Early Music Consort, MTC 323 Studio Music Ensemble, VKE 343 Keyboard Ensemble (keyboard only)</td></tr>
       <tr><td><strong>Co-Curricular Ensemble</strong></td><td>2 ensembles</td><td>ENS 311 Marching Band (1 credit), ENS 336 Chamber Orchestra, VKE 324 Opera Production (1 credit)<br><span class="note">Keyboard/Guitar majors don't take co-curricular ensembles. They complete 10 ensembles totaling 7 credits.</span></td></tr>
@@ -932,11 +1055,9 @@ h3,.card b{font-weight:500}
 
 <!-- FIELD -->
 <div class="view" id="v-field" hidden>
-  <div>
-    <p class="eyebrow">Field Experience</p>
+  <div class="fx-head" style="--pm:45% 50%;--pd:center 50%;--f:14%;--w:57.5%"><div class="fx-photo"><img src="photos/whiteboard.jpg" alt=""></div><div class="fx-text"><p class="eyebrow">Field Experience</p>
     <h1>Lead Your <span class="goldword">CLASSROOM</span>!</h1>
-    <p class="lede">Field is where you start teaching. Every Pennsylvania educator moves through four stages of field experience, from observing a classroom to running one as a student teacher.</p>
-  </div>
+    <p class="lede">Field is where you start teaching. Every Pennsylvania educator moves through four stages of field experience, from observing a classroom to running one as a student teacher.</p></div></div>
   <div class="callout warn"><strong>New PDE requirements (October 2026):</strong> The Pennsylvania Department of Education released new Field Experience Guidelines in October 2026, including more hours in Stage 3, pre-student teaching. The Music Education Department is investigating ways to meet the 150-hour requirement and will communicate appropriately. Until you hear otherwise from the department, the current requirements on this page apply.</div>
   <div class="jump"><button data-to="f-stages">The Four Stages</button><button data-to="f-before">Before You Start</button><button data-to="f-clear">Clearances</button><button data-to="f-courses">MUE 300 &amp; MUE 310</button><button data-to="f-sched">Scheduling</button><button data-to="f-musts">Non-Negotiables</button><button data-to="f-st">Student Teaching</button><button data-to="t-praxis">Certification</button><button data-to="f-help">Questions</button></div>
 
@@ -1072,13 +1193,11 @@ h3,.card b{font-weight:500}
 
 <!-- CALENDAR -->
 <div class="view" id="v-calendar" hidden>
-  <div>
-    <p class="eyebrow">Calendar</p>
+  <div class="fx-head" style="--pm:40% 70%;--pd:center 75%;--f:13%;--w:58%"><div class="fx-photo"><img src="photos/holiday-hall.jpg" alt=""></div><div class="fx-text"><p class="eyebrow">Calendar</p>
     <h1>Own Your <span class="goldword">TIME</span>!</h1>
-    <p class="lede">Concerts and recitals, academic deadlines, and the dates in your support plan, all in one place.</p>
-  </div>
+    <p class="lede">Concerts and recitals, academic deadlines, and the dates in your support plan, all in one place.</p></div></div>
 
-  <section class="events">
+  <section class="events fx-tex"><img class="fx-tximg" src="photos/wind-bands.jpg" alt="" style="--p:center 62%">
     <div>
       <p class="eyebrow" style="color:var(--gold)">Wells School of Music</p>
       <h2 class="big" style="color:#fff">Concerts, Recitals, and Guest Artists</h2>
@@ -1665,9 +1784,9 @@ var s0=null;try{s0=localStorage.getItem(KEY)}catch(e){}
 if(!s0&&(!location.hash||location.hash==='#home'))setTimeout(start,700);
 })();</script>
 <style id="studio-top">
-.to-top{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));z-index:40;width:52px;height:52px;border-radius:50%;border:2px solid #F2B53A;background:#22133A;color:#F2B53A;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 24px rgba(20,8,40,.28);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .2s,transform .2s}
+.to-top{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));z-index:40;width:52px;height:52px;border-radius:50%;border:2px solid #FFC72C;background:#382140;color:#FFC72C;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 24px rgba(20,8,40,.28);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .2s,transform .2s}
 .to-top.show{opacity:1;transform:none;pointer-events:auto}
-.to-top:hover{background:#F2B53A;color:#22133A}
+.to-top:hover{background:#FFC72C;color:#382140}
 @media(prefers-reduced-motion:reduce){.to-top{transition:none}}
 </style>
 <button type="button" class="to-top" id="toTop" aria-label="Back to top" title="Back to top"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
@@ -1682,4 +1801,7 @@ function subs(){var n=document.getElementById('sub');if(n)n.querySelectorAll('a[
 document.querySelectorAll('.jump button[data-to]').forEach(function(b){dec(b,b.dataset.to)});
 var n=document.getElementById('sub');if(n){subs();new MutationObserver(subs).observe(n,{childList:true})}
 })();</script>
+<script id="fx-reveal">(function(){if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var els=document.querySelectorAll('.fx-door,.fx-split>*,.fx-strip figure'),io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -6% 0px'});
+els.forEach(function(el){el.classList.add('fx-rv');io.observe(el)});})();</script>
 </body></html>
