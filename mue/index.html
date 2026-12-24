@@ -613,12 +613,45 @@ footer{background:#fff}
 .view>section.events p{max-width:60ch}
 #v-calendar>.fx-head{order:0}
 .ap ul{padding-left:20px}
-@media(min-width:760px){.fx-strip figure{height:250px}}
+/* Ensembles: the four big families, with Percussion Ensemble standing tall beside them */
+.fx-ens{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr));margin:6px 0 22px}
+.fx-ens figure{margin:0;position:relative;overflow:hidden;aspect-ratio:4/3}.fx-ens img{display:block;width:100%;height:100%;object-fit:cover;object-position:var(--p,center)}
+.fx-ens .tall{grid-column:span 2;aspect-ratio:16/8}
+.fx-ens figcaption{position:absolute;left:0;bottom:0;padding:6px 13px;background:#382140;color:#fff;font:600 17px var(--body)}
+@media(min-width:760px){.fx-ens{grid-template-columns:minmax(0,2fr) minmax(0,2fr) minmax(0,1.2fr);grid-auto-rows:clamp(200px,19vw,250px)}.fx-ens figure{aspect-ratio:auto}.fx-ens .tall{grid-column:3;grid-row:1/span 2;aspect-ratio:auto}}
+@media(max-width:420px){.fx-ens figcaption{font-size:15px;padding:5px 9px}}
+</style>
+<style id="hub-search">
+.side .hs-btn{display:inline-flex;align-items:center;gap:10px;margin-left:auto;min-height:44px;min-width:44px;justify-content:center;padding:0 12px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#fff;font:600 16px var(--body);cursor:pointer}
+.side .hs-btn:hover{background:rgba(255,255,255,.14)}.side .hs-btn .hs-t{display:none}
+.side .hs-btn+.menu-btn{margin-left:0}
+@media(min-width:960px){.side .hs-btn{margin:0;justify-content:flex-start;padding:0 14px}.side .hs-btn .hs-t{display:inline}.side{gap:20px}}
+.hs-hero{display:flex;align-items:center;gap:10px;width:min(100%,520px);margin-top:18px;padding:12px 16px;min-height:48px;border:0;border-radius:8px;background:#fff;color:#5E5470;font:400 16px var(--body);text-align:left;cursor:pointer}
+.hs-hero svg{flex:none;color:#382140}.hs-hero span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hs-btn:focus-visible,.hs-hero:focus-visible,#hsDlg button:focus-visible{outline:3px solid #FFC72C;outline-offset:2px}
+#hsDlg{border:0;border-radius:14px;padding:0;width:min(640px,calc(100vw - 24px));max-height:none;margin:9vh auto auto;background:#fff;color:#2A1A33;box-shadow:0 24px 60px rgba(20,10,40,.45);font-family:var(--body)}
+#hsDlg::backdrop{background:rgba(20,10,40,.62)}
+.hs-box{display:flex;align-items:center;gap:10px;margin:0;padding:12px 14px 12px 16px;border-bottom:1px solid #DED7EA}
+.hs-box svg{flex:none;color:#5A3A6E}
+.hs-box input{flex:1;min-width:0;min-height:40px;font:400 18px var(--body);border:0;outline:0;background:transparent;color:#2A1A33;padding:0}
+#hsDlg .hs-x{font:600 14px var(--body);color:#5E5470;background:#F3EFF8;border:1px solid #DED7EA;border-radius:8px;min-height:36px;padding:5px 12px;cursor:pointer}
+.hs-sug{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:14px 16px 16px;font-size:15px;color:#5E5470}.hs-sug[hidden]{display:none}
+#hsDlg .hs-sug button{font:400 15px var(--body);background:#F3EFF8;color:#382140;border:1px solid #DED7EA;border-radius:8px;min-height:36px;padding:4px 12px;cursor:pointer}
+#hsRes{list-style:none;margin:0;padding:0 8px;max-height:min(58vh,520px);overflow:auto}#hsRes:not(:empty){padding:8px}
+#hsRes li{margin:0;padding:0;max-width:none}
+#hsRes button{display:grid;gap:1px;width:100%;text-align:left;font:400 16px var(--body);background:transparent;border:0;border-radius:8px;padding:10px 12px;cursor:pointer;color:#2A1A33}
+#hsRes button:hover,#hsRes button:focus-visible{background:#F3EFF8}
+#hsRes i{font-style:normal;font-size:14px;color:#7A5A00}#hsRes b{font:600 17px/1.25 var(--head)}#hsRes em{font-style:normal;font-size:15px;color:#5E5470}
+#hsRes mark{background:#FFE9A8;color:inherit;border-radius:3px}
+#hsRes .hs-none{padding:14px 12px;color:#5E5470}
+@media(max-width:600px){#hsDlg{margin-top:12px}#hsRes{max-height:60vh}}
+@media print{.hs-btn,.hs-hero{display:none!important}}
 </style>
 <div class="app">
 <aside class="side">
   <a class="side-brand" href="#home" aria-label="Student Success Hub home"><img class="side-logo" src="wells-logo-reverse.png" alt="Wells School of Music, West Chester University" width="900" height="337"></a>
   <div class="side-sub">Student Success Hub</div>
+  <button type="button" class="hs-btn" data-hubsearch aria-label="Search the Hub"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span class="hs-t">Search the Hub</span></button>
   <button type="button" class="menu-btn" aria-expanded="false" aria-controls="sideNav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="menu-label">Menu</span></button>
   <nav class="tabs" id="sideNav" aria-label="Sections">
       <a class="tab" href="#home" data-v="home"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></a>
@@ -643,7 +676,8 @@ footer{background:#fff}
 <div class="view" id="v-home">
   <div class="fx-head fx-hero" style="--pm:center 14%;--pd:center 14%;--f:7%"><div class="fx-photo"><img src="photos/cellos-quad.jpg" alt=""></div><div class="fx-text"><p class="eyebrow">MUE Student Success Hub</p>
     <h1><span class="climb">RAMS CLIMB HIGHER:</span> Your Support Plan Starts Here!</h1>
-    <div class="promise fx-pr"><p>You are <strong>HERE</strong> because we believe in you! Use the materials on this site to build your <strong>plan</strong>, communicate your <strong>progress</strong>, and connect with the <strong>people</strong> ready to help you succeed.</p></div></div></div>
+    <div class="promise fx-pr"><p>You are <strong>HERE</strong> because we believe in you! Use the materials on this site to build your <strong>plan</strong>, communicate your <strong>progress</strong>, and connect with the <strong>people</strong> ready to help you succeed.</p></div>
+    <button type="button" class="hs-hero" data-hubsearch><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span>Search: GPA, Praxis, ensembles, tutoring…</span></button></div></div>
   <div class="roles fx-doors">
     <a class="role fx-door big" href="#plan" style="--p:center 62%"><span class="fx-im"><img src="photos/ramband-stands.jpg" alt=""></span><span class="fx-tx"><span class="who">My Plan</span><span class="what">Chart Your <span class="goldword">COURSE</span>!</span><span class="go">Track Guides, Plan Builder, Ensembles, RamPortal Links →</span></span></a>
     <a class="role fx-door " href="#students" style="--p:center 40%"><span class="fx-im"><img src="photos/holiday-choir.jpg" alt=""></span><span class="fx-tx"><span class="who">Support</span><span class="what">Own Your <span class="goldword">PROGRESS</span>!</span><span class="go">GPA, Retakes, Academic Wellness Checks, LARC, Mentorship, Scholarships →</span></span></a>
@@ -1004,7 +1038,7 @@ footer{background:#fff}
   <section class="panel" id="p-ens">
     <h2>Ensembles</h2>
     <p>You'll complete <strong>12 ensembles totaling 7 credits</strong>: 7 consecutive semesters of concert ensemble, 2 semesters of marching band, opera, or chamber orchestra (1 credit each), 2 non-major area ensembles, and 1 chamber ensemble. The approved lists below come from the plan of study that takes effect in Fall 2027. Check your Degree Audit for the requirements that apply to you. Hear them all on the <a href="#calendar">Calendar</a> tab.</p>
-    <div class="fx-strip"><figure style="--p:center 10%"><img src="photos/choir.jpg" alt="Choir members singing from their folders on stage"><figcaption>Choirs</figcaption></figure><figure style="--p:center 15%"><img src="photos/jazz-trumpet.jpg" alt="Trumpet soloist with a jazz ensemble"><figcaption>Jazz</figcaption></figure><figure style="--p:60% 40%"><img src="photos/percussion.jpg" alt="Percussion ensemble with a marimba soloist in a purple jacket"><figcaption>Percussion Ensemble</figcaption></figure><figure style="--p:60% 40%"><img src="photos/trumpets-night.jpg" alt="RamBand trumpets under the lights"><figcaption>RamBand</figcaption></figure></div>
+    <div class="fx-ens"><figure class="" style="--p:center 10%"><img src="photos/wind-symphony.jpg" alt="Wind Symphony flutes, clarinets, saxophones and trumpets on stage"><figcaption>Wind Bands</figcaption></figure><figure class="" style="--p:center 12%"><img src="photos/choir.jpg" alt="Choir members singing from their folders on stage"><figcaption>Choirs</figcaption></figure><figure class="" style="--p:center 30%"><img src="photos/orchestra-strings.jpg" alt="Orchestra cellos and double bass in performance"><figcaption>Orchestra</figcaption></figure><figure class="" style="--p:center 15%"><img src="photos/jazz-trumpet.jpg" alt="Trumpet soloist with a jazz ensemble"><figcaption>Jazz</figcaption></figure><figure class="tall" style="--p:37% 40%"><img src="photos/percussion.jpg" alt="Percussion ensemble with a marimba soloist in a purple jacket"><figcaption>Percussion Ensemble</figcaption></figure></div>
     <div class="tbl"><table><thead><tr><th>Category</th><th>How Many</th><th>Approved Ensembles</th></tr></thead><tbody>
       <tr><td><strong>Concert Ensemble</strong></td><td>7 consecutive semesters (0.5 credit each)</td><td><strong>Instrumental:</strong> ENS 312 Concert Band, ENS 313 Wind Symphony, ENS 314 Wind Ensemble, ENS 335 Symphony Orchestra<br><strong>Vocal:</strong> ENS 321 Orpheus Singers, ENS 322 Allegro Voices, ENS 323 Mastersingers, ENS 324 Oriana Chorale, ENS 325 Concert Choir<br><strong>Keyboard/Guitar:</strong> any instrumental or vocal ensemble above, plus ENS 341 Criterions Jazz Ensemble, ENS 342 Statesmen Jazz Ensemble, INE 350 Guitar Ensemble (guitar only), MHL 310 Early Music Consort, MTC 323 Studio Music Ensemble, VKE 343 Keyboard Ensemble (keyboard only)</td></tr>
       <tr><td><strong>Co-Curricular Ensemble</strong></td><td>2 ensembles</td><td>ENS 311 Marching Band (1 credit), ENS 336 Chamber Orchestra, VKE 324 Opera Production (1 credit)<br><span class="note">Keyboard/Guitar majors don't take co-curricular ensembles. They complete 10 ensembles totaling 7 credits.</span></td></tr>
@@ -1804,4 +1838,40 @@ var n=document.getElementById('sub');if(n){subs();new MutationObserver(subs).obs
 <script id="fx-reveal">(function(){if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 var els=document.querySelectorAll('.fx-door,.fx-split>*,.fx-strip figure'),io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -6% 0px'});
 els.forEach(function(el){el.classList.add('fx-rv');io.observe(el)});})();</script>
+<dialog id="hsDlg" aria-label="Search the Hub"><form method="dialog" class="hs-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input id="hsQ" type="search" placeholder="Search the Hub" autocomplete="off" aria-label="Search the Hub"><button class="hs-x" aria-label="Close search">Close</button></form><div class="hs-sug"><span>Try</span><button type="button">GPA</button><button type="button">Praxis</button><button type="button">ensembles</button><button type="button">tutoring</button><button type="button">clearances</button><button type="button">scholarships</button></div><ul id="hsRes"></ul><p id="hsLive" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0"></p></dialog>
+<script id="hub-search-js">(function(){
+var T={"home": "Home", "plan": "My Plan", "students": "Support", "candidacy": "Teacher Candidacy", "field": "Field", "calendar": "Calendar"},D=document,dlg=D.getElementById('hsDlg'),q=D.getElementById('hsQ'),res=D.getElementById('hsRes'),sug=dlg.querySelector('.hs-sug'),live=D.getElementById('hsLive'),idx=[],hits=[];
+function esc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function read(el){var o=[];(function w(n){for(var c=n.firstChild;c;c=c.nextSibling){if(c.nodeType===3)o.push(c.data);else if(c.nodeType===1&&!/^(SCRIPT|STYLE|SELECT|SVG|svg|FIGURE)$/.test(c.tagName)&&!c.hasAttribute('data-hubsearch')){w(c);if(!/^(B|I|A|EM|STRONG|SUP|SUB)$/.test(c.tagName)||(c.nextSibling&&c.nextSibling.nodeType===1))o.push(' ')}}})(el);return o.join('').replace(/\s*[▾▴]/g,'').replace(/\s+/g,' ').trim()}
+function fold(s){return s.replace(/[À-ɏ]/g,function(c){return c.normalize('NFD').charAt(0)}).replace(/[’‘]/g,"'").toLowerCase()}
+function add(v,el,title,text,url){title=title.trim();idx.push({v:v,el:el,title:title,text:text,low:' '+fold(text),tl:' '+fold(title),url:url})}
+function find(s,t,from){if(t.length>3)return s.indexOf(t,from||0);var i=(from||0)-1;while((i=s.indexOf(t,i+1))>=0)if(!/[a-z0-9]/.test(s.charAt(i-1)))return i;return -1}
+// read the page fresh each time, so plans, courses and dates that change are always current
+function build(){idx=[];Object.keys(T).forEach(function(v){var V=D.getElementById('v-'+v);if(!V)return;
+ var hd=V.querySelector('.fx-head,.hero,.page-head');if(v!=='home')add(v,V,T[v],T[v]+' '+(hd?read(hd):''));
+ [].forEach.call(V.querySelectorAll('section'),function(s){var h=s.querySelector('h2');if(h&&h.closest('section')===s)add(v,h.closest('.collapsible')||s,read(h),read(s))});
+ [].forEach.call(V.querySelectorAll('.links>a,.lk'),function(a){var b=a.querySelector('b,strong');if(b)add(v,a,read(b),read(a),a.href)})})}
+function norm(s){return fold(s).split(/\s+/).filter(Boolean).map(function(t){return t.length>4&&/[^sui]s$/.test(t)?t.slice(0,-1):t})}
+function run(){var ts=norm(q.value);sug.hidden=ts.length>0;res.innerHTML='';hits=[];live.textContent='';if(!ts.length)return;
+ hits=idx.map(function(e){var sc=0;for(var i=0;i<ts.length;i++){if(find(e.low,ts[i])<0)return null;var k=find(e.tl,ts[i]);if(k>=0)sc+=k===1?26:20;var n=e.low.split(ts[i]).length-1;sc+=Math.min(3,n)+Math.min(9,n*500/(e.low.length+150))}
+  if(ts.length>1&&e.low.indexOf(ts.join(' '))>=0)sc+=12;return{e:e,sc:sc}}).filter(Boolean).sort(function(a,b){return b.sc-a.sc}).slice(0,8).map(function(x){return x.e});
+ live.textContent=hits.length?hits.length+(hits.length===1?' result':' results'):'No results';
+ if(!hits.length){res.innerHTML='<li class="hs-none">Nothing found. Try a shorter word, or ask your advisor.</li>';return}
+ res.innerHTML=hits.map(function(e,n){var i=find(e.low,ts[0],e.text.indexOf(e.title)===0?e.title.length+1:0);i=Math.max(0,i-41);if(i)i=e.text.indexOf(' ',i)+1;
+  var s=esc((i?'…':'')+e.text.slice(i,i+116).trim()+(e.text.length>i+116?'…':''));ts.forEach(function(t){if(t.length>1&&!/^(mark|amp|lt)$/.test(t))s=s.replace(new RegExp('('+(t.length>3?'':'\\b')+t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')(?![^<]*>)','ig'),'<mark>$1</mark>')});
+  return '<li><button type="button" data-n="'+n+'"><i>'+esc(e.url?T[e.v]+' · opens the link':T[e.v])+'</i><b>'+esc(e.title)+'</b><em>'+s+'</em></button></li>'}).join('')}
+function open(){build();q.value='';run();if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');q.focus()}
+function shut(){if(dlg.close)dlg.close();else dlg.removeAttribute('open')}
+function go(e){if(!e)return;shut();if(e.url){window.open(e.url,'_blank','noopener');return}
+ if(location.hash!=='#'+e.v&&!(e.v==='home'&&!location.hash))location.hash=e.v;
+ setTimeout(function(){if(e.el.classList.contains('view')){scrollTo(0,0);return}e.el.scrollIntoView({block:'start'});var h=e.el.querySelector('h2');if(h){if(!h.hasAttribute('tabindex'))h.tabIndex=-1;h.focus({preventScroll:true})}},90)}
+D.addEventListener('click',function(e){if(e.target.closest('[data-hubsearch]'))open()});
+q.addEventListener('input',run);
+q.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();go(hits[0])}else if(e.key==='ArrowDown'){var b=res.querySelector('button');if(b){e.preventDefault();b.focus()}}});
+res.addEventListener('keydown',function(e){if(e.key!=='ArrowDown'&&e.key!=='ArrowUp')return;var B=[].slice.call(res.querySelectorAll('button')),n=B.indexOf(D.activeElement)+(e.key==='ArrowDown'?1:-1);e.preventDefault();(B[n]||(n<0?q:B[B.length-1])).focus()});
+res.addEventListener('click',function(e){var b=e.target.closest('button');if(b)go(hits[+b.dataset.n])});
+sug.addEventListener('click',function(e){var b=e.target.closest('button');if(b){q.value=b.textContent;run();q.focus()}});
+dlg.addEventListener('click',function(e){if(e.target===dlg)shut()});
+D.addEventListener('keydown',function(e){if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!dlg.open&&!/^(INPUT|TEXTAREA|SELECT)$/.test(D.activeElement.tagName)){e.preventDefault();open()}});
+})();</script>
 </body></html>

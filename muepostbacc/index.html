@@ -427,10 +427,37 @@ footer{background:#fff}
 .rqc{border-radius:8px}
 .view>.links{margin-top:0}
 </style>
+<style id="hub-search">
+.side .hs-btn{display:inline-flex;align-items:center;gap:10px;margin-left:auto;min-height:44px;min-width:44px;justify-content:center;padding:0 12px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#fff;font:600 16px var(--body);cursor:pointer}
+.side .hs-btn:hover{background:rgba(255,255,255,.14)}.side .hs-btn .hs-t{display:none}
+.side .hs-btn+.menu-btn{margin-left:0}
+@media(min-width:960px){.side .hs-btn{margin:0;justify-content:flex-start;padding:0 14px}.side .hs-btn .hs-t{display:inline}.side{gap:20px}}
+.hs-hero{display:flex;align-items:center;gap:10px;width:min(100%,520px);margin-top:18px;padding:12px 16px;min-height:48px;border:0;border-radius:8px;background:#fff;color:#5E5470;font:400 16px var(--body);text-align:left;cursor:pointer}
+.hs-hero svg{flex:none;color:#382140}.hs-hero span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hs-btn:focus-visible,.hs-hero:focus-visible,#hsDlg button:focus-visible{outline:3px solid #FFC72C;outline-offset:2px}
+#hsDlg{border:0;border-radius:14px;padding:0;width:min(640px,calc(100vw - 24px));max-height:none;margin:9vh auto auto;background:#fff;color:#2A1A33;box-shadow:0 24px 60px rgba(20,10,40,.45);font-family:var(--body)}
+#hsDlg::backdrop{background:rgba(20,10,40,.62)}
+.hs-box{display:flex;align-items:center;gap:10px;margin:0;padding:12px 14px 12px 16px;border-bottom:1px solid #DED7EA}
+.hs-box svg{flex:none;color:#5A3A6E}
+.hs-box input{flex:1;min-width:0;min-height:40px;font:400 18px var(--body);border:0;outline:0;background:transparent;color:#2A1A33;padding:0}
+#hsDlg .hs-x{font:600 14px var(--body);color:#5E5470;background:#F3EFF8;border:1px solid #DED7EA;border-radius:8px;min-height:36px;padding:5px 12px;cursor:pointer}
+.hs-sug{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:14px 16px 16px;font-size:15px;color:#5E5470}.hs-sug[hidden]{display:none}
+#hsDlg .hs-sug button{font:400 15px var(--body);background:#F3EFF8;color:#382140;border:1px solid #DED7EA;border-radius:8px;min-height:36px;padding:4px 12px;cursor:pointer}
+#hsRes{list-style:none;margin:0;padding:0 8px;max-height:min(58vh,520px);overflow:auto}#hsRes:not(:empty){padding:8px}
+#hsRes li{margin:0;padding:0;max-width:none}
+#hsRes button{display:grid;gap:1px;width:100%;text-align:left;font:400 16px var(--body);background:transparent;border:0;border-radius:8px;padding:10px 12px;cursor:pointer;color:#2A1A33}
+#hsRes button:hover,#hsRes button:focus-visible{background:#F3EFF8}
+#hsRes i{font-style:normal;font-size:14px;color:#7A5A00}#hsRes b{font:600 17px/1.25 var(--head)}#hsRes em{font-style:normal;font-size:15px;color:#5E5470}
+#hsRes mark{background:#FFE9A8;color:inherit;border-radius:3px}
+#hsRes .hs-none{padding:14px 12px;color:#5E5470}
+@media(max-width:600px){#hsDlg{margin-top:12px}#hsRes{max-height:60vh}}
+@media print{.hs-btn,.hs-hero{display:none!important}}
+</style>
 <div class="app">
 <aside class="side">
   <a class="side-brand" href="#home" aria-label="Post-Bacc Hub home"><img class="side-logo" src="wells-logo-reverse.png" alt="Wells School of Music, West Chester University" width="900" height="337"></a>
   <div class="side-sub">Post-Bacc Hub</div>
+  <button type="button" class="hs-btn" data-hubsearch aria-label="Search the Hub"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span class="hs-t">Search the Hub</span></button>
   <button type="button" class="menu-btn" aria-expanded="false" aria-controls="sideNav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="menu-label">Menu</span></button>
   <nav class="tabs" id="sideNav" aria-label="Sections">
       <a class="tab" href="#home" data-g="home"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></a>
@@ -1183,5 +1210,41 @@ var n=document.getElementById('sub');if(n){subs();new MutationObserver(subs).obs
 <script id="fx-reveal">(function(){if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 var els=document.querySelectorAll('.fx-door,.fx-split>*,.fx-strip figure'),io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -6% 0px'});
 els.forEach(function(el){el.classList.add('fx-rv');io.observe(el)});})();</script>
+<dialog id="hsDlg" aria-label="Search the Hub"><form method="dialog" class="hs-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input id="hsQ" type="search" placeholder="Search the Hub" autocomplete="off" aria-label="Search the Hub"><button class="hs-x" aria-label="Close search">Close</button></form><div class="hs-sug"><span>Try</span><button type="button">APS</button><button type="button">Praxis</button><button type="button">MSTE</button><button type="button">student teaching</button><button type="button">summer courses</button><button type="button">clearances</button></div><ul id="hsRes"></ul><p id="hsLive" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0"></p></dialog>
+<script id="hub-search-js">(function(){
+var T={"home": "Home", "start": "Getting Started", "path": "Plan My Path", "checkup": "My Check-Up", "checkin": "Book a Check-In", "summer": "WSMI & Summer", "aps": "APS & Teacher Candidacy", "field": "Field & Student Teaching", "finish": "Finish Line", "help": "Help & Contacts", "links": "Links"},D=document,dlg=D.getElementById('hsDlg'),q=D.getElementById('hsQ'),res=D.getElementById('hsRes'),sug=dlg.querySelector('.hs-sug'),live=D.getElementById('hsLive'),idx=[],hits=[];
+function esc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function read(el){var o=[];(function w(n){for(var c=n.firstChild;c;c=c.nextSibling){if(c.nodeType===3)o.push(c.data);else if(c.nodeType===1&&!/^(SCRIPT|STYLE|SELECT|SVG|svg|FIGURE)$/.test(c.tagName)&&!c.hasAttribute('data-hubsearch')){w(c);if(!/^(B|I|A|EM|STRONG|SUP|SUB)$/.test(c.tagName)||(c.nextSibling&&c.nextSibling.nodeType===1))o.push(' ')}}})(el);return o.join('').replace(/\s*[▾▴]/g,'').replace(/\s+/g,' ').trim()}
+function fold(s){return s.replace(/[À-ɏ]/g,function(c){return c.normalize('NFD').charAt(0)}).replace(/[’‘]/g,"'").toLowerCase()}
+function add(v,el,title,text,url){title=title.trim();idx.push({v:v,el:el,title:title,text:text,low:' '+fold(text),tl:' '+fold(title),url:url})}
+function find(s,t,from){if(t.length>3)return s.indexOf(t,from||0);var i=(from||0)-1;while((i=s.indexOf(t,i+1))>=0)if(!/[a-z0-9]/.test(s.charAt(i-1)))return i;return -1}
+// read the page fresh each time, so plans, courses and dates that change are always current
+function build(){idx=[];Object.keys(T).forEach(function(v){var V=D.getElementById('v-'+v);if(!V)return;
+ var hd=V.querySelector('.fx-head,.hero,.page-head');if(v!=='home')add(v,V,T[v],T[v]+' '+(hd?read(hd):''));
+ [].forEach.call(V.querySelectorAll('section'),function(s){var h=s.querySelector('h2');if(h&&h.closest('section')===s)add(v,h.closest('.collapsible')||s,read(h),read(s))});
+ [].forEach.call(V.querySelectorAll('.links>a,.lk'),function(a){var b=a.querySelector('b,strong');if(b)add(v,a,read(b),read(a),a.href)})})}
+function norm(s){return fold(s).split(/\s+/).filter(Boolean).map(function(t){return t.length>4&&/[^sui]s$/.test(t)?t.slice(0,-1):t})}
+function run(){var ts=norm(q.value);sug.hidden=ts.length>0;res.innerHTML='';hits=[];live.textContent='';if(!ts.length)return;
+ hits=idx.map(function(e){var sc=0;for(var i=0;i<ts.length;i++){if(find(e.low,ts[i])<0)return null;var k=find(e.tl,ts[i]);if(k>=0)sc+=k===1?26:20;var n=e.low.split(ts[i]).length-1;sc+=Math.min(3,n)+Math.min(9,n*500/(e.low.length+150))}
+  if(ts.length>1&&e.low.indexOf(ts.join(' '))>=0)sc+=12;return{e:e,sc:sc}}).filter(Boolean).sort(function(a,b){return b.sc-a.sc}).slice(0,8).map(function(x){return x.e});
+ live.textContent=hits.length?hits.length+(hits.length===1?' result':' results'):'No results';
+ if(!hits.length){res.innerHTML='<li class="hs-none">Nothing found. Try a shorter word, or ask us on the Help &amp; Contacts tab.</li>';return}
+ res.innerHTML=hits.map(function(e,n){var i=find(e.low,ts[0],e.text.indexOf(e.title)===0?e.title.length+1:0);i=Math.max(0,i-41);if(i)i=e.text.indexOf(' ',i)+1;
+  var s=esc((i?'…':'')+e.text.slice(i,i+116).trim()+(e.text.length>i+116?'…':''));ts.forEach(function(t){if(t.length>1&&!/^(mark|amp|lt)$/.test(t))s=s.replace(new RegExp('('+(t.length>3?'':'\\b')+t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')(?![^<]*>)','ig'),'<mark>$1</mark>')});
+  return '<li><button type="button" data-n="'+n+'"><i>'+esc(e.url?T[e.v]+' · opens the link':T[e.v])+'</i><b>'+esc(e.title)+'</b><em>'+s+'</em></button></li>'}).join('')}
+function open(){build();q.value='';run();if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');q.focus()}
+function shut(){if(dlg.close)dlg.close();else dlg.removeAttribute('open')}
+function go(e){if(!e)return;shut();if(e.url){window.open(e.url,'_blank','noopener');return}
+ if(location.hash!=='#'+e.v&&!(e.v==='home'&&!location.hash))location.hash=e.v;
+ setTimeout(function(){if(e.el.classList.contains('view')){scrollTo(0,0);return}e.el.scrollIntoView({block:'start'});var h=e.el.querySelector('h2');if(h){if(!h.hasAttribute('tabindex'))h.tabIndex=-1;h.focus({preventScroll:true})}},90)}
+D.addEventListener('click',function(e){if(e.target.closest('[data-hubsearch]'))open()});
+q.addEventListener('input',run);
+q.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();go(hits[0])}else if(e.key==='ArrowDown'){var b=res.querySelector('button');if(b){e.preventDefault();b.focus()}}});
+res.addEventListener('keydown',function(e){if(e.key!=='ArrowDown'&&e.key!=='ArrowUp')return;var B=[].slice.call(res.querySelectorAll('button')),n=B.indexOf(D.activeElement)+(e.key==='ArrowDown'?1:-1);e.preventDefault();(B[n]||(n<0?q:B[B.length-1])).focus()});
+res.addEventListener('click',function(e){var b=e.target.closest('button');if(b)go(hits[+b.dataset.n])});
+sug.addEventListener('click',function(e){var b=e.target.closest('button');if(b){q.value=b.textContent;run();q.focus()}});
+dlg.addEventListener('click',function(e){if(e.target===dlg)shut()});
+D.addEventListener('keydown',function(e){if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!dlg.open&&!/^(INPUT|TEXTAREA|SELECT)$/.test(D.activeElement.tagName)){e.preventDefault();open()}});
+})();</script>
 </body>
 </html>
