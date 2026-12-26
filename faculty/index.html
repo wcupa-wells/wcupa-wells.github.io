@@ -1,0 +1,1515 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<title>WSOM Faculty Hub</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+</head><body>
+<style>
+/* Layout: purple masthead + role tabs; each role gets its own single-column view with a short in-page section index. */
+:root{
+  --purple:#382140; --purple-2:#5A3A6E; --gold:#FFC72C; --gold-ink:#7A5A00;
+  --bg:#FBFAFD; --surface:#FFFFFF; --tint:#F3EFF8; --line:#DED7EA;
+  --fg:#211833; --muted:#5E5470; --on-purple:#FFFFFF; --link:#5A3A6E;
+  --ok:#1F7A4D; --ok-bg:#E3F4EA; --warn:#8A5A00; --warn-bg:#FFF2D1; --bad:#A3283A; --bad-bg:#FBE4E7;
+  --head:"Century Gothic","Questrial","Avenir Next","Futura",sans-serif;
+  --body:"Calibri","Carlito","Segoe UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#141020; --surface:#1D172C; --tint:#251D38; --line:#3A3052;
+  --fg:#EEE9F6; --muted:#B4AACB; --purple-2:#5B4390; --gold-ink:#FFC72C;
+  --ok:#7BD3A4; --ok-bg:#163126; --warn:#F3C565; --warn-bg:#352812; --bad:#F29AA7; --bad-bg:#3A1A21; --link:#FFC72C;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141020; --surface:#1D172C; --tint:#251D38; --line:#3A3052;
+  --fg:#EEE9F6; --muted:#B4AACB; --purple-2:#5B4390; --gold-ink:#FFC72C;
+  --ok:#7BD3A4; --ok-bg:#163126; --warn:#F3C565; --warn-bg:#352812; --bad:#F29AA7; --bad-bg:#3A1A21; --link:#FFC72C;
+  color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.55}
+h1,h2,h3,.tab,.eyebrow,.btn{font-family:var(--head)}
+h1,h2,h3{text-wrap:balance;line-height:1.2;margin:0}
+a{color:var(--link)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* masthead */
+.mast{background:var(--purple);color:var(--on-purple);margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px);border-bottom:4px solid var(--gold)}
+.mast .wrap{padding-block:18px 0}
+.brand{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
+.logo{background:#fff;border-radius:10px;padding:10px 14px;line-height:0}
+.logo img{display:block;width:clamp(160px,30vw,240px);height:auto}
+.brand .sub{font-family:var(--head);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.proto{display:inline-block;margin-left:auto;font-size:12px;letter-spacing:.08em;text-transform:uppercase;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:2px 10px;color:#fff}
+.tabs{display:flex;gap:4px;margin-top:16px;overflow-x:auto;scrollbar-width:none}
+.tab{appearance:none;border:0;background:transparent;color:#fff;opacity:.8;font-size:15px;letter-spacing:.06em;text-transform:uppercase;padding:12px 14px;border-radius:8px 8px 0 0;cursor:pointer;white-space:nowrap;text-decoration:none}
+.tab:hover{opacity:1;background:rgba(255,255,255,.08)}
+.tab[aria-current="page"]{opacity:1;background:var(--bg);color:var(--fg)}
+
+main{padding-block:28px 56px}
+.view{display:grid;gap:28px}
+.eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-ink);margin:0 0 6px}
+.lede{font-size:19px;color:var(--muted);max-width:62ch;margin:10px 0 0}
+.ap{font-size:16px;color:var(--muted);max-width:none;margin:0}
+.ap p{margin:0}
+.ap ul{margin:6px 0 0;padding-left:20px}
+.ap li{margin:3px 0}
+.ap li strong{color:var(--purple-2)}
+.ap .drivers{margin-top:8px;font-family:var(--head);font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-ink);font-weight:700}
+h1{font-size:clamp(28px,4.4vw,40px);color:var(--fg)}
+h2{font-size:22px;letter-spacing:.02em;padding-bottom:8px;border-bottom:2px solid var(--gold);margin-bottom:14px}
+h3{font-size:17px;margin-bottom:6px}
+p{margin:0 0 10px;max-width:68ch}
+ul,ol{margin:0 0 10px;padding-left:22px}
+li{margin:4px 0;max-width:66ch}
+section{min-width:0}
+
+/* home role cards */
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px}
+.role{display:flex;flex-direction:column;gap:8px;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;cursor:pointer;color:var(--fg);font:inherit;text-decoration:none;transition:border-color .15s,transform .15s}
+.role:hover{border-color:var(--gold);transform:translateY(-2px)}
+.role .who{font-family:var(--head);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-ink)}
+.role .what{font-family:var(--head);font-size:19px}
+.role .go{margin-top:auto;font-size:14px;color:var(--muted)}
+.promise{background:var(--purple);color:#fff;border-radius:14px;padding:22px}
+.promise p{max-width:none;margin:0;font-size:18px}
+.promise strong{color:var(--gold)}
+
+/* jump index */
+.jump{display:flex;flex-wrap:wrap;gap:8px}
+.jump button{font:inherit;font-size:14px;background:var(--tint);color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:5px 12px;cursor:pointer}
+.jump button:hover{border-color:var(--gold)}
+
+/* panels */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.two>*{min-width:0}
+.steps{counter-reset:s;list-style:none;padding:0;display:grid;gap:10px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;max-width:none}
+.steps li::before{content:counter(s);font-family:var(--head);width:30px;height:30px;border-radius:50%;background:var(--gold);color:#382140;display:grid;place-items:center;font-size:15px}
+.btn{display:inline-flex;align-items:center;gap:8px;font-size:14px;letter-spacing:.06em;text-transform:uppercase;background:var(--purple);color:#fff;border:0;border-radius:8px;padding:11px 16px;cursor:pointer;text-decoration:none}
+:root .btn{color:#fff}
+.btn.gold{background:var(--gold);color:#382140}
+.btn.ghost{background:transparent;color:var(--fg);border:1px solid var(--line)}
+.note{font-size:14px;color:var(--muted)}
+.ph{background:var(--warn-bg);color:var(--warn);border-radius:4px;padding:0 5px;font-size:13px;white-space:nowrap}
+.quote{border-left:4px solid var(--gold);padding:4px 0 4px 14px;margin:8px 0;font-style:italic}
+
+/* calculator */
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.calc>*{min-width:0}
+.field{display:grid;gap:4px;margin-bottom:12px}
+.field label{font-weight:700;font-size:15px}
+.field .hint{font-size:13px;color:var(--muted)}
+.field input{font:inherit;font-variant-numeric:tabular-nums;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);width:100%;max-width:220px}
+.rt-rows{display:grid;gap:10px;margin:4px 0 10px}
+.rt-row{border:1px solid var(--line);border-radius:10px;padding:8px 12px 12px;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;background:var(--bg)}
+.rt-row legend{font-family:var(--head);font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:0 4px;display:flex;align-items:center;gap:6px}
+.rt-row legend .x{border:0;background:none;font-size:18px;line-height:1;cursor:pointer;color:var(--muted);padding:0 2px}
+.rt-row label{display:grid;gap:3px;font-size:13px;font-weight:700}
+.rt-row input,.rt-row select{font:inherit;font-weight:400;font-size:14px;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--fg);width:100%;box-sizing:border-box}
+.rt-chips{display:flex;flex-wrap:wrap;gap:6px;align-items:flex-start}
+#s-retake .result{align-content:start}
+.rt-chips .chip{font-size:13px;font-weight:700;border-radius:999px;padding:2px 10px}
+.rt-rules{margin:0;padding-left:18px;font-size:14px}
+.rt-rules li{margin:3px 0}
+.expect{display:grid;gap:10px;margin:12px 0}
+.expect>div{border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--bg)}
+.expect dt{font-family:var(--head);font-weight:700;color:var(--purple-2);margin-bottom:2px}
+.expect dd{margin:0}
+.fac-banner{background:var(--tint);border-left:4px solid var(--gold);border-radius:8px;padding:12px 14px}
+.fac-banner p{margin:0;max-width:none}
+.who-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.who-card{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--bg);display:grid;gap:6px;align-content:start}
+.who-card h3{font-size:16px}
+.who-card .role-l{font-size:13px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.chairs{width:100%;border-collapse:collapse;font-size:15px}
+.chairs th,.chairs td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.chairs th{font-family:var(--head);font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#fff}
+.chk{display:flex;flex-wrap:wrap;gap:8px 18px;margin:4px 0 12px}
+.chk label{display:flex;gap:6px;align-items:center;font-size:15px}
+.urgent{border:2px solid var(--bad);background:var(--bad-bg);border-radius:10px;padding:12px 14px}
+.urgent p{margin:0;max-width:none}
+.result{display:grid;gap:10px}
+.goal{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--bg)}
+.goal .t{font-family:var(--head);font-size:15px}
+.goal .n{font-family:var(--head);font-size:28px;font-variant-numeric:tabular-nums;text-align:right}
+.goal .chip{grid-column:1/-1;justify-self:start;font-size:13px;font-weight:700;border-radius:999px;padding:2px 10px}
+.chip.ok{background:var(--ok-bg);color:var(--ok)} .chip.warn{background:var(--warn-bg);color:var(--warn)} .chip.bad{background:var(--bad-bg);color:var(--bad)} .chip.done{background:var(--ok-bg);color:var(--ok)}
+.meter{grid-column:1/-1;height:8px;border-radius:4px;background:var(--tint);position:relative;overflow:hidden}
+.meter i{position:absolute;inset:0 auto 0 0;background:var(--purple-2);border-radius:4px}
+.meter b{position:absolute;top:0;bottom:0;width:2px;background:var(--gold)}
+
+/* tables */
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:15px;min-width:520px}
+th{background:var(--purple);color:#fff;font-family:var(--head);font-weight:400;font-size:13px;letter-spacing:.06em;text-transform:uppercase;text-align:left;padding:10px 12px}
+td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:var(--tint)}
+.tier{font-weight:700;border-radius:4px;padding:1px 8px;font-size:13px}
+.tier.r{background:var(--bad-bg);color:var(--bad)} .tier.y{background:var(--warn-bg);color:var(--warn)} .tier.o{background:#FFE6C7;color:#8A4B00}
+:root[data-theme="dark"] .tier.o{background:#3A2614;color:#F7B66E}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .tier.o{background:#3A2614;color:#F7B66E}}
+
+details{border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:0 16px}
+details+details{margin-top:8px}
+summary{cursor:pointer;padding:14px 0;font-family:var(--head);font-size:16px}
+details[open] summary{border-bottom:1px solid var(--line);margin-bottom:12px}
+details>*:last-child{margin-bottom:14px}
+.privacy{display:flex;gap:12px;align-items:flex-start;background:var(--tint);border-radius:10px;padding:14px 16px;font-size:15px}
+.privacy p{margin:0;max-width:none}
+.lock{flex:none;width:22px;height:22px}
+.divider{padding-top:12px;border-top:4px solid var(--gold);margin-top:8px}
+h2.big{font-size:clamp(24px,3.4vw,32px);border:0;padding:0;margin:0}
+.climb{color:var(--purple-2);letter-spacing:.03em}
+:root[data-theme="dark"] .climb{color:var(--gold)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .climb{color:var(--gold)}}
+.goldword{color:var(--gold);text-shadow:0 1px 0 rgba(56,33,64,.35)}
+/* calendar */
+.events{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;background:var(--purple);color:#E4DCF2;border-radius:14px;padding:22px;border-bottom:4px solid var(--gold)}
+.events>div{flex:1 1 320px;min-width:0}
+.events p{max-width:60ch;margin:8px 0 0}
+.events strong{color:var(--gold)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.filters button{font:inherit;font-size:14px;display:inline-flex;align-items:center;gap:6px;background:var(--tint);color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:5px 12px;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--purple);color:#fff;border-color:var(--purple)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%}
+.dot.academic{background:var(--purple-2)} .dot.support{background:var(--gold)} .dot.deadline{background:var(--bad)}
+.cal{display:grid;gap:18px}
+.cal h3{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-ink);margin:0 0 6px}
+.cal ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.cal li{display:grid;grid-template-columns:92px 1fr;gap:12px;align-items:start;max-width:none;margin:0;padding:10px 12px;border:1px solid var(--line);border-left:5px solid var(--purple-2);border-radius:8px;background:var(--bg)}
+.cal li.support{border-left-color:var(--gold)} .cal li.deadline{border-left-color:var(--bad)}
+.cal li.past{opacity:.55}
+.cal li.next{box-shadow:0 0 0 2px var(--gold)}
+.cal .when{font-family:var(--head);font-size:14px;font-variant-numeric:tabular-nums}
+.cal .what strong{font-weight:700}
+.cal .what span{display:block;font-size:14px;color:var(--muted)}
+.cal .flag{display:inline-block;margin-left:8px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;background:var(--gold);color:#382140;border-radius:4px;padding:1px 6px;vertical-align:2px}
+.areas{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.areas button{font:inherit;font-size:14px;background:var(--tint);color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:5px 12px;cursor:pointer}
+.areas button[aria-pressed="true"]{background:var(--purple);color:#fff;border-color:var(--purple)}
+.cal li.ev{border-left-color:var(--gold)}
+.cal li.ev .when b{display:block;font-weight:400;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.cal .area{font-size:12px!important;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-ink)!important;margin-top:2px}
+.cal .tix{display:inline-block!important;margin-left:8px;font-size:11px!important;letter-spacing:.08em;text-transform:uppercase;font-weight:700;background:var(--tint);color:var(--purple-2)!important;border:1px solid var(--line);border-radius:4px;padding:0 6px}
+.sem li.tc{background:var(--ok-bg)}
+.sw.tcsw{background:var(--ok-bg);border:2px solid var(--ok)}
+.tcb{display:inline-block;margin-left:6px;font-size:10px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:4px;padding:0 5px;vertical-align:1px;font-style:normal}
+.checkpoint.cp-in{border-radius:0;font-size:14px;padding:10px 12px}
+#v-calendar>*{order:10}
+#v-calendar>div:first-child{order:0}
+#c-dates{order:1}
+.collapsible>h2{cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;user-select:none}
+.collapsible>h2::after{content:"\25BE";font-size:18px;color:var(--gold-ink);transition:transform .2s;flex:none}
+.collapsible.closed>h2::after{transform:rotate(-90deg)}
+.collapsible{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px}
+.collapsible.closed{padding-block:16px}
+.collapsible.closed>h2{margin-bottom:0;border-bottom:0;padding-bottom:0}
+.collapsible .two>.panel{background:var(--bg)}
+.collapsible.closed>.sec-body{display:none}
+.collapsible>h2:hover{color:var(--purple-2)}
+@media (prefers-reduced-motion: reduce){.collapsible>h2::after{transition:none}}
+#v-field>.callout{margin-top:0}
+.star{font-weight:700;color:var(--gold-ink);text-decoration:none;margin-left:2px}
+.mail{color:var(--link);font-weight:700;text-decoration:underline;text-underline-offset:2px;user-select:all;word-break:break-all}
+.vseg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:999px;padding:3px;gap:3px;margin:6px 8px 6px 0}
+.vseg button{font-family:var(--head);font-size:14px;letter-spacing:.04em;border:0;background:transparent;color:var(--fg);padding:7px 16px;border-radius:999px;cursor:pointer}
+.vseg button[aria-pressed="true"]{background:var(--purple-2);color:#fff}
+.f27{display:block;margin-top:6px;font-size:14px;color:var(--muted)}
+.f27 b{color:var(--gold-ink)}
+.cal .what span.flag{display:inline-block}
+/* builder */
+.builder{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:760px){.builder{grid-template-columns:1fr}}
+.frow{display:flex;flex-wrap:wrap;gap:12px 16px}
+.frow .field{flex:1 1 180px;min-width:0}
+.field select,.field textarea{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);width:100%}
+.field textarea{resize:vertical;font-size:15px}
+#bMsg{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:var(--tint)}
+.frow .field input,.addown .field input{max-width:none}
+.inline{display:flex;gap:8px}
+.inline select{flex:1;min-width:0}
+.sublabel{font-weight:700;font-size:15px;margin:4px 0 6px}
+.picker details{padding:0 12px}
+.picker summary{padding:10px 0;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding-bottom:12px}
+.chip-add{font:inherit;font-size:13px;text-align:left;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:999px;padding:4px 10px;cursor:pointer}
+.chip-add:hover{border-color:var(--gold);background:var(--tint)}
+.chip-add b{font-variant-numeric:tabular-nums}
+.chip-add i{font-style:normal;color:var(--muted);font-variant-numeric:tabular-nums}
+.addown{display:grid;grid-template-columns:1fr 1.6fr 80px auto;gap:8px;align-items:end;margin-top:12px}
+.addown .field{margin:0}
+@media (max-width:520px){.addown{grid-template-columns:1fr 1fr}}
+.sched{border:2px solid var(--purple-2);border-radius:10px;overflow:hidden;background:var(--bg);position:sticky;top:calc(env(safe-area-inset-top,0px) + 12px)}
+.sched header{display:flex;justify-content:space-between;align-items:baseline;background:var(--purple);color:#fff;padding:10px 12px;font-family:var(--head)}
+.sched header b{font-weight:400;color:var(--gold);font-variant-numeric:tabular-nums}
+.sched ul{list-style:none;margin:0;padding:6px 0}
+.sched li{display:grid;grid-template-columns:minmax(76px,max-content) 1fr auto 28px;gap:8px;align-items:baseline;padding:5px 12px;margin:0;max-width:none;font-size:14px;border-bottom:1px solid var(--line)}
+.sched li .c{font-weight:700;font-size:13px;font-variant-numeric:tabular-nums}
+.sched li .cr{color:var(--muted);font-variant-numeric:tabular-nums}
+.sched .x{border:0;background:transparent;color:var(--muted);font-size:18px;line-height:1;cursor:pointer;border-radius:4px}
+.sched .x:hover{color:var(--bad);background:var(--bad-bg)}
+.sched li .secrow{grid-column:1/-1;margin:2px 0 4px}
+.sched li .secrow select{font:inherit;font-size:13px;width:100%;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--fg)}
+.sched li .secrow.note{font-size:13px;margin-top:0}
+.sched li .secrow.own{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.sched li .secrow.own .note{flex:1 1 100%;font-size:13px;margin:0}
+.sched li .secrow.own input{font:inherit;font-size:13px;padding:5px 6px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--fg);width:auto;max-width:none}
+.sched li .secrow.own input[data-k="d"]{width:92px}
+.sched li.clash{background:var(--bad-bg)}
+.sched li .clashmsg{color:var(--bad);font-size:13px;font-weight:700}
+.binfo{margin:8px 12px 12px;background:var(--tint);color:var(--fg);border-left:4px solid var(--gold);border-radius:6px;padding:8px 10px;font-size:14px}
+.bwarn.bad{background:var(--bad-bg);color:var(--bad)}
+.week{margin-top:8px}
+.wk{display:grid;grid-template-columns:52px repeat(var(--cols),1fr);border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg)}
+.wk-h{font-family:var(--head);font-size:12px;letter-spacing:.08em;text-transform:uppercase;text-align:center;padding:6px 0;background:var(--purple);color:#fff}
+.wk-t{position:relative;border-right:1px solid var(--line)}
+.wk-t span{position:absolute;right:6px;transform:translateY(-1px);font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.wk-d{position:relative;border-left:1px solid var(--line);background-image:repeating-linear-gradient(to bottom,var(--line) 0 1px,transparent 1px 44px)}
+.wk-b{position:absolute;box-sizing:border-box;background:var(--purple-2);color:#fff;border-radius:6px;padding:2px 5px;font-size:11px;line-height:1.25;overflow:hidden;border-left:3px solid var(--gold)}
+.wk-b b{display:block;font-size:11.5px}
+.wk-b span{display:block;opacity:.85}
+.wk-b.bad{background:var(--bad);border-left-color:#fff}
+@media (max-width:520px){.wk{grid-template-columns:40px repeat(var(--cols),1fr)}.wk-b span{display:none}}
+.bwarn{margin:8px 12px 12px;background:var(--warn-bg);color:var(--warn);border-radius:6px;padding:8px 10px;font-size:14px}
+.sched-top{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;padding:10px 12px 4px;border-bottom:1px solid var(--line)}
+.bauto{margin:8px 12px 0;font-size:13px}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:6px 0 8px}
+/* candidacy */
+.check{list-style:none;padding:0;display:grid;gap:8px;margin:8px 0 12px}
+.check li{display:grid;grid-template-columns:24px 1fr;gap:10px;align-items:start;max-width:none;margin:0;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.check input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--purple-2)}
+.check li:has(input:checked){background:var(--ok-bg)}
+.callout{background:var(--tint);border-left:4px solid var(--purple-2);border-radius:6px;padding:12px 14px;font-size:15px;margin-top:12px}
+.callout.warn{background:var(--warn-bg);border-left-color:var(--gold)}
+.phases{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.ph-step{display:flex;flex-direction:column;gap:4px;border:1px solid var(--line);border-radius:10px;padding:14px;background:var(--bg)}
+.ph-step .when{font-family:var(--head);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-ink)}
+.ph-step strong{font-family:var(--head);font-weight:400;font-size:17px}
+.ph-step>span:last-child{font-size:15px;color:var(--muted)}
+.ph-step.key{background:var(--purple);border-color:var(--purple);color:#fff}
+.ph-step.key .when{color:var(--gold)} .ph-step.key>span:last-child{color:#E4DCF2}
+.sel{user-select:all;font-weight:700}
+/* planning */
+.links{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.lk{display:flex;flex-direction:column;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;text-decoration:none;color:var(--fg)}
+.lk:hover{border-color:var(--gold)}
+.lk strong{font-family:var(--head);font-weight:400;font-size:16px}
+.lk>span:last-child{font-size:14px;color:var(--muted)}
+.lk .tag{align-self:flex-start;font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;border-radius:4px;padding:1px 7px;background:var(--tint);color:var(--muted)}
+.lk.official .tag{background:var(--purple);color:#fff}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;gap:3px;margin:6px 0 10px}
+.seg button{font-family:var(--head);font-size:14px;letter-spacing:.04em;border:0;background:transparent;color:var(--fg);padding:7px 16px;border-radius:999px;cursor:pointer}
+.seg button[aria-selected="true"]{background:var(--purple);color:#fff}
+.seg button[data-track="gold"][aria-selected="true"]{background:var(--gold);color:#382140}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted);margin-bottom:12px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px}
+.sw.mue{background:var(--gold)} .sw.cmin{border:2px solid var(--purple-2)} .sw.opt{background:var(--tint);border:1px dashed var(--muted)}
+.plan{display:grid;gap:14px}
+.year{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:640px){.year{grid-template-columns:1fr}}
+.year>h3{grid-column:1/-1;margin:4px 0 0;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-ink)}
+.sem{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg);min-width:0}
+.sem header{display:flex;justify-content:space-between;align-items:baseline;background:var(--tint);padding:8px 12px;font-family:var(--head);font-size:14px}
+.sem header b{font-weight:400;font-variant-numeric:tabular-nums;color:var(--muted)}
+.sem ul{list-style:none;margin:0;padding:6px 0}
+.sem li{display:grid;grid-template-columns:minmax(84px,max-content) 1fr auto;gap:8px;padding:4px 12px;margin:0;max-width:none;font-size:14px;align-items:baseline}
+.sem li .c{font-variant-numeric:tabular-nums;font-weight:700;font-size:13px}
+.sem li .cr{font-variant-numeric:tabular-nums;color:var(--muted)}
+.sem li.mue .c{background:var(--gold);color:#382140;border-radius:3px;padding:0 4px;justify-self:start}
+.sem li.cmin .c{outline:2px solid var(--purple-2);outline-offset:-2px;border-radius:3px;padding:0 4px;justify-self:start}
+.sem li.opt{color:var(--muted);font-style:italic}
+.checkpoint{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;background:var(--purple);color:#fff;border-radius:10px;padding:12px 16px;font-size:15px}
+.checkpoint strong{font-family:var(--head);font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+footer{border-top:1px solid var(--line);padding-block:20px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+.rams{font-family:var(--head);letter-spacing:.1em;color:var(--gold-ink)}
+@media (prefers-reduced-motion: reduce){.role{transition:none}.role:hover{transform:none}}
+
+/* ===== Polish layer: purple page bands, sticky tab bar (bottom bar on phones), quick actions, search ===== */
+:root{--shadow:0 1px 2px rgba(56,33,64,.06),0 6px 20px rgba(56,33,64,.07);--ease:cubic-bezier(.2,.7,.2,1)}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+.mast{border-bottom:0}
+.mast .wrap{padding-block:12px 10px;display:flex;align-items:center;gap:10px 14px}
+.brand{flex:1 1 auto;min-width:0;text-decoration:none;flex-wrap:nowrap;gap:14px}
+.logo{background:transparent;padding:0;border-radius:0;flex:none}
+.logo img{width:clamp(120px,22vw,170px)}
+.brand .sub{font-size:13px;letter-spacing:.14em;color:#fff;line-height:1.35}
+.brand .sub b{display:block;font-weight:400;color:var(--gold)}
+.proto{margin-left:0;flex:none}
+.hsearch{flex:none;display:inline-flex;align-items:center;gap:8px;font:inherit;font-size:15px;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:8px 16px;min-height:40px;cursor:pointer}
+.hsearch:hover{background:rgba(255,255,255,.18)}
+.hsearch svg{width:17px;height:17px}
+.tabsbar{position:sticky;top:0;z-index:30;background:var(--purple);box-shadow:0 6px 16px rgba(20,10,40,.16)}
+.tabs{margin-top:0;gap:2px}
+.tab{display:inline-flex;align-items:center;gap:8px;font-size:13px;letter-spacing:.1em;padding:13px 14px 10px;border-radius:0;border-bottom:3px solid transparent;opacity:.85}
+.tab svg{width:18px;height:18px;flex:none}
+.tab .ts{display:none}
+.tab:hover{background:rgba(255,255,255,.08)}
+.tab[aria-current="page"]{background:transparent;color:var(--gold);border-bottom-color:var(--gold);opacity:1}
+
+main{padding-block:0 56px}
+.band{background:var(--purple);border-image:linear-gradient(to top,var(--gold) 0 4px,var(--purple) 4px) fill 0/0/0 100vmax;color:#fff;padding:30px 0 36px;display:grid;gap:8px;justify-items:start}
+.band .eyebrow{color:var(--gold);margin:0}
+.band h1{color:#fff;font-size:clamp(30px,5.2vw,46px)}
+.band .goldword,.band .climb{color:var(--gold);text-shadow:none}
+.band .lede{color:#E4DCF2;font-size:18px;margin:2px 0 0}
+.hero-p{font-size:19px;color:#EDE7F7;max-width:62ch;margin:2px 0 6px}
+.hero-p strong{color:var(--gold)}
+.searchbtn{display:flex;align-items:center;gap:10px;width:min(100%,560px);font:inherit;font-size:16px;text-align:left;color:#5E5470;background:#fff;border:0;border-radius:12px;padding:13px 16px;cursor:pointer;box-shadow:0 8px 24px rgba(10,5,25,.3)}
+.searchbtn svg{width:20px;height:20px;color:#5A3A6E;flex:none}
+.searchbtn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.blk{display:grid;gap:12px}
+h2.kicker{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-ink);border:0;padding:0;margin:0}
+.qa-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.qa{display:flex;align-items:center;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;text-decoration:none;color:var(--fg);box-shadow:var(--shadow);transition:transform .18s var(--ease),border-color .18s}
+.qa:hover{border-color:var(--gold);transform:translateY(-2px)}
+.qa .ic{width:46px;height:46px;border-radius:12px;background:var(--purple);color:var(--gold);display:grid;place-items:center;flex:none}
+.qa .ic svg{width:24px;height:24px}
+.qa b{display:block;font-family:var(--head);font-size:16px;line-height:1.25}
+.qa i{display:block;font-style:normal;font-size:14px;line-height:1.3;color:var(--muted)}
+@media (min-width:900px){.qa-grid{grid-template-columns:repeat(3,1fr)}}
+.roles{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.role{padding:0;gap:0;overflow:hidden;border-radius:14px;box-shadow:var(--shadow);transition:transform .18s var(--ease),border-color .18s}
+.role-top{display:flex;align-items:center;gap:12px;background:var(--purple);color:#fff;padding:16px 18px}
+.role-top svg{width:26px;height:26px;color:var(--gold);flex:none}
+.role .what{font-size:20px}
+.role .goldword{text-shadow:none}
+.role-body{display:grid;gap:4px;padding:14px 18px 16px}
+.role .go{margin:0}
+
+.view section{scroll-margin-top:70px}
+.panel{border-radius:14px;box-shadow:var(--shadow)}
+.panel .panel,.collapsible .panel{box-shadow:none}
+.jump{align-items:center}
+.jump::before{content:"On this page";font-family:var(--head);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.jump button{background:var(--surface);padding:7px 14px;min-height:36px;transition:border-color .15s,background .15s}
+.jump button:hover{background:var(--tint)}
+.jump .xall{margin-left:auto;background:transparent;border-style:dashed;color:var(--muted)}
+.collapsible{padding:0;border-radius:14px;box-shadow:var(--shadow);transition:border-color .18s}
+.collapsible>h2{padding:18px 20px;margin:0;border-bottom:0;font-size:20px}
+.collapsible:not(.closed)>h2{border-bottom:2px solid var(--gold)}
+.collapsible>.sec-body{padding:18px 20px 20px}
+.collapsible.closed{padding-block:0}
+.collapsible.closed>h2{padding-bottom:18px}
+.collapsible.closed:hover{border-color:var(--gold)}
+.collapsible>h2::after{content:"";width:10px;height:10px;border-right:2.5px solid var(--gold-ink);border-bottom:2.5px solid var(--gold-ink);transform:rotate(45deg);margin:0 6px 5px 0;font-size:0}
+.collapsible.closed>h2::after{transform:rotate(-45deg);margin-bottom:0}
+.btn{border-radius:10px;min-height:42px;transition:filter .15s,transform .15s}
+.btn:hover{filter:brightness(1.1)}
+.btn.ghost:hover{filter:none;background:var(--tint)}
+.field input:focus,.field select:focus,.field textarea:focus,.rt-row input:focus,.rt-row select:focus{outline:2px solid var(--purple-2);outline-offset:1px;border-color:var(--purple-2)}
+.sched{top:62px}
+footer{background:var(--purple);color:#E4DCF2;border-top:4px solid var(--gold);padding-block:24px}
+footer .mail{color:#fff}
+.rams{color:var(--gold)}
+
+dialog#searchDlg{border:0;border-radius:16px;padding:0;width:min(640px,calc(100vw - 24px));margin:9vh auto auto;background:var(--surface);color:var(--fg);box-shadow:0 24px 60px rgba(20,10,40,.45)}
+dialog#searchDlg::backdrop{background:rgba(20,10,40,.6)}
+.sbox{display:flex;align-items:center;gap:10px;padding:12px 14px 12px 16px;border-bottom:1px solid var(--line)}
+.sbox svg{width:20px;height:20px;color:var(--purple-2);flex:none}
+.sbox input{flex:1;min-width:0;font:inherit;font-size:18px;border:0;outline:0;background:transparent;color:var(--fg)}
+.sclose{font:inherit;font-size:13px;color:var(--muted);background:var(--tint);border:1px solid var(--line);border-radius:8px;padding:5px 10px;cursor:pointer}
+.qsug{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 16px 4px;font-size:14px;color:var(--muted)}
+.qsug button{font:inherit;font-size:14px;background:var(--tint);color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:4px 12px;cursor:pointer}
+#qres{list-style:none;margin:0;padding:8px;max-height:56vh;overflow:auto}
+#qres li{margin:0;max-width:none}
+#qres button{display:grid;gap:1px;width:100%;text-align:left;font:inherit;background:transparent;border:0;border-radius:10px;padding:10px 12px;cursor:pointer;color:var(--fg)}
+#qres button:hover,#qres button:focus-visible{background:var(--tint)}
+#qres .tabn{font-family:var(--head);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-ink)}
+#qres b{font-family:var(--head);font-size:16px}
+#qres em{font-style:normal;font-size:14px;color:var(--muted)}
+#qres .none{padding:14px 12px;color:var(--muted)}
+#toTop{position:fixed;right:18px;bottom:22px;z-index:25;width:46px;height:46px;border-radius:50%;border:2px solid var(--gold);background:var(--purple);color:var(--gold);display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 20px rgba(20,10,40,.3)}
+#toTop svg{width:20px;height:20px}
+
+@media (max-width:720px){
+  body{padding-bottom:calc(62px + env(safe-area-inset-bottom,0px))}
+  .hsearch span{display:none}
+  .hsearch{padding:8px 11px}
+  .brand .sub{font-size:11px;letter-spacing:.1em}
+  .brand .sub b{display:none}
+  .proto{display:none}
+  .tabsbar{position:fixed;top:auto;bottom:0;left:0;right:0;border-top:2px solid var(--gold);box-shadow:0 -6px 18px rgba(20,10,40,.28);padding-bottom:env(safe-area-inset-bottom,0px)}
+  .tabsbar .wrap{padding-inline:4px}
+  .tabs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);overflow:visible;gap:0}
+  .tab{flex-direction:column;gap:3px;padding:8px 2px 7px;font-size:10.5px;letter-spacing:.01em;text-transform:none;border-bottom:0;justify-content:center;min-width:0}
+  .tab svg{width:22px;height:22px}
+  .tab .tl{display:none}
+  .tab .ts{display:block}
+  .band{padding:22px 0 26px}
+  .view section{scroll-margin-top:12px}
+  .jump{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:2px 16px;scrollbar-width:none}
+  .jump::-webkit-scrollbar{display:none}
+  .jump::before{display:none}
+  .jump button{white-space:nowrap;flex:none}
+  .jump .xall{margin-left:0}
+  .collapsible>h2{padding:16px;font-size:18px}
+  .collapsible>.sec-body{padding:16px}
+  .collapsible.closed>h2{padding-bottom:16px}
+  .sched{top:12px}
+  #toTop{bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+}
+@media (prefers-reduced-motion: reduce){.qa,.role,.btn{transition:none}.qa:hover{transform:none}}
+
+/* faculty hub */
+#v-calendar>*{order:0}
+@media (min-width:721px){.tabs{flex-wrap:wrap;overflow:visible}.tab{padding-inline:10px;letter-spacing:.06em;gap:6px}}
+.proto.draft{border-color:var(--gold);color:var(--gold)}
+.statusrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:12px}
+.statusrow .chip{font-size:13px;font-weight:700;border-radius:999px;padding:3px 12px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.cols>div{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--bg);min-width:0}
+.cols h3{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-ink);margin-bottom:8px}
+.cols ul{margin:0;padding-left:18px}
+.cols.need>div:last-child{border-style:dashed}
+.qlist{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.qlist li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;margin:0;max-width:none;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg)}
+.qlist li span{flex:1 1 320px}
+.who-card .btn{justify-self:start}
+</style>
+
+<style id="fx-family">
+/* Dec 23 2026: photo-led look shared by the student hubs (matches the Grad Hub), always light */
+:root:root:root{color-scheme:light;
+  --purple:#382140;--purple-2:#5A3A6E;--gold:#FFC72C;--gold-ink:#7A5600;--gold-line:#D4A129;--deep:#2A1830;
+  --bg:#FBF7EE;--surface:#fff;--tint:#F4EFF8;--line:#E3DCEA;--fg:#2A1A33;--muted:#5F5568;--link:#5A3A6E;--on-purple:#fff;
+  --ok:#1F7A4D;--ok-bg:#E3F4EA;--warn:#7A4E00;--warn-bg:#FFF2D1;--bad:#A3283A;--bad-bg:#FBE4E7;
+  --band2:#F4EFF8;--band3:#FFF6DA;--gut:clamp(16px,3.5vw,44px);--card-shadow:none}
+body{background:var(--bg);color:var(--fg)}
+.side{background:rgba(56,33,64,.95)}
+@media(min-width:960px){.side{background:#382140}.side-help{background:#4A2D55}}
+.side .tab[aria-current=page]{background:rgba(255,199,44,.16);color:#FFC72C}
+main.wrap{padding-top:8px;width:100%}
+.view{gap:0;grid-template-columns:minmax(0,1fr);width:100%}
+.view>*{margin-bottom:26px;min-width:0}
+/* type */
+h1{font-family:var(--head);font-weight:600;text-transform:none;letter-spacing:-.01em;font-size:clamp(34px,4.6vw,54px);line-height:1.04;color:var(--purple)}
+h2{font-family:var(--head);font-weight:600;text-transform:none;letter-spacing:-.005em;font-size:clamp(24px,2.6vw,31px);line-height:1.12;color:var(--purple);border:0;padding:0;margin-bottom:14px}
+h2.big{font-size:clamp(28px,3.4vw,42px)}
+h3{font-family:var(--body);font-weight:700;font-size:18px;letter-spacing:0;text-transform:none;color:var(--purple-2)}
+.kick,.eyebrow{font-family:var(--body);font-weight:700;font-size:15px;letter-spacing:0;text-transform:none;color:var(--gold-ink)}
+.lede{font-size:19px;line-height:1.45;color:#4A3D55;max-width:60ch}
+/* tab openers: photo on the right, melting into purple */
+.view>.fx-head{position:relative;margin:-8px calc(-1*var(--gut)) 26px;background:var(--deep);color:#fff;overflow:hidden}
+.fx-head .fx-photo{position:relative}
+.fx-head .fx-photo img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;object-position:var(--pm,center 30%)}
+.fx-head .fx-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,24,48,0) 78%,#2A1830 100%)}
+.fx-head .fx-text{position:relative;z-index:3;padding:6px var(--gut) clamp(26px,4vw,40px);display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.fx-head h1{color:#fff;margin:0}.fx-head .goldword,.fx-head .climb{color:var(--gold);text-shadow:none}
+.fx-head .kick,.fx-head .eyebrow{color:var(--gold);margin:0}.fx-head .lede{color:#E9E1F0;margin:0;font-size:18px}
+@media(min-width:900px){
+  .view>.fx-head:not(.fx-hero){min-height:390px;display:flex;align-items:center}
+  .fx-head:not(.fx-hero) .fx-photo{position:absolute;inset:0 0 0 auto;width:var(--w,64%)}
+  .fx-head:not(.fx-hero) .fx-photo img{height:100%;aspect-ratio:auto;object-position:var(--pd,var(--pm,center 30%))}
+  .fx-head:not(.fx-hero) .fx-photo::after{background:linear-gradient(90deg,#2A1830 0%,rgba(42,24,48,.72) calc(var(--f,40%)*.35),rgba(42,24,48,.25) calc(var(--f,40%)*.7),rgba(42,24,48,0) var(--f,40%))}
+  .fx-head:not(.fx-hero) .fx-text{width:var(--t,min(43%,520px));padding:clamp(34px,4vw,54px) 0 clamp(34px,4vw,54px) var(--gut)}
+  .fx-head:not(.fx-hero) h1{font-size:clamp(34px,3.7vw,52px)}
+}
+/* home hero: taller, bigger type */
+.view>.fx-head.fx-hero{margin-bottom:0}
+.fx-hero .fx-photo img{aspect-ratio:16/11}
+.fx-hero h1{font-size:clamp(38px,5.2vw,62px);line-height:1}
+.fx-hero p{color:#E9E1F0;font-size:19px;max-width:46ch;margin:0}
+.fx-hero strong{color:#fff;background:none;box-shadow:inset 0 -.36em 0 rgba(255,199,44,.5)}
+.fx-hero .btn.ghost{background:transparent!important;color:#fff!important;border:1px solid rgba(255,255,255,.55)!important}
+@media(min-width:700px) and (max-width:1279px){.fx-hero .fx-photo img{aspect-ratio:21/9}.fx-hero .fx-text{gap:12px}.fx-hero p{max-width:66ch}}
+@media(min-width:1280px){.view>.fx-head.fx-hero{min-height:var(--hh,510px);display:flex;align-items:center}
+  .fx-hero .fx-photo{position:absolute;inset:0 0 0 auto;width:var(--w,65%)}
+  .fx-hero .fx-photo img{height:100%;aspect-ratio:auto;object-position:var(--pd,var(--pm,center 30%))}
+  .fx-hero .fx-photo::after{background:linear-gradient(90deg,#2A1830 0%,rgba(42,24,48,.6) calc(var(--f,14%)*.4),rgba(42,24,48,0) var(--f,14%))}
+  .fx-hero .fx-text{width:var(--t,36%);padding:32px 0 32px var(--gut);gap:14px}
+  .fx-hero h1{font-size:clamp(38px,3.1vw,48px)}.fx-hero p{font-size:18px}}
+/* sections: full-width bands, no boxes */
+.view>section{margin-inline:calc(-1*var(--gut));margin-bottom:0;padding:clamp(28px,4vw,50px) var(--gut);border:0;border-radius:0;box-shadow:none;background:#fff;scroll-margin-top:0}
+.view>section:nth-of-type(3n+2){background:var(--band2)}
+.view>section:nth-of-type(3n+3){background:var(--band3)}
+.view>section+.callout,.view>section+.privacy,.view>section+div,.view>section+p{margin-top:26px}
+.view>section .panel{border:1px solid var(--line);border-radius:8px;box-shadow:none;padding:18px 20px;background:#fff}
+.view>.two{margin-top:26px}
+.jump,.filters{border-radius:10px}.jump button,.filters button{font-family:var(--body);font-size:16px;border-radius:7px}
+.filters button[aria-pressed=true],.vseg button[aria-pressed=true],.seg button[aria-selected=true]{background:#382140;color:#fff}
+/* small parts, flatter and squarer */
+.btn{border-radius:8px;background:#382140}.btn.gold{background:#FFC72C;color:#382140}.btn.ghost{background:#fff;color:#382140;border:1px solid #382140}
+.card,.lk,.links a,details,.expect>div,.goal,.sem,.ph-step,.who-card,.check li,.rt-row,.tbl,.scroll,.stat,.fin li,.cat{border-radius:8px;box-shadow:none}
+.card:hover{transform:none;border-color:#382140;box-shadow:none}
+.card b{font-family:var(--head);font-weight:600;font-size:20px;letter-spacing:0;text-transform:none;color:#382140}
+.lk strong,summary,.goal .t,.ph-step strong{font-weight:600}
+.callout{border-radius:8px;background:#FFF8E3;border:1px solid #F0DB98}
+.callout.warn{border-color:#EBC48F}
+.steps li::before{background:#FFC72C;color:#382140;border-radius:50%;font-weight:600}
+th{background:#F4EFF8;color:#382140;font:600 14px var(--body);letter-spacing:0;text-transform:none;border-bottom:2px solid #D9CCE6}
+.tbl,.scroll{background:#fff}
+.chairs th{color:#382140}
+.year>h3,.cal h3{font-family:var(--head);font-weight:600;font-size:19px;letter-spacing:0;text-transform:none;color:#382140}
+.promise{border-radius:8px}
+footer{background:#fff}
+/* photo tiles (home doors) */
+.fx-doors{display:grid;gap:8px;grid-template-columns:minmax(0,1fr);margin:8px calc(-1*var(--gut)) 0!important;padding:0}
+.fx-door{position:relative;display:flex;flex-direction:column;background:var(--deep);color:#fff;text-decoration:none;overflow:hidden;border:0;border-radius:0;padding:0;gap:0;transition:none;transform:none!important}
+.fx-door .fx-im{position:relative;flex:1 1 auto;min-height:210px;overflow:hidden}
+.fx-door .fx-im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--p,center 30%);transition:transform .9s ease}
+.fx-door .fx-im::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,24,48,0) 76%,#2A1830 100%)}
+.fx-door:hover .fx-im img{transform:scale(1.035)}
+.fx-door .fx-tx{position:relative;z-index:2;padding:4px 20px 20px;display:grid;gap:4px;align-content:start}
+.fx-door .who{font:700 15px var(--body);letter-spacing:0;text-transform:none;color:var(--gold)}
+.fx-door .what{font:600 clamp(24px,2.4vw,31px)/1.06 var(--head);color:#fff}
+.fx-door .goldword{color:inherit;text-shadow:none}
+.fx-door .go{margin:4px 0 0;font-size:16px;line-height:1.35;color:#DDD2E6}
+.fx-door:hover .what{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:3px;text-underline-offset:5px}
+.fx-door:focus-visible{outline-offset:-4px}
+@media(min-width:760px){.fx-doors{grid-template-columns:repeat(6,minmax(0,1fr))}.fx-door{grid-column:span 2}.fx-door.big{grid-column:span 4}.fx-door.half{grid-column:span 3}.fx-door .fx-im{min-height:230px}.fx-door.big .fx-im{min-height:320px}.fx-door.big .what{font-size:clamp(30px,3.6vw,46px)}}
+/* photo beside words */
+.fx-split{display:grid;gap:26px;grid-template-columns:minmax(0,1fr);align-items:center}
+.fx-split>*{min-width:0}
+.fx-fig{margin:0;position:relative}
+.fx-fig img{display:block;width:100%;aspect-ratio:var(--ar,3/2);object-fit:cover;object-position:var(--p,center)}
+.fx-fig figcaption{position:absolute;left:0;bottom:0;padding:6px 12px;background:#382140;color:#fff;font:600 15px var(--body)}
+@media(min-width:900px){.fx-split{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:44px}.fx-split.flip>.fx-fig{order:-1}.fx-split .fx-fig{margin-right:calc(-1*var(--gut));align-self:stretch}.fx-split.flip .fx-fig{margin:0 0 0 calc(-1*var(--gut))}.fx-split .fx-fig img{height:100%;min-height:320px;aspect-ratio:auto}}
+.view>section.fx-split{overflow:hidden}
+@media(min-width:900px){.view>section.fx-split>.fx-fig{margin-block:calc(-1*clamp(28px,4vw,50px))}}
+/* dark band with a photo under it */
+.view>section.fx-tex{position:relative;background:#26142C;color:#fff;overflow:hidden}
+.fx-tex>.fx-tximg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--p,center);mix-blend-mode:luminosity;opacity:.34;pointer-events:none}
+.fx-tex>*:not(.fx-tximg){position:relative;z-index:2}
+.fx-tex h2,.fx-tex h2.big{color:#fff}.fx-tex>p,.fx-tex>div>p{color:#EADFF2}.fx-tex .eyebrow{color:var(--gold)}
+.fx-tex .cal li{background:#fff;color:var(--fg);border-radius:6px}
+/* photo strip with labels */
+.fx-strip{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr));margin:6px 0 22px}
+.fx-strip figure{margin:0;position:relative;overflow:hidden;min-height:0}
+.fx-strip img{display:block;width:100%;height:100%;aspect-ratio:4/3;object-fit:cover;object-position:var(--p,center)}
+.fx-strip figcaption{position:absolute;left:0;bottom:0;padding:5px 11px;background:#382140;color:#fff;font:600 15px var(--body)}
+.fx-strip .wide{grid-column:span 2}.fx-strip .wide img{aspect-ratio:8/3}
+@media(min-width:760px){.fx-strip{grid-template-columns:repeat(4,minmax(0,1fr))}.fx-strip .wide img{aspect-ratio:auto}}
+@media(max-width:759px){.fx-strip .wide img{aspect-ratio:16/8}}
+/* gentle entrance */
+.fx-rv{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}.fx-rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.fx-rv{opacity:1;transform:none;transition:none}.fx-door .fx-im img{transition:none}}
+@media print{.fx-rv{opacity:1;transform:none}}
+/* photo inside a fold-out section */
+@media(min-width:900px){.fx-split.in{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);align-items:start}.fx-split.in .fx-fig{margin:0}.fx-split.in .fx-fig img{height:auto;min-height:0;aspect-ratio:var(--ar,4/3)}}
+
+/* Faculty Hub: top navigation, photos across the full window, a working "desk" of quick actions */
+:root:root:root{--head:"Jost","Century Gothic",sans-serif;--body:"Source Sans 3","Calibri",system-ui,sans-serif;--gut:max(16px,calc(50vw - 504px))}
+body{overflow-x:clip;font-family:var(--body)}
+main.wrap{padding-top:0}.view>.fx-head{margin-top:0}
+.mast{background:#382140}.tabsbar{background:#382140}
+.tab,.brand .sub,.proto,h2.kicker,.role-l,.who-card .role-l,.cols h3,.jump::before,.cal .area,.cal .flag,.cal .tix,.ap .drivers,.chairs th,.sem header,.lk .tag,.ph-step .when,.checkpoint strong,.wk-h,.rams,#qres .tabn,.rt-row legend,.cal li.ev .when b{letter-spacing:0!important;text-transform:none!important}
+.tab{font-family:var(--body);font-weight:600;font-size:16px}
+.brand .sub{font-size:16px;font-weight:500}
+.btn{font-family:var(--body);font-weight:700;font-size:16px;letter-spacing:0;text-transform:none}
+h2.kicker{font-family:var(--head);font-weight:600;font-size:clamp(24px,2.6vw,31px);color:#fff}
+.fx-hero .climb{display:block;letter-spacing:0;color:var(--gold)}
+.fx-hero .hero-p{color:#E9E1F0}
+.fx-hero .searchbtn{border-radius:8px;box-shadow:none;margin-top:4px}
+.fx-head .goldword{text-shadow:none}
+@media(min-width:900px){.fx-head:not(.fx-hero) .fx-photo{width:var(--w,54%)}.fx-head:not(.fx-hero) .fx-text{width:min(43%,calc(var(--gut) + 440px))}}
+@media(min-width:1280px){.fx-hero .fx-text{width:min(44%,calc(var(--gut) + 420px))}}
+@media(min-width:1700px){.view>.fx-head:not(.fx-hero){min-height:460px}.view>.fx-head.fx-hero{min-height:600px}}
+.fx-desk{margin:0 calc(-1*var(--gut));padding:clamp(24px,3vw,36px) var(--gut) clamp(28px,3.4vw,44px);background:#382140;gap:16px}
+.fx-desk .qa-grid{gap:0;border-top:1px solid rgba(255,255,255,.22)}
+.fx-desk .qa{background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.22);border-radius:0;box-shadow:none;color:#fff;padding:18px 12px 18px 0;transform:none}
+.fx-desk .qa .ic{background:none;width:34px;height:34px}.fx-desk .qa .ic svg{width:30px;height:30px}
+.fx-desk .qa b{font-weight:600;font-size:20px}.fx-desk .qa i{color:#DDD2E6;font-size:16px}
+.fx-desk .qa:hover b{text-decoration:underline;text-decoration-color:#FFC72C;text-decoration-thickness:3px;text-underline-offset:5px}
+.view>.jump{margin:22px 0 24px}.jump button{border-radius:7px;font-size:16px}.jump::before{font-family:var(--body);font-size:16px}
+#v-calendar>section:first-of-type{margin-top:0}#v-calendar>.fx-head{margin-bottom:0}
+.view>section.events{display:flex;border:0}
+.view>.collapsible{padding-block:clamp(24px,3vw,40px)}.view>.collapsible.closed{padding-block:20px}
+.view>.collapsible>h2,.view>.collapsible.closed>h2{padding:0;border:0;font-size:clamp(24px,2.6vw,31px)}
+.view>.collapsible>.sec-body{padding:16px 0 0}
+.view>section .who-card,.cols>div,.qlist li,.ph-step{border-radius:8px;background:#fff}
+.cols h3{font-family:var(--body);font-size:18px;font-weight:700;color:#5A3A6E}
+.who-card .role-l{font-size:15px;color:#7A5600}
+.view>.privacy{border-radius:8px;background:#fff;border:1px solid var(--line)}
+table{min-width:520px}.chairs th{color:#382140}
+.tier.o{background:#FFE6C7!important;color:#8A4B00!important}
+.goal,.sem,.sched,.wk{border-radius:8px}
+footer{background:#382140;border-top:0}.rams{font-weight:600}
+@media(max-width:720px){.tab{font-size:11px}.brand .sub{font-size:14px}.view>.collapsible>h2{padding:0}.view>.jump{margin:16px -16px}}
+</style>
+<header class="mast">
+  <div class="wrap">
+    <a class="brand" href="#home" aria-label="WSOM Faculty Hub home">
+      <span class="logo"><img src="wells-logo-white.png" alt="Wells School of Music, West Chester University" width="900" height="337"></span>
+      <span class="sub"><b>Wells School of Music</b> Faculty Hub</span>
+    </a>
+    <span class="proto draft">Draft for Review</span>
+    <button type="button" class="hsearch" data-search><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span>Search</span></button>
+  </div>
+</header>
+<nav class="tabsbar" aria-label="Sections">
+  <div class="wrap tabs">
+    <a class="tab" href="#home" data-v="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg><span class="tl">Home</span><span class="ts">Home</span></a>
+    <a class="tab" href="#support" data-v="support"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M5.6 5.6l3.6 3.6M14.8 14.8l3.6 3.6M18.4 5.6l-3.6 3.6M9.2 14.8l-3.6 3.6"/></svg><span class="tl">Support</span><span class="ts">Support</span></a>
+    <a class="tab" href="#majors" data-v="majors"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg><span class="tl">By Major</span><span class="ts">Majors</span></a>
+    <a class="tab" href="#depts" data-v="depts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5l8-3 8 3v16"/><path d="M9 21v-5h6v5M9 9h.01M15 9h.01M9 13h.01M15 13h.01"/></svg><span class="tl">By Department</span><span class="ts">Depts</span></a>
+    <a class="tab" href="#curriculum" data-v="curriculum"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><span class="tl">Curriculum</span><span class="ts">Guides</span></a>
+    <a class="tab" href="#calendar" data-v="calendar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span class="tl">Calendar</span><span class="ts">Dates</span></a>
+    <a class="tab" href="#syllabus" data-v="syllabus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg><span class="tl">Syllabus</span><span class="ts">Syllabus</span></a>
+    <a class="tab" href="#suggest" data-v="suggest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.3 1 2.1h5c0-.8.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg><span class="tl">Suggest</span><span class="ts">Suggest</span></a>
+  </div>
+</nav>
+
+<main class="wrap">
+<div class="view" id="v-home">
+  <div class="fx-head fx-hero" style="--pm:center 10%;--pd:center 10%;--f:15%;--w:61%;--t:37%;--hh:500px"><div class="fx-photo"><img src="photos/faculty-jazz.jpg" alt=""></div><div class="fx-text"><p class="eyebrow">Wells School of Music · Faculty Hub</p>
+    <h1><span class="climb">RAMS CLIMB HIGHER:</span> Supporting Every WSOM Student</h1>
+    <p class="hero-p">One place to find the <strong>right person</strong>, send a caring <strong>check-in</strong>, and share <strong>what works</strong>. This is a working draft, and your suggestions shape it.</p>
+    <button type="button" class="searchbtn" data-search><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span>Search: CARE referral, Navigate, tutoring, syllabus…</span></button></div></div>
+  <div class="blk fx-desk">
+    <h2 class="kicker">Jump Right In</h2>
+    <div class="qa-grid">
+      <a class="qa" href="#support" data-jump="x-email"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><span><b>Send a Check-In Email</b><i>Written for you, right people copied</i></span></a>
+      <a class="qa" href="#support" data-jump="x-connect"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14.2c2.7.3 4.5 2.4 4.5 5.3"/></svg></span><span><b>Find the Right Person</b><i>Coordinator, chairs, CARE Team</i></span></a>
+      <a class="qa" href="#support" data-jump="x-steps"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h5v-5h5v-5h6"/><path d="M4 20V9"/></svg></span><span><b>When a Student Struggles</b><i>Six steps, in order</i></span></a>
+      <a class="qa" href="#majors"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg></span><span><b>Resources by Major</b><i>What exists and what we still need</i></span></a>
+      <a class="qa" href="#depts"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5l8-3 8 3v16"/><path d="M9 21v-5h6v5M9 9h.01M15 9h.01M9 13h.01M15 13h.01"/></svg></span><span><b>Resources by Department</b><i>All five WSOM departments</i></span></a>
+      <a class="qa" href="#suggest" data-jump="g-form"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.3 1 2.1h5c0-.8.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg></span><span><b>Suggest a Resource</b><i>Add, correct, or share an idea</i></span></a>
+    </div>
+  </div>
+  <section class="panel fx-split" id="h-why"><div>
+    <h2>Why This Hub</h2>
+    <div class="cols">
+      <div><h3>What We're Seeing</h3><ul><li>Not taking notes or joining class discussion</li><li>Poor class attendance, but regular ensemble attendance</li><li>Assignments not submitted</li><li>Expecting extensions or end-of-semester amnesty</li><li>Distracted classroom behavior</li></ul></div>
+      <div><h3>What We're Building</h3><ul><li><strong>Community</strong> across the School of Music</li><li><strong>Support for faculty:</strong> a shared plan so no one handles a struggling student alone</li><li><strong>Support for students:</strong> clear expectations and an easy path to help</li></ul></div>
+    </div>
+    <p class="note" style="margin-top:12px">From the WSOM Curriculum Committee's Faculty &amp; Student Supports discussion, December 2026.</p>
+  </div><figure class="fx-fig" style="--p:center 20%"><img src="photos/hug-flutes.jpg" alt="Two flute players hugging, with bandmates smiling beside them"><figcaption>Community</figcaption></figure></section>
+  <section class="panel" id="h-next">
+    <h2>Coming Up</h2>
+    <div id="homeNext" class="cal"></div>
+    <p style="margin-top:10px"><a class="btn ghost" href="#calendar">See All Dates</a> <a class="btn ghost" href="#curriculum">Curriculum Guides</a></p>
+  </section>
+  <section class="panel" id="h-review">
+    <h2>How to Review This Draft</h2>
+    <ol class="steps">
+      <li><span><strong>Open your major and your department</strong> on the <a href="#majors">By Major</a> and <a href="#depts">By Department</a> tabs. See what's listed and what's still needed.</span></li>
+      <li><span><strong>Try the tools.</strong> Draft a <a href="#support" data-jump="x-email">check-in email</a> and copy the <a href="#syllabus">syllabus language</a>.</span></li>
+      <li><span><strong>Tell us what's missing</strong> on the <a href="#suggest">Suggest</a> tab. It takes about a minute.</span></li>
+    </ol>
+  </section>
+  <div class="privacy"><svg class="lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><p><strong>This site holds no student records.</strong> Nothing you type here is saved or sent until you send it from your own WCU email. Student information lives in Navigate and other WCU systems.</p></div>
+</div>
+<div class="view" id="v-support" hidden>
+  <div class="fx-head" style="--pm:center 10%;--pd:center 10%;--f:6%;--w:56%"><div class="fx-photo"><img src="photos/lutes.jpg" alt=""></div><div class="fx-text"><p class="eyebrow">Support a Student</p>
+    <h1>Connect Them to <span class="goldword">SUPPORT</span>!</h1></div></div>
+  <div class="jump" aria-label="On this page"><button data-to="x-connect">Quick Connect</button><button data-to="x-steps">When a Student Is Struggling</button><button data-to="x-email">Check-In Email</button><button data-to="x-tools">WCU Support Tools</button></div>
+
+  <section class="panel" id="x-connect">
+    <h2>Quick Connect</h2>
+    <div class="urgent"><p><strong>Emergency or immediate safety concern?</strong> Call WCU Public Safety at <a href="tel:16104363311">610-436-3311</a> first.</p></div>
+    <div class="who-grid" style="margin-top:14px">
+      <div class="who-card"><span class="role-l">Student Success Coordinator</span><h3>Dr. Ann Hiloski-Fowler</h3><p>Course plans, withdrawals, tutoring referrals, and students who need a plan. All WSOM majors.</p><a class="btn gold" href="mailto:AHiloski-Fowler@wcupa.edu">Email Dr. Hiloski-Fowler</a></div>
+      <div class="who-card"><span class="role-l">Student Wellbeing</span><h3>CARE Team</h3><p>Concerns about a student's wellbeing, safety, or behavior. Talk with the student first when you can.</p><a class="btn gold" href="https://www.wcupa.edu/_services/STU/health-and-wellness/CARE.aspx" target="_blank" rel="noopener">Submit a CARE Referral</a><a class="mail" href="mailto:care@wcupa.edu">care@wcupa.edu</a></div>
+      <div class="who-card"><span class="role-l">The Student's Team</span><h3>Advisor, Studio, Ensemble</h3><p>The faculty advisor, applied teacher, and ensemble director each see the student one-on-one. Find them in Navigate.</p><a class="btn" href="https://wcupa.navigate.eab.com" target="_blank" rel="noopener">Open Navigate</a></div>
+    </div>
+    <h3 style="margin-top:18px">Department Chairs</h3>
+    <div class="tbl"><table>
+      <thead><tr><th scope="col">Department</th><th scope="col">Chair</th><th scope="col">Majors</th></tr></thead>
+      <tbody>
+        <tr><td>Music Education and Music Therapy</td><td><a class="mail" href="mailto:agumble@wcupa.edu">Dr. Adam Gumble</a></td><td>Music Education, Music Therapy</td></tr>
+        <tr><td>Instrumental Music</td><td><a class="mail" href="mailto:JDobrzelewski@wcupa.edu">Dr. J.C. Dobrzelewski</a></td><td>Performance (instrumental, jazz)</td></tr>
+        <tr><td>Vocal and Keyboard Music</td><td><a class="mail" href="mailto:ILee@wcupa.edu">Dr. In Young Lee</a></td><td>Performance (vocal, keyboard)</td></tr>
+        <tr><td>Music Theory, History, and Composition</td><td><a class="mail" href="mailto:HLee2@wcupa.edu">Dr. Heidi Lee</a></td><td>Theory, Composition, Music History, Elective Studies</td></tr>
+        <tr><td>Ensembles and Conducting</td><td><a class="mail" href="mailto:AYozviak@wcupa.edu">Dr. Andrew Yozviak</a></td><td>Ensembles for every major</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note" style="margin-top:8px">Select a chair name to email them. More on each department is on the <a href="#depts">By Department</a> tab. Chair names come from the WCU catalog. See something out of date? <a href="#suggest" data-jump="g-form">Tell us</a>. Loop in the chair of the student's major when a concern crosses courses or ensembles.</p>
+  </section>
+
+  <section class="panel" id="x-steps">
+    <h2>When a Student Is Struggling</h2>
+    <ol class="steps">
+      <li><span><strong>Talk with the student first.</strong> A short conversation after class, in a lesson, or in rehearsal often surfaces the real issue fastest.</span></li>
+      <li><span><strong>Send a check-in email.</strong> Use the <a href="#support" data-jump="x-email">Check-In Email</a> below, with the Student Success Coordinator copied.</span></li>
+      <li><span><strong>Loop in the team.</strong> The student's applied teacher, ensemble director, faculty advisor, and the Student Success Coordinator. Each has a chance for a one-on-one conversation.</span></li>
+      <li><span><strong>Use Navigate.</strong> Student information and support history are there. Refer the student for <strong>Student Success Coaching</strong>, or open a <strong>Navigate Case</strong> for the Student Success Coordinator.</span></li>
+      <li><span><strong>Point to tutoring.</strong> LARC tutoring is free, and students can book it online.</span></li>
+      <li><span><strong>Concerned about wellbeing?</strong> Submit a <a href="https://www.wcupa.edu/_services/STU/health-and-wellness/CARE.aspx" target="_blank" rel="noopener">CARE Referral</a>. For an emergency, call Public Safety at 610-436-3311.</span></li>
+    </ol>
+    <p class="note">Proposed communication plan from the Curriculum Committee. An Attendance Concern Log is in development.</p>
+  </section>
+
+  <section class="panel" id="x-email">
+    <h2>Check-In Email</h2>
+    <p>A short, clear email to a student who is missing class or falling behind. It tells the student it comes through the WSOM Student Support Hub, lists what you have noticed, and says who is copied. Nothing you type here is saved.</p>
+    <div class="frow">
+      <div class="field"><label for="xName">Student's first name</label><input id="xName" maxlength="40" placeholder="Jordan"></div>
+      <div class="field"><label for="xEmail">Student's WCU email</label><input id="xEmail" type="email" maxlength="80" placeholder="name@wcupa.edu"></div>
+      <div class="field"><label for="xCourse">Course or ensemble</label><input id="xCourse" maxlength="60" placeholder="MTC 112"></div>
+      <div class="field"><label for="xMajor">Student's major</label><select id="xMajor"><option value="">Not sure</option><option>Music Education</option><option>Music Therapy</option><option>Performance</option><option>Theory and Composition</option><option>Music History</option><option>Elective Studies</option></select></div>
+    </div>
+    <p style="margin:12px 0 2px"><strong>What you've noticed</strong></p>
+    <div class="chk" id="xConcerns">
+      <label><input type="checkbox" id="xc1" value="Missed classes"> Missed classes</label>
+      <label><input type="checkbox" id="xc2" value="Missing assignments"> Missing assignments</label>
+      <label><input type="checkbox" id="xc3" value="A drop in your grade"> Grade concern</label>
+      <label><input type="checkbox" id="xc4" value="You haven't seemed like yourself lately"> Seems to be struggling</label>
+    </div>
+    <div class="chk" id="xCcs"><label><input type="checkbox" id="xcc1" value="AHiloski-Fowler@wcupa.edu" checked> Copy the Student Success Coordinator</label></div>
+    <div class="frow">
+      <div class="field"><label for="xMore">Others to copy (optional)</label><input id="xMore" maxlength="200" placeholder="Emails for advisor, applied teacher, ensemble director"></div>
+      <div class="field"><label for="xMe">Your name</label><input id="xMe" maxlength="60" placeholder="Dr. ___"></div>
+    </div>
+    <div class="field" style="margin-top:12px"><label for="xNote">Personal note (optional)</label><textarea id="xNote" rows="2" maxlength="600" placeholder="A line in your own words, such as what you appreciate about the student."></textarea></div>
+    <div class="field" style="margin-top:12px"><label for="xMsg">Your email</label><textarea id="xMsg" rows="14" readonly></textarea></div>
+    <div class="actions">
+      <button type="button" class="btn gold" id="xCopy">Copy email</button>
+      <a class="btn" id="xMail" href="#" target="_blank" rel="noopener">Open in my email</a>
+      <button type="button" class="btn ghost" id="xClear">Clear</button>
+      <span class="note" id="xStatus" aria-live="polite"></span>
+    </div>
+    <p class="note">Send it from your WCU email. Copy only people with a reason to know, and keep personal details out of the email.</p>
+  </section>
+
+  <section class="panel" id="x-tools">
+    <h2>WCU Support Tools</h2>
+    <div class="links">
+      <a class="lk official" href="https://wcupa.navigate.eab.com" target="_blank" rel="noopener"><span class="tag">Navigate</span><strong>Student Success Coaching</strong><span>Refer a student for coaching through a Navigate referral.</span></a>
+      <a class="lk official" href="https://wcupa.navigate.eab.com" target="_blank" rel="noopener"><span class="tag">Navigate</span><strong>Navigate Cases</strong><span>Open a case to refer a student to the Student Success Coordinator.</span></a>
+      <a class="lk official" href="https://www.wcupa.edu/universityCollege/larc/tutor.aspx" target="_blank" rel="noopener"><span class="tag">LARC</span><strong>LARC Tutoring</strong><span>Free tutoring, including in the Swope Music Library. Students book online.</span></a>
+      <a class="lk official" href="https://www.wcupa.edu/_services/STU/health-and-wellness/CARE.aspx" target="_blank" rel="noopener"><span class="tag">CARE</span><strong>CARE Team Referral</strong><span>For wellbeing, safety, or behavior concerns.</span></a>
+    </div>
+  </section>
+</div>
+<div class="view" id="v-majors" hidden>
+  <div class="fx-head" style="--pm:center 0%;--pd:center 0%;--f:9%"><div class="fx-photo"><img src="photos/singers.jpg" alt=""></div><div class="fx-text"><p class="eyebrow">By Major</p>
+    <h1>Know Every <span class="goldword">PATHWAY</span>!</h1>
+    <p class="lede">What exists for each program, and what we still need from the faculty who know it best.</p></div></div>
+  <div class="jump" aria-label="On this page"><button data-to="m-all">Every WSOM Student</button><button data-to="m-mue">Music Education</button><button data-to="m-mt">Music Therapy</button><button data-to="m-perf">Performance</button><button data-to="m-tc">Theory and Composition</button><button data-to="m-hist">Music History</button><button data-to="m-elec">Elective Studies</button></div>
+
+  <section class="panel" id="m-all">
+    <h2>For Every WSOM Student</h2>
+    <div class="statusrow"><span class="chip ok">Available now</span><span class="note">Share these with any student, in any major.</span></div>
+    <div class="two">
+      <div class="panel"><h3>LARC Tutoring</h3><p>Free one-on-one and drop-in tutoring, including in the Swope Music Library. Students book online.</p></div>
+      <div class="panel"><h3>Student Success Coordinator</h3><p>Dr. Ann Hiloski-Fowler helps with course plans, withdrawals, and tutoring referrals. <a class="mail" href="mailto:AHiloski-Fowler@wcupa.edu">AHiloski-Fowler@wcupa.edu</a></p></div>
+      <div class="panel"><h3>MTC 100 and Piano Support</h3><p>Support courses built for the skills our core curriculum leans on.</p></div>
+      <div class="panel"><h3>Professional Expectations</h3><p>One shared statement for every major. <a href="#syllabus" data-jump="y-prof">Read and copy it</a>.</p></div>
+    </div>
+  </section>
+
+  <section class="panel" id="m-mue">
+    <h2>Music Education</h2>
+    <div class="statusrow"><span class="chip ok">Resources started</span><span class="note">B.M. in Music Education · Music Education and Music Therapy · <a class="mail" href="mailto:agumble@wcupa.edu">Dr. Adam Gumble</a></span></div>
+    <div class="cols need">
+      <div><h3>What We Have</h3><ul><li><a href="https://wcupa-wells.github.io/mue/" target="_blank" rel="noopener">MUE Student Success Hub</a>: the student-facing site with every tool below</li><li>Purple and Gold track guides, plus a Plan Builder that checks Spring 2027 section conflicts</li><li>Teacher Candidacy: 2.8 conditional or 3.0 full GPA, with a checkpoint at the end of Semester 5</li><li>Field Stages 1–4, clearances, student teaching, and certification</li><li>GPA and retake calculators</li><li>15-minute Academic Wellness Checks with the department chair</li><li>NAfME-C Peer Mentorship, launching Spring 2027</li><li>Navigate Journeys pilot</li></ul></div>
+      <div><h3>Still Needed</h3><ul><li>Study guides from Aurals, Theory, History, and Piano faculty</li><li>What studio and ensemble faculty want MUE students to know</li></ul></div>
+    </div>
+    <p style="margin:14px 0 0"><a class="btn ghost" href="#curriculum" data-jump="k-plans">Sample course plan</a> <a class="btn ghost" href="#suggest" data-jump="g-form" data-major="Music Education">Suggest a resource for Music Education</a></p>
+  </section>
+
+  <section class="panel" id="m-mt">
+    <h2>Music Therapy</h2>
+    <div class="statusrow"><span class="chip warn">Needs faculty input</span><span class="note">B.M. in Music Therapy · Music Education and Music Therapy · <a class="mail" href="mailto:agumble@wcupa.edu">Dr. Adam Gumble</a></span></div>
+    <div class="cols need">
+      <div><h3>What We Have</h3><ul><li>Navigate Journeys pilot: Music Therapy and Music Education are the first WCU programs to use it</li></ul></div>
+      <div><h3>Still Needed</h3><ul><li>Four-year plan or track guide</li><li>Key checkpoints, juries, and grade or GPA requirements</li><li>Who a student should contact first</li><li>Common sticking points, and what helps</li></ul></div>
+    </div>
+    <p style="margin:14px 0 0"><a class="btn ghost" href="#curriculum" data-jump="k-plans">Sample course plan</a> <a class="btn ghost" href="#suggest" data-jump="g-form" data-major="Music Therapy">Suggest a resource for Music Therapy</a></p>
+  </section>
+
+  <section class="panel" id="m-perf">
+    <h2>Performance</h2>
+    <div class="statusrow"><span class="chip warn">Needs faculty input</span><span class="note">B.M. in Performance: instrumental, vocal, keyboard, jazz · Instrumental Music · <a class="mail" href="mailto:JDobrzelewski@wcupa.edu">Dr. J.C. Dobrzelewski</a>, and Vocal and Keyboard Music · <a class="mail" href="mailto:ILee@wcupa.edu">Dr. In Young Lee</a></span></div>
+    <div class="cols need">
+      <div><h3>What We Have</h3><p class="note" style="margin:0">Nothing listed yet. Your suggestions start this section.</p></div>
+      <div><h3>Still Needed</h3><ul><li>Four-year plan or track guide</li><li>Key checkpoints, juries, and grade or GPA requirements</li><li>Who a student should contact first</li><li>Common sticking points, and what helps</li></ul></div>
+    </div>
+    <p style="margin:14px 0 0"><a class="btn ghost" href="#curriculum" data-jump="k-plans">Sample course plan</a> <a class="btn ghost" href="#suggest" data-jump="g-form" data-major="Performance">Suggest a resource for Performance</a></p>
+  </section>
+
+  <section class="panel" id="m-tc">
+    <h2>Theory and Composition</h2>
+    <div class="statusrow"><span class="chip warn">Needs faculty input</span><span class="note">B.M. in Theory, Composition, and Studio Composition · Music Theory, History, and Composition · <a class="mail" href="mailto:HLee2@wcupa.edu">Dr. Heidi Lee</a></span></div>
+    <div class="cols need">
+      <div><h3>What We Have</h3><p class="note" style="margin:0">Nothing listed yet. Your suggestions start this section.</p></div>
+      <div><h3>Still Needed</h3><ul><li>Four-year plan or track guide</li><li>Key checkpoints, juries, and grade or GPA requirements</li><li>Who a student should contact first</li><li>Common sticking points, and what helps</li></ul></div>
+    </div>
+    <p style="margin:14px 0 0"><a class="btn ghost" href="#curriculum" data-jump="k-plans">Sample course plan</a> <a class="btn ghost" href="#suggest" data-jump="g-form" data-major="Theory and Composition">Suggest a resource for Theory and Composition</a></p>
+  </section>
+
+  <section class="panel" id="m-hist">
+    <h2>Music History</h2>
+    <div class="statusrow"><span class="chip warn">Needs faculty input</span><span class="note">B.M. in Music History · Music Theory, History, and Composition · <a class="mail" href="mailto:HLee2@wcupa.edu">Dr. Heidi Lee</a></span></div>
+    <div class="cols need">
+      <div><h3>What We Have</h3><p class="note" style="margin:0">Nothing listed yet. Your suggestions start this section.</p></div>
+      <div><h3>Still Needed</h3><ul><li>Four-year plan or track guide</li><li>Key checkpoints, juries, and grade or GPA requirements</li><li>Who a student should contact first</li><li>Common sticking points, and what helps</li></ul></div>
+    </div>
+    <p style="margin:14px 0 0"><a class="btn ghost" href="#curriculum" data-jump="k-plans">Sample course plan</a> <a class="btn ghost" href="#suggest" data-jump="g-form" data-major="Music History">Suggest a resource for Music History</a></p>
+  </section>
+
+  <section class="panel" id="m-elec">
+    <h2>Elective Studies</h2>
+    <div class="statusrow"><span class="chip warn">Needs faculty input</span><span class="note">B.M. with Elective Studies · Music Theory, History, and Composition · <a class="mail" href="mailto:HLee2@wcupa.edu">Dr. Heidi Lee</a></span></div>
+    <div class="cols need">
+      <div><h3>What We Have</h3><p class="note" style="margin:0">Nothing listed yet. Your suggestions start this section.</p></div>
+      <div><h3>Still Needed</h3><ul><li>Four-year plan or track guide</li><li>Key checkpoints, juries, and grade or GPA requirements</li><li>Who a student should contact first</li><li>Common sticking points, and what helps</li></ul></div>
+    </div>
+    <p style="margin:14px 0 0"><a class="btn ghost" href="#curriculum" data-jump="k-plans">Sample course plan</a> <a class="btn ghost" href="#suggest" data-jump="g-form" data-major="Elective Studies">Suggest a resource for Elective Studies</a></p>
+  </section>
+</div>
+<div class="view" id="v-depts" hidden>
+  <div class="fx-head" style="--pm:center 8%;--pd:center 8%;--f:10%"><div class="fx-photo"><img src="photos/percussion-trio.jpg" alt=""></div><div class="fx-text"><p class="eyebrow">By Department</p>
+    <h1>Five Departments, One <span class="goldword">TEAM</span>!</h1>
+    <p class="lede">Every student works with several departments at once. Here is what each one offers, and what we still need to gather.</p></div></div>
+  <div class="jump" aria-label="On this page"><button data-to="d-muemt">Music Education and Music Therapy</button><button data-to="d-inst">Instrumental Music</button><button data-to="d-vk">Vocal and Keyboard Music</button><button data-to="d-mthc">Music Theory, History, and Composition</button><button data-to="d-ens">Ensembles and Conducting</button></div>
+
+  <section class="panel" id="d-muemt">
+    <h2>Music Education and Music Therapy</h2>
+    <div class="statusrow"><span class="chip ok">Resources started</span><span class="note">Chair: <a class="mail" href="mailto:agumble@wcupa.edu">Dr. Adam Gumble</a></span></div>
+    <p><strong>Who it serves:</strong> Music Education, Music Therapy.</p>
+    <div class="cols need">
+      <div><h3>What We Have</h3><ul><li><a href="https://wcupa-wells.github.io/mue/" target="_blank" rel="noopener">MUE Student Success Hub</a> for Music Education majors</li><li>15-minute Academic Wellness Checks with the chair</li><li>Teacher Candidacy and Field support, with Prof. Kelly Gumble as Field Coordinator</li><li>NAfME-C Peer Mentorship, launching Spring 2027</li><li>Navigate Journeys pilot for both majors</li></ul></div>
+      <div><h3>Still Needed</h3><ul><li>Music Therapy resources and contacts</li><li>Study guides for MUE methods courses</li></ul></div>
+    </div>
+    <p style="margin:14px 0 0"><a class="btn ghost" href="#suggest" data-jump="g-form" data-major="Music Education and Music Therapy">Suggest a resource for this department</a></p>
+  </section>
+
+  <section class="panel" id="d-inst">
+    <h2>Instrumental Music</h2>
+    <div class="statusrow"><span class="chip warn">Needs faculty input</span><span class="note">Chair: <a class="mail" href="mailto:JDobrzelewski@wcupa.edu">Dr. J.C. Dobrzelewski</a></span></div>
+    <p><strong>Who it serves:</strong> Performance (instrumental, jazz); applied lessons for instrumental students in every major.</p>
+    <div class="cols need">
+      <div><h3>What We Have</h3><p class="note" style="margin:0">Nothing listed yet. Your suggestions start this section.</p></div>
+      <div><h3>Still Needed</h3><ul><li>How your department wants to hear about a student concern</li><li>Courses or requirements where students most often struggle, and what helps</li><li>Department supports: study sessions, tutoring, consultation-hour practices</li><li>A point person besides the chair</li></ul></div>
+    </div>
+    <p style="margin:14px 0 0"><a class="btn ghost" href="#suggest" data-jump="g-form" data-major="Instrumental Music">Suggest a resource for this department</a></p>
+  </section>
+
+  <section class="panel" id="d-vk">
+    <h2>Vocal and Keyboard Music</h2>
+    <div class="statusrow"><span class="chip warn">Needs faculty input</span><span class="note">Chair: <a class="mail" href="mailto:ILee@wcupa.edu">Dr. In Young Lee</a></span></div>
+    <p><strong>Who it serves:</strong> Performance (vocal, keyboard); applied lessons for vocal and keyboard students in every major.</p>
+    <div class="cols need">
+      <div><h3>What We Have</h3><p class="note" style="margin:0">Nothing listed yet. Your suggestions start this section.</p></div>
+      <div><h3>Still Needed</h3><ul><li>How your department wants to hear about a student concern</li><li>Courses or requirements where students most often struggle, and what helps</li><li>Department supports: study sessions, tutoring, consultation-hour practices</li><li>A point person besides the chair</li></ul></div>
+    </div>
+    <p style="margin:14px 0 0"><a class="btn ghost" href="#suggest" data-jump="g-form" data-major="Vocal and Keyboard Music">Suggest a resource for this department</a></p>
+  </section>
+
+  <section class="panel" id="d-mthc">
+    <h2>Music Theory, History, and Composition</h2>
+    <div class="statusrow"><span class="chip warn">Needs faculty input</span><span class="note">Chair: <a class="mail" href="mailto:HLee2@wcupa.edu">Dr. Heidi Lee</a></span></div>
+    <p><strong>Who it serves:</strong> Theory, Composition, Studio Composition, Music History, and Elective Studies; the theory, aural skills, and history core for every major.</p>
+    <div class="cols need">
+      <div><h3>What We Have</h3><p class="note" style="margin:0">Nothing listed yet. Your suggestions start this section.</p></div>
+      <div><h3>Still Needed</h3><ul><li>How your department wants to hear about a student concern</li><li>Courses or requirements where students most often struggle, and what helps</li><li>Department supports: study sessions, tutoring, consultation-hour practices</li><li>A point person besides the chair</li></ul></div>
+    </div>
+    <p style="margin:14px 0 0"><a class="btn ghost" href="#suggest" data-jump="g-form" data-major="Music Theory, History, and Composition">Suggest a resource for this department</a></p>
+  </section>
+
+  <section class="panel" id="d-ens">
+    <h2>Ensembles and Conducting</h2>
+    <div class="statusrow"><span class="chip warn">Needs faculty input</span><span class="note">Chair: <a class="mail" href="mailto:AYozviak@wcupa.edu">Dr. Andrew Yozviak</a></span></div>
+    <p><strong>Who it serves:</strong> Ensembles and conducting courses for every major.</p>
+    <div class="cols need">
+      <div><h3>What We Have</h3><p class="note" style="margin:0">Nothing listed yet. Your suggestions start this section.</p></div>
+      <div><h3>Still Needed</h3><ul><li>How your department wants to hear about a student concern</li><li>Courses or requirements where students most often struggle, and what helps</li><li>Department supports: study sessions, tutoring, consultation-hour practices</li><li>A point person besides the chair</li></ul></div>
+    </div>
+    <p style="margin:14px 0 0"><a class="btn ghost" href="#suggest" data-jump="g-form" data-major="Ensembles and Conducting">Suggest a resource for this department</a></p>
+  </section>
+</div>
+<div class="view" id="v-curriculum" hidden>
+  <div class="fx-head" style="--pm:center 70%;--pd:center 80%;--f:10%;--w:54%"><div class="fx-photo"><img src="photos/big-picture.jpg" alt=""></div><div class="fx-text"><p class="eyebrow">Curriculum</p>
+    <h1>Know the <span class="goldword">ROADMAP</span>!</h1>
+    <p class="lede">Curriculum guides and sample course plans for every WSOM program, for advising and for knowing what your students are carrying.</p></div></div>
+  <div class="jump" aria-label="On this page"><button data-to="k-guides">Guides by Program</button><button data-to="k-plans">Sample Course Plans</button><button data-to="p-tracks">Purple and Gold Tracks</button><button data-to="k-links">Advising Links</button></div>
+
+  <section class="panel" id="k-guides">
+    <h2>Curriculum Guides by Program</h2>
+    <p>Each link opens the official WCU Undergraduate Catalog. Program pages list the curriculum and a sample course plan.</p>
+    <div class="links">
+      <a class="lk official" href="https://catalog.wcupa.edu/undergraduate/school-of-music/music-education-therapy/music-education-bm/" target="_blank" rel="noopener"><span class="tag">Catalog</span><strong>B.M. in Music Education</strong><span>Curriculum and sample course plan</span></a>
+      <a class="lk official" href="https://catalog.wcupa.edu/undergraduate/school-of-music/music-education-therapy/music-therapy-bm/" target="_blank" rel="noopener"><span class="tag">Catalog</span><strong>B.M. in Music Therapy</strong><span>Curriculum and sample course plan</span></a>
+      <a class="lk official" href="https://catalog.wcupa.edu/undergraduate/school-of-music/music-theory-history-composition/theory-bm/" target="_blank" rel="noopener"><span class="tag">Catalog</span><strong>B.M. in Theory</strong><span>Curriculum</span></a>
+      <a class="lk official" href="https://catalog.wcupa.edu/undergraduate/school-of-music/music-theory-history-composition/elective-studies-bm/" target="_blank" rel="noopener"><span class="tag">Catalog</span><strong>B.M. with Elective Studies</strong><span>Curriculum</span></a>
+      <a class="lk official" href="https://catalog.wcupa.edu/undergraduate/school-of-music/music-theory-history-composition/" target="_blank" rel="noopener"><span class="tag">Catalog</span><strong>Composition, Studio Composition, Music History</strong><span>On the Music Theory, History, and Composition department page</span></a>
+      <a class="lk official" href="https://catalog.wcupa.edu/undergraduate/school-of-music/" target="_blank" rel="noopener"><span class="tag">Catalog</span><strong>Performance: Instrumental, Jazz, Keyboard, Vocal</strong><span>Choose the program from the Wells School of Music list</span></a>
+      <a class="lk official" href="https://catalog.wcupa.edu/undergraduate/school-of-music/" target="_blank" rel="noopener"><span class="tag">Catalog</span><strong>All WSOM Programs and Minors</strong><span>The full Wells School of Music catalog list</span></a>
+      <a class="lk" href="https://wcupa-wells.github.io/mue/" target="_blank" rel="noopener"><span class="tag">Student Hub</span><strong>MUE Student Success Hub</strong><span>Plan Builder, Gen Ed picks, and ensembles for MUE majors</span></a>
+    </div>
+    <p class="note" style="margin-top:10px">Have a department advising sheet or track guide that isn't in the catalog? <a href="#suggest" data-jump="g-form">Send it in</a> and we'll add it here.</p>
+  </section>
+
+  <section class="panel" id="k-plans">
+    <h2>Sample Course Plans: All Programs</h2>
+    <p>The sample eight-semester sequence for each program, from the WCU Undergraduate Catalog. Course offerings and availability aren't guaranteed, and students should confirm with their advisor.</p>
+    <div class="field" style="max-width:420px"><label for="kProg">Program</label><select id="kProg"></select></div>
+    <p class="note" id="kMeta" style="margin:10px 0"></p>
+    <div id="kGrid" class="plan"></div>
+    <p class="note" style="margin-top:12px">Catalog data pulled December 14, 2026. The catalog is the official source. Music Education's Purple and Gold tracks are in the next section.</p>
+  </section>
+
+  <section class="panel" id="p-tracks">
+    <h2>Music Education: Purple and Gold Tracks</h2>
+    <p>Two sample eight-semester sequences, 129 credits each. These are the sample plans MUE students see on their Hub. Course offerings and availability aren't guaranteed.</p>
+    <div class="vseg" role="group" aria-label="Plan version">
+      <button type="button" data-ver="cur" aria-pressed="true">Current (2026–27)</button>
+      <button type="button" data-ver="27" aria-pressed="false">Starting Fall 2027</button>
+    </div>
+    <p class="note" id="verNote" style="margin:0 0 4px">This is the current official course plan from the WCU Undergraduate Catalog.</p>
+    <div class="seg" role="tablist" aria-label="Track">
+      <button role="tab" id="tr-gold" aria-selected="true" data-track="gold">Gold Track</button>
+      <button role="tab" id="tr-purple" aria-selected="false" data-track="purple">Purple Track</button>
+    </div>
+    <p><button type="button" class="btn ghost" id="trackToggle" aria-expanded="false" aria-controls="trackBody">Show the Four-Year Plan ▾</button></p>
+    <div id="trackBody" hidden>
+    <div class="legend"><span><i class="sw mue"></i>Music Education (MUE)</span><span><i class="sw cmin"></i><span id="cminLabel">C- Minimum</span></span><span><i class="sw opt"></i>Optional</span><span><i class="sw tcsw"></i>Required for Teacher Candidacy</span></div>
+    <p class="note" style="margin:-4px 0 12px">Teacher Candidacy needs WRT 120, 6 credits of math, and a literature course by the end of Semester 5, the candidacy checkpoint. That keeps you on track for Field courses in Semester 6.</p>
+    <div id="planGrid" class="plan"></div>
+    <p style="margin-top:12px"><button type="button" class="btn ghost" id="trackHide">Hide the Four-Year Plan ▴</button></p>
+    </div>
+  </section>
+
+  <section class="panel" id="k-links">
+    <h2>Advising Links</h2>
+    <div class="links">
+      <a class="lk official" href="https://www.wcupa.edu/registrar/degree-audit.aspx" target="_blank" rel="noopener"><span class="tag">Official</span><strong>Degree Audit</strong><span>A student's real progress toward the degree</span></a>
+      <a class="lk official" href="https://www.wcupa.edu/academicEnterpriseSystems/training/ramportal-training/student/degree-audit-overview-and-understanding-your-audit.aspx" target="_blank" rel="noopener"><span class="tag">How-to</span><strong>Reading a Degree Audit</strong><span>WCU's step-by-step guide</span></a>
+      <a class="lk official" href="https://wcupa.edu/ramportal" target="_blank" rel="noopener"><span class="tag">Official</span><strong>RamPortal</strong><span>Registration, records, and forms</span></a>
+      <a class="lk official" href="https://www.wcupa.edu/registrar/registration.aspx" target="_blank" rel="noopener"><span class="tag">Official</span><strong>Registration and Enrollment</strong><span>Registrar dates and how-to</span></a>
+      <a class="lk official" href="https://www.wcupa.edu/academicEnterpriseSystems/training/ramportal-training/student/program-changes-add-change-or-remove-a-major-minor-or-certificate.aspx" target="_blank" rel="noopener"><span class="tag">How-to</span><strong>Change or Add a Major or Minor</strong><span>RamPortal steps to share with a student</span></a>
+      <a class="lk official" href="https://wcupa.navigate.eab.com" target="_blank" rel="noopener"><span class="tag">Navigate</span><strong>Navigate</strong><span>Student information, referrals, and cases</span></a>
+    </div>
+    <p class="note" style="margin-top:10px">If a sample plan and a student's Degree Audit disagree, the Degree Audit is right.</p>
+  </section>
+</div>
+<div class="view" id="v-calendar" hidden>
+  <div class="fx-head" style="--pm:40% 60%;--pd:center 100%;--f:12%;--w:55%"><div class="fx-photo"><img src="photos/quad-at-dusk.jpg" alt=""></div><div class="fx-text"><p class="eyebrow">Calendar</p>
+    <h1>Own Your <span class="goldword">TIME</span>!</h1>
+    <p class="lede">Academic deadlines, the dates students see in their support plan, and the full WSOM concert season.</p></div></div>
+
+  <section class="events fx-tex"><img class="fx-tximg" src="photos/brass-line.jpg" alt="" style="--p:center 40%">
+    <div>
+      <p class="eyebrow" style="color:var(--gold)">Wells School of Music</p>
+      <h2 class="big" style="color:#fff">Concerts, Recitals, and Guest Artists</h2>
+      <p>Hundreds of performances every year. Students need <strong>6 semesters of 10 approved recitals each</strong>.</p>
+    </div>
+    <a class="btn gold" href="https://www.wcupa.edu/music/eventsCalendar.aspx" target="_blank" rel="noopener">Open the live WSOM Events Calendar</a>
+  </section>
+
+  <section class="panel" id="c-dates">
+    <h2>Key Dates, 2026–27</h2>
+    <p class="note">These are the dates Music Education students see on their Hub, including support plan and clearance deadlines.</p>
+    <div class="filters" role="group" aria-label="Show">
+      <button type="button" data-f="all" aria-pressed="true">All</button>
+      <button type="button" data-f="academic" aria-pressed="false"><i class="dot academic"></i>Academic</button>
+      <button type="button" data-f="support" aria-pressed="false"><i class="dot support"></i>Support Plan</button>
+      <button type="button" data-f="deadline" aria-pressed="false"><i class="dot deadline"></i>Clearances &amp; Scholarships</button>
+    </div>
+    <div id="calList" class="cal"></div>
+    <button type="button" class="btn ghost" id="calPast" style="margin-top:12px">Show past dates</button>
+    <p class="note" style="margin-top:12px">Dates come from WCU's official academic calendars. Check them before you plan around a deadline: <a href="https://www.wcupa.edu/registrar/calendar/documents/202630AcademicCalendar_04.2026.pdf" target="_blank" rel="noopener">Fall 2026</a> · <a href="https://www.wcupa.edu/registrar/calendar/documents/202710AcademicCalendar_04.2026.pdf" target="_blank" rel="noopener">Spring 2027</a></p>
+  </section>
+
+  <section class="panel" id="c-season">
+    <h2>2026–27 CONCERT SEASON</h2>
+    <p>Every concert, recital, and guest artist from the Wells School of Music season brochure. Most events are free. Pick an area to narrow the list.</p>
+    <div class="areas" id="seChips" role="group" aria-label="Area"></div>
+    <p class="note" id="seCount" aria-live="polite"></p>
+    <div id="seList" class="cal"></div>
+    <button type="button" class="btn ghost" id="sePast" style="margin-top:12px">Show past events</button>
+    <div class="callout" style="margin-top:16px"><strong>Senior and graduate recitals</strong> are free and happen most Fridays and Saturdays. They aren't in the brochure, so check the <a href="https://www.wcupa.edu/music/eventsCalendar.aspx" target="_blank" rel="noopener">WSOM Events Calendar</a> each week. Studio professors decide which events count as approved recitals.</div>
+    <p class="note" style="margin-top:10px">Tickets for ticketed events: <a href="https://wcupatix.com" target="_blank" rel="noopener">wcupatix.com</a> or 610-436-2266. Opera is free with a WCU ID. Schedules can change, so check the online calendar before you go.</p>
+  </section>
+
+</div>
+<div class="view" id="v-syllabus" hidden>
+  <div class="fx-head" style="--pm:center 20%;--pd:center 16%;--f:9%"><div class="fx-photo"><img src="photos/violist.jpg" alt=""></div><div class="fx-text"><p class="eyebrow">Syllabus Tools</p>
+    <h1>Set Clear <span class="goldword">EXPECTATIONS</span>!</h1></div></div>
+  <div class="jump" aria-label="On this page"><button data-to="y-prof">Professional Expectations</button><button data-to="y-res">Student Success Resources</button><button data-to="y-class">In Your Classroom</button></div>
+
+  <section class="panel" id="y-prof">
+    <h2>WSOM Professional Expectations</h2>
+    <p>We are a community of artists dedicated to developing musicians at the highest level, whether they are music educators, historians, theorists, therapists, composers, or performers. Our shared responsibility is to foster a supportive community of lifelong learners grounded in the following core expectations:</p>
+    <dl class="expect">
+      <div><dt>Accountability</dt><dd>Accepting responsibility for your actions, decisions, and outcomes by owning both successes and mistakes along with their consequences.</dd></div>
+      <div><dt>Attendance and Preparation</dt><dd>Attending all university classes, rehearsals, and studio lessons on time and fully prepared to participate and engage. This participation and engagement includes completing all assignments and projects on time.</dd></div>
+      <div><dt>Communication</dt><dd>Exchanging information, thoughts, and ideas clearly, respectfully, and proactively with peers, faculty, and staff. This includes communicating with faculty concerning absences and course issues as they arise. Timely communication is an indicator of professionalism.</dd></div>
+      <div><dt>Self-Advocacy</dt><dd>Recognizing when challenges arise and promptly asking for help, mentorship, and/or support from faculty, staff, and peers.</dd></div>
+      <div><dt>Commitment</dt><dd>Dedicating consistent effort toward your artistic and academic growth, personal integrity, and timely degree completion.</dd></div>
+    </dl>
+    <div class="actions"><button type="button" class="btn gold" id="xProfCopy">Copy for my syllabus</button><span class="note" id="xProfStatus" aria-live="polite"></span></div>
+    <p class="note">Proposed for the WSOM Student Handbook and course syllabi. What might be missing? <a href="#suggest" data-jump="g-form">Tell the committee</a>.</p>
+  </section>
+
+  <section class="panel" id="y-res">
+    <h2>Student Success Resources</h2>
+    <p>A statement you can paste into a syllabus as-is or adapt.</p>
+    <div class="field"><label for="xSyl">Syllabus statement</label><textarea id="xSyl" rows="11" readonly>Student Success Resources
+You are not alone in this course. If you are falling behind, missing class, or feeling overwhelmed, reach out early. Asking for help is part of being a professional musician.
+• Talk with me during student consultation hours (in person or Zoom).
+• LARC tutoring: free one-on-one and drop-in tutoring, including in the Swope Music Library. Book through WC Online.
+• Student Success Coordinator: Dr. Ann Hiloski-Fowler (AHiloski-Fowler@wcupa.edu), for course plans, withdrawals, and tutoring referrals.
+• Your faculty advisor and your applied teacher.
+• Music Education majors: the MUE Student Success Hub has planning tools, GPA calculators, and Academic Wellness Check booking: https://wcupa-wells.github.io/mue/
+If you are in crisis, call or text 988, or call WCU Public Safety at 610-436-3311.</textarea></div>
+    <div class="actions"><button type="button" class="btn gold" id="xSylCopy">Copy statement</button><span class="note" id="xSylStatus" aria-live="polite"></span></div>
+  </section>
+
+  <section class="panel" id="y-class">
+    <h2>In Your Classroom</h2>
+    <p>The committee suggests restating these throughout the semester, not only on day one:</p>
+    <ul class="check">
+      <li><input type="checkbox" id="yc1"><label for="yc1"><strong>Attendance requirements</strong> and what happens after a missed class</label></li>
+      <li><input type="checkbox" id="yc2"><label for="yc2"><strong>Student consultation hours,</strong> in person and on Zoom</label></li>
+      <li><input type="checkbox" id="yc3"><label for="yc3"><strong>Assignment requirements and deadlines,</strong> including your late-work policy</label></li>
+      <li><input type="checkbox" id="yc4"><label for="yc4"><strong>Tutoring availability</strong> through LARC</label></li>
+      <li><input type="checkbox" id="yc5"><label for="yc5"><strong>The Professional Expectations,</strong> tied to real assignments and attendance</label></li>
+    </ul>
+  </section>
+</div>
+<div class="view" id="v-suggest" hidden>
+  <div class="fx-head" style="--pm:center 50%;--pd:center 60%;--f:12%"><div class="fx-photo"><img src="photos/wells-table.jpg" alt=""></div><div class="fx-text"><p class="eyebrow">Suggest</p>
+    <h1>Share What <span class="goldword">WORKS</span>!</h1>
+    <p class="lede">This Hub grows from what faculty add. A resource, a correction, or an idea all help.</p></div></div>
+  <div class="jump" aria-label="On this page"><button data-to="g-form">Send a Suggestion</button><button data-to="g-ask">Questions for Faculty</button><button data-to="g-ideas">Ideas Under Discussion</button></div>
+
+  <section class="panel" id="g-form">
+    <h2>Send a Suggestion</h2>
+    <div class="frow">
+      <div class="field"><label for="gName">Your name</label><input id="gName" maxlength="60" placeholder="Dr. ___"></div>
+      <div class="field"><label for="gArea">Major or department</label><select id="gArea"><option>All of WSOM</option><optgroup label="Majors"><option>Music Education</option><option>Music Therapy</option><option>Performance</option><option>Theory and Composition</option><option>Music History</option><option>Elective Studies</option></optgroup><optgroup label="Departments"><option>Music Education and Music Therapy</option><option>Instrumental Music</option><option>Vocal and Keyboard Music</option><option>Music Theory, History, and Composition</option><option>Ensembles and Conducting</option></optgroup></select></div>
+      <div class="field"><label for="gType">Type</label><select id="gType"><option>Resource to add</option><option>Correction</option><option>Idea for supporting students</option><option>Question</option></select></div>
+    </div>
+    <div class="field" style="margin-top:12px"><label for="gText">Your suggestion</label><textarea id="gText" rows="5" maxlength="1500" placeholder="Include a link or file name if you have one."></textarea></div>
+    <div class="actions">
+      <a class="btn gold" id="gMail" href="#" target="_blank" rel="noopener">Open in my email</a>
+      <button type="button" class="btn" id="gCopy">Copy suggestion</button>
+      <span class="note" id="gStatus" aria-live="polite"></span>
+    </div>
+    <p class="note">Suggestions go by email to <a class="mail" href="mailto:agumble@wcupa.edu">Dr. Adam Gumble</a>, <a class="mail" href="mailto:AHiloski-Fowler@wcupa.edu">Dr. Ann Hiloski-Fowler</a>, and <a class="mail" href="mailto:EPfaffle@wcupa.edu">Dr. Liz Pfaffle</a>. Nothing is saved on this site.</p>
+  </section>
+
+  <section class="panel" id="g-ask">
+    <h2>Questions for Faculty</h2>
+    <ul class="qlist">
+      <li><span>What might be missing from the Professional Expectations?</span><a class="btn ghost" href="#suggest" data-jump="g-form" data-topic="Professional Expectations: ">Respond</a></li>
+      <li><span>What should count as a high-support student: major, GPA, attendance, D/F/Z grades?</span><a class="btn ghost" href="#suggest" data-jump="g-form" data-topic="High-support criteria: ">Respond</a></li>
+      <li><span>Who should be looped in when a student misses class or stops submitting work?</span><a class="btn ghost" href="#suggest" data-jump="g-form" data-topic="Communication plan: ">Respond</a></li>
+      <li><span>What already works in your studio, ensemble, or classroom?</span><a class="btn ghost" href="#suggest" data-jump="g-form" data-topic="What works for me: ">Respond</a></li>
+    </ul>
+  </section>
+
+  <section class="panel" id="g-ideas">
+    <h2>Ideas Under Discussion</h2>
+    <ul>
+      <li><strong>WSOM Student Assistance Task Force:</strong> a committee that meets regularly about high-support students.</li>
+      <li><strong>All-School Meeting</strong> on the Professional Expectations.</li>
+      <li><strong>A shared communication plan</strong> that loops in the applied teacher, ensemble director, Student Success Coordinator, and advisor.</li>
+      <li><strong>Shared tools:</strong> a student check-in email, an Attendance Concern Log, and a Student Success Resources statement for syllabi.</li>
+    </ul>
+    <p class="note">From the Curriculum Committee's Faculty &amp; Student Supports discussion. Nothing here is policy yet.</p>
+  </section>
+</div>
+
+</main>
+<dialog id="searchDlg" aria-label="Search the Hub">
+  <form method="dialog" class="sbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input id="q" type="search" placeholder="Search the Hub" autocomplete="off" aria-label="Search the Hub"><button class="sclose" aria-label="Close search">Close</button></form>
+  <div class="qsug" id="qsug"><span>Try</span><button type="button">CARE</button><button type="button">Navigate</button><button type="button">tutoring</button><button type="button">attendance</button><button type="button">syllabus</button><button type="button">Performance</button></div>
+  <ul id="qres"></ul>
+</dialog>
+<button type="button" id="toTop" aria-label="Back to top" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<footer><div class="wrap"><span>Wells School of Music, West Chester University</span><span class="rams">RAMS UP</span></div></footer>
+<script>
+(function(){
+  const $=id=>document.getElementById(id);
+  // Purple and Gold Tracks
+  const L=n=>["INM/VOK "+n,"Applied Music Education Lesson",2];
+  const MB=["ENS","Marching Band / Opera / Chamber Orchestra",1], CE=["ENS","Concert Ensemble",.5], NMA=["ENS","Non-Major Area Ensemble (optional)",.5,"opt"], INS=["INS","Foundations Course",1];
+  const S1=[["MUE 110","Student-Centered Learning",.5],["MUE 120","Music Education Foundations I",2],["MTC 112","Theory of Music I",3,"cmin"],["PIA 150","Piano Class I",1],["VOI 150","Voice Class",1],L(121),MB,CE,NMA,INS,INS,["FYE 100E","Music First Year Experience",3]];
+  const S8=[["MUE 431","Student Teaching I",6],["MUE 432","Student Teaching II",6]];
+  const m=(c,t,cr)=>[c,t,cr];
+  const TR={
+    gold:[S1,
+      [m("MUE 202","Music Education Foundations II",3),m("MUE 112","Improvisation for Music Educators",.5),["MTC 113","Theory of Music II",3,"cmin"],["MTC 114","Aural Activities I",2,"cmin"],m("PIA 151","Piano Class II",1),L(122),CE,NMA,INS,m("WRT 120","Effective Writing I",3)],
+      [m("MUE 210","Beginning Ensembles",.5),m("MUE 220","Music for Diverse Learners",3),["MTC 115","Aural Activities II",2,"cmin"],m("MTC 212","Theory of Music III",3),["MHL 180","Global Soundscapes",3,"cmin"],m("MTC 169","Music Technology Essentials",2),L(221),MB,CE,INS],
+      [m("MUE 212","Music Education and Social Change",.5),["MHL 280","Western Art Music I",3,"cmin"],L(222),CE,NMA,m("EDP 280","Developmental and Psychological Perspectives",3),m("CON 311/321","Conducting I (Instrumental or Choral)",1.5),INS,m("MAT","Math Gen Ed",3),m("WRT 2XX","200-Level Writing",3)],
+      [m("MUE 326","Ensemble Methods",3),m("MHL 380","Western Art Music II",3),L(321),m("CON 312/322","Conducting II (Instrumental or Choral)",1.5),CE,NMA,m("Gen Ed","Humanities",3),m("Gen Ed","Math",3)],
+      [m("MUE 300","Music Education Stage 2 Field",1),m("MUE 320","Traditional Methods",3),m("MUE 324","Music Administration and Advocacy",3),L(322),m("EDR 347/LAN 382","Literacy & Disabilities, or English Learners",3),CE,m("ENS","Chamber Ensemble",.5),m("Gen Ed","Behavioral & Social Science",3),m("Elective","Elective",1)],
+      [m("MUE 310","Music Education Stage 3 Field",1),m("MUE 322","Progressive Methods",3),m("INM/VOK 421","Degree Recital",1),CE,m("LAN 382/EDR 347","English Learners, or Literacy & Disabilities",3),m("Gen Ed","Science",3),m("Gen Ed","Interdisciplinary",3)],
+      S8],
+    purple:[S1,
+      [m("MUE 112","Improvisation for Music Educators",.5),["MTC 113","Theory of Music II",3,"cmin"],["MTC 114","Aural Activities I",2,"cmin"],m("PIA 151","Piano Class II",1),m("EDP 280","Developmental and Psychological Perspectives",3),L(122),CE,NMA,INS,m("WRT 120","Effective Writing I",3)],
+      [m("MUE 202","Music Education Foundations II",3),m("MUE 212","Music Education and Social Change",.5),["MTC 115","Aural Activities II",2,"cmin"],m("MTC 212","Theory of Music III",3),["MHL 180","Global Soundscapes",3,"cmin"],m("MTC 169","Music Technology Essentials",2),L(221),MB,CE,INS],
+      [m("MUE 210","Beginning Ensembles",.5),m("MUE 220","Music for Diverse Learners",3),["MHL 280","Western Art Music I",3,"cmin"],L(222),CE,NMA,m("CON 311/321","Conducting I (Instrumental or Choral)",1.5),INS,m("MAT","Math Gen Ed",3),m("WRT 2XX","200-Level Writing",3)],
+      [m("MUE 320","Traditional Methods",3),m("MHL 380","Western Art Music II",3),L(321),m("CON 312/322","Conducting II (Instrumental or Choral)",1.5),CE,NMA,m("Gen Ed","Humanities",3),m("Gen Ed","Math",3)],
+      [m("MUE 300","Music Education Stage 2 Field",1),m("MUE 322","Progressive Methods",3),m("MUE 326","Ensemble Methods",3),L(322),m("EDR 347/LAN 382","Literacy & Disabilities, or English Learners",3),CE,m("ENS","Chamber Ensemble",.5),m("Gen Ed","Behavioral & Social Science",3),m("Elective","Elective",1)],
+      [m("MUE 310","Music Education Stage 3 Field",1),m("MUE 324","Music Administration and Advocacy",3),m("INM/VOK 421","Degree Recital",1),CE,m("LAN 382/EDR 347","English Learners, or Literacy & Disabilities",3),m("Gen Ed","Science",3),m("Gen Ed","Interdisciplinary",3)],
+      S8]
+  };
+  // Updated Gold and Purple Course Plans (B.M. Music Education, updated plan of study)
+  const FYE=["FYE 100E","Music First Year Experience",3,"cmin"], CH=["ENS","Chamber Ensemble",.5];
+  const S1n=[FYE,["MTC 112","Theory of Music I",3],["PIA 150","Piano Class I",1],["VOI 150","Voice Class",1],L(121),MB,CE,NMA,INS,INS,["MUE 110","Student-Centered Learning",.5],["MUE 120","Music Ed Foundations I",2]];
+  TR.gold27=[S1n,
+    [["MTC 113","Theory of Music II",3],["MTC 114","Aural Activities I",2],["PIA 151","Piano Class II",1],L(122),CE,NMA,INS,["FYW 120/123","English Composition",3],["MUE 112","Improvisation for Music Educators",.5],["MUE 202","Music Ed Foundations II",3]],
+    [["MTC 212","Theory of Music III",3],["MTC 115","Aural Activities II",2],["MHL 180","Global Soundscapes",3],["MTC 169","Music Technology Essentials",2],L(221),MB,CE,INS,["MUE 210","Beginning Ensembles",.5],["MUE 220","Music for Diverse Learners",3]],
+    [["MHL 280","Western Art Music I",3],L(222),CE,INS,["MAT","Math Gen Ed",3],["FYW 200","200-Level Writing",3],NMA,["MUE 212","Music for Social Change",.5],["EDP 280","Dev & Psych Perspectives in Education",3]],
+    [["MHL 380","Western Art Music II",3],L(321),CE,NMA,["CLS/LIT 165","Humanities (Literature)",3],["MAT","Math Gen Ed",3],["CON 311/321","Conducting I",1.5],["MUE 326","Ensemble Methods",3]],
+    [L(322),CE,CH,["PSY 100","Behavioral & Social Science",3],["EDR 347/LAN 382","Literacy & Disabilities, or English Learners",3],["CON 312/322","Conducting II",1.5],["MUE 320","Traditional Methods",3],["MUE 324","Music Administration and Advocacy",3],["MUE 300","Music Education Stage 2 Field",1]],
+    [["INM/VOK 421","Degree Recital",1],CE,["LAN 382/EDR 347","English Learners, or Literacy & Disabilities",3],["Gen Ed","Science",3],["Elective","Electives",5],["MUE 322","Progressive Methods",3],["MUE 310","Music Education Stage 3 Field",1]],
+    S8];
+  TR.purple27=[S1n,
+    [["MTC 113","Theory of Music II",3],["MTC 114","Aural Activities I",2],["PIA 151","Piano Class II",1],L(122),CE,NMA,INS,["FYW 120/123","English Composition",3],["MUE 112","Improvisation for Music Educators",.5],["EDP 280","Dev & Psych Perspectives in Education",3]],
+    [["MTC 212","Theory of Music III",3],["MTC 115","Aural Activities II",2],["MHL 180","Global Soundscapes",3],["MTC 169","Music Technology Essentials",2],L(221),MB,CE,INS,["MUE 212","Music for Social Change",.5],["MUE 202","Music Ed Foundations II",3]],
+    [["MHL 280","Western Art Music I",3],L(222),CE,INS,["MAT","Math Gen Ed",3],["FYW 200","200-Level Writing",3],NMA,["CON 311/321","Conducting I",1.5],["MUE 210","Beginning Ensembles",.5],["MUE 220","Music for Diverse Learners",3]],
+    [["MHL 380","Western Art Music II",3],L(321),CE,NMA,["CLS/LIT 165","Humanities (Literature)",3],["MAT","Math Gen Ed",3],["CON 312/322","Conducting II",1.5],["MUE 320","Traditional Methods",3]],
+    [L(322),CE,CH,["PSY 100","Behavioral & Social Science",3],["EDR 347/LAN 382","Literacy & Disabilities, or English Learners",3],["Elective","Electives",2],["MUE 326","Ensemble Methods",3],["MUE 322","Progressive Methods",3],["MUE 300","Music Education Stage 2 Field",1]],
+    [["INM/VOK 421","Degree Recital",1],CE,["LAN 382/EDR 347","English Learners, or Literacy & Disabilities",3],["Gen Ed","Science",3],["Elective","Electives",3],["MUE 324","Music Administration and Advocacy",3],["MUE 310","Music Education Stage 3 Field",1]],
+    S8];
+  let planVer="cur", curTrack="gold";
+  const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+
+  function drawPlan(track){ curTrack=track;
+    const sems=TR[track+(planVer==="27"?"27":"")], g=$("planGrid"); let html="";
+    $("cminLabel").textContent=planVer==="27"?"C or Higher Required":"C- Minimum";
+    $("verNote").textContent=planVer==="27"?"This is the plan of study that takes effect in Fall 2027. Electives grow to 5 credits, MUE 322 covers the Interdisciplinary requirement, English composition becomes FYW, and FYE 100E needs a C or higher.":"This is the current official course plan from the WCU Undergraduate Catalog.";
+    for(let y=0;y<4;y++){
+      html+='<div class="year"><h3>Year '+(y+1)+'</h3>';
+      for(let s=0;s<2;s++){
+        const i=y*2+s, list=sems[i], tot=list.reduce((a,c)=>a+c[2],0);
+        html+='<div class="sem"><header><span>Semester '+(i+1)+(s===0?' · Fall':' · Spring')+'</span><b>'+tot+' cr</b></header><ul>'+
+          list.map(c=>{const tc=/^(FYW 12|WRT 120)/.test(c[0])||c[0]==="MAT"||c[0]==="CLS/LIT 165"||(c[0]==="Gen Ed"&&(c[1]==="Math"||c[1]==="Humanities"));const cls=[c[0].startsWith("MUE")?"mue":"",c[3]||"",tc?"tc":""].join(" ").trim();return '<li class="'+cls+'"><span class="c">'+esc(c[0])+'</span><span>'+esc(c[1]==='Humanities'?'Humanities (Literature)':c[1])+(tc?' <span class="tcb">Candidacy</span>':'')+'</span><span class="cr">'+c[2]+'</span></li>'}).join("")+'</ul>'+(i===4?'<div class="checkpoint cp-in"><strong>Candidacy checkpoint</strong><span>2.8 Conditional or 3.0 Full cumulative GPA by the end of Semester 5</span></div>':'')+'</div>';
+      }
+      html+='</div>';
+      
+    }
+    g.innerHTML=html;
+    document.querySelectorAll(".seg button").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.track===track)));
+    try{localStorage.setItem("mue-track",track)}catch(e){}
+  }
+  document.querySelectorAll(".seg button").forEach(b=>b.addEventListener("click",()=>drawPlan(b.dataset.track)));
+  let saved="gold"; try{const t=localStorage.getItem("mue-track"); if(t==="purple"||t==="gold") saved=t;}catch(e){}
+  drawPlan(saved);
+
+  // plan version toggle
+  document.querySelectorAll(".vseg button").forEach(b=>b.addEventListener("click",()=>{ planVer=b.dataset.ver; document.querySelectorAll(".vseg button").forEach(x=>x.setAttribute("aria-pressed",String(x===b))); drawPlan(curTrack); setTracks(true); }));
+
+  // collapsible tracks
+  function setTracks(open){ $("trackBody").hidden=!open; $("trackToggle").setAttribute("aria-expanded",String(open)); $("trackToggle").textContent=open?"Hide the Four-Year Plan ▴":"Show the Four-Year Plan ▾"; }
+  $("trackToggle").addEventListener("click",()=>setTracks($("trackBody").hidden));
+  $("trackHide").addEventListener("click",()=>{ setTracks(false); $("p-tracks").scrollIntoView({block:"start"}); });
+  document.querySelectorAll(".seg button").forEach(b=>b.addEventListener("click",()=>setTracks(true)));
+
+  // calendar
+  const EV=[
+    ["2026-11-24",null,"support","Academic Wellness Check invitations","Watch your WCU email for an invitation and schedule your check."],
+    ["2026-11-25","2026-11-29","academic","Thanksgiving Break","No classes. University closed 11/26."],
+    ["2026-11-30",null,"academic","Last day of part-of-term withdrawal",null],
+    ["2026-11-30","2026-12-11","support","Academic Wellness Checks","15 minutes with a program leader about where you stand."],
+    ["2026-12-07",null,"academic","Last day of fall classes",null],
+    ["2026-12-08","2026-12-12","academic","Fall final exams",null],
+    ["2026-12-16",null,"academic","Fall grades official","Re-check where you stand with the GPA calculator."],
+    ["2026-12-24","2027-01-01","academic","Holiday Break","University closed."],
+    ["2027-01-04",null,"deadline","Clearances due","For Spring 2027 field experience and Fall 2027 student teaching."],
+    ["2027-01-19",null,"academic","First day of spring classes",null],
+    ["2027-01-20",null,"deadline","PASSHE Foundation Spring Scholarships close","Up to $2,000 for full-time students."],
+    ["2027-01-26",null,"academic","Last day to add or drop a course",null],
+    ["2027-02-01",null,"deadline","2027–28 General Scholarship Application opens","Opens in February. Apply every year."],
+    ["2027-03-08","2027-03-14","academic","Spring Break","No classes."],
+    ["2027-03-23",null,"academic","Last day to withdraw from a course","Also the last day to elect audit or pass/fail."],
+    ["2027-05-03",null,"academic","Last day of spring classes",null],
+    ["2027-05-03",null,"deadline","Clearances due for Summer 2027 field experience",null],
+    ["2027-05-04","2027-05-08","academic","Spring final exams",null],
+    ["2027-05-10",null,"support","Next Academic Wellness Check","End of spring semester. Watch your email for the invitation."]
+  ];
+  const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"], MONL=["January","February","March","April","May","June","July","August","September","October","November","December"];
+  const pd=s=>{const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+  const fmt=(a,b)=>{const A=pd(a); if(!b) return MON[A.getMonth()]+" "+A.getDate(); const B=pd(b); return MON[A.getMonth()]+" "+A.getDate()+"–"+(A.getMonth()===B.getMonth()?"":MON[B.getMonth()]+" ")+B.getDate();};
+  let calF="all", showPast=false;
+  function drawCal(){
+    const today=new Date(); today.setHours(0,0,0,0);
+    let nextFound=false, html="", cur="";
+    const rows=EV.filter(e=>calF==="all"||e[2]===calF);
+    rows.forEach(e=>{
+      const end=pd(e[1]||e[0]), past=end<today;
+      if(past&&!showPast) return;
+      let isNext=false; if(!past&&!nextFound){isNext=true;nextFound=true;}
+      const s=pd(e[0]), key=s.getFullYear()+"-"+s.getMonth();
+      if(key!==cur){ if(cur) html+="</ul></div>"; html+='<div><h3>'+MONL[s.getMonth()]+' '+s.getFullYear()+'</h3><ul>'; cur=key; }
+      html+='<li class="'+e[2]+(past?' past':'')+(isNext?' next':'')+'"><span class="when">'+fmt(e[0],e[1])+'</span><span class="what"><strong>'+e[3]+'</strong>'+(isNext?'<span class="flag">Next up</span>':'')+(e[4]?'<span>'+e[4]+'</span>':'')+'</span></li>';
+    });
+    if(cur) html+="</ul></div>";
+    $("calList").innerHTML=html||'<p class="note">No upcoming dates in this view.</p>';
+    $("calPast").textContent=showPast?"Hide past dates":"Show past dates";
+  }
+  document.querySelectorAll(".filters button").forEach(b=>b.addEventListener("click",()=>{calF=b.dataset.f; document.querySelectorAll(".filters button").forEach(x=>x.setAttribute("aria-pressed",String(x===b))); drawCal();}));
+  $("calPast").addEventListener("click",()=>{showPast=!showPast; drawCal();});
+  drawCal();
+  // home: next three dates
+  (function(){ const t=new Date(); t.setHours(0,0,0,0); const up=EV.filter(e=>pd(e[1]||e[0])>=t).slice(0,3);
+    $("homeNext").innerHTML=up.length?'<ul>'+up.map((e,i)=>'<li class="'+e[2]+(i===0?' next':'')+'"><span class="when">'+fmt(e[0],e[1])+'</span><span class="what"><strong>'+e[3]+'</strong>'+(i===0?'<span class="flag">Next up</span>':'')+(e[4]?'<span>'+e[4]+'</span>':'')+'</span></li>').join('')+'</ul>':'<p class="note">No upcoming dates. Check the Calendar tab.</p>'; })();
+
+  // WSOM 2026-27 season (from the season brochure)
+  const VEN={mwa:"Madeleine Wing Adler Theatre",ware:"Ware Family Recital Hall",pal:"Philips Autograph Library",asp:"Asplundh Concert Hall",windish:"Windish Studios, 4 W. Prescott Alley",turks:"Turks Head Wines, 120 N. Church St.",farrell:"Farrell Stadium"};
+  const AREAS=[["fac","Faculty Recitals"],["band","Wind Bands"],["choir","Choirs"],["orch","Orchestras"],["jazz","Jazz"],["perc","Percussion"],["small","Small Ensembles & Honors Recitals"],["opera","Opera"],["new","New Music, Theory & History"],["march","Marching Band"],["special","School-Wide & Guest Artists"]];
+  const SE=[
+    ["2026-09-01","7:30 PM","fac","Daniel Cherry, trombone","mwa"],
+    ["2026-09-10","7:30 PM","jazz","Jazz Faculty Concert & Jam Session","windish"],
+    ["2026-09-11","7:30 PM","special march jazz orch","10th Annual Concert on the Quad","Academic Quad"],
+    ["2026-09-12","6:00 PM","march","Football vs. IUP","farrell"],
+    ["2026-09-14","7:30 PM","fac","Gloria Galante, harp","ware"],
+    ["2026-09-16","","jazz","Criterions at the MontCo Jazz Festival","Rivet, Pottstown"],
+    ["2026-09-19","","march","USBands Competition","Spring-Ford High School"],
+    ["2026-09-20","3:00 PM","fac","Carl Cranmer, piano","ware"],
+    ["2026-09-23","7:30 PM","orch","Chamber Strings","pal"],
+    ["2026-09-25","All day","choir","High School Honor Choir Festival","asp"],
+    ["2026-09-26","10:00 AM","march","Homecoming Parade","North Campus"],
+    ["2026-09-26","2:00 PM","march","Homecoming Game vs. Millersville","farrell"],
+    ["2026-09-27","3:00 PM","band","Wind Ensemble & Wind Symphony: An American Hymnsong","asp"],
+    ["2026-09-28","7:30 PM","special perc","Guest Artist Recital: John Lane & Allen Otte, percussion","ware"],
+    ["2026-10-02","7:30 PM","orch","Symphony Orchestra: WCUSO Celebrates America","asp"],
+    ["2026-10-04","12:00 PM","march","Collegiate Marching Band Festival","J. Birney Crum Stadium, Allentown"],
+    ["2026-10-06","11:00 AM","jazz","Jazz Lecture Series: Orrin Evans","ware"],
+    ["2026-10-08","7:30 PM","band","Chamber Winds: Classic Scenes","ware"],
+    ["2026-10-10","6:00 PM","march","Football vs. Shepherd","farrell"],
+    ["2026-10-17","4:00 PM","jazz","Criterions at the Media Arts Council Jazz Festival","Media, PA"],
+    ["2026-10-17","6:00 PM","march","Football vs. Lackawanna","farrell"],
+    ["2026-10-19","5:00 PM","new","Wilkinson Lecture: Dr. Steven Zohn","ware"],
+    ["2026-10-20","7:30 PM","choir","Fall Choral Festival: Jubilate","asp"],
+    ["2026-10-23","7:30 PM","choir","Concert Choir & Mastersingers: A Spirit Departs","mwa"],
+    ["2026-10-25","3:00 PM","band","Wind Ensemble: The Repertoire Concert","mwa"],
+    ["2026-10-27","7:30 PM","small","Vocal Honors Recital","ware"],
+    ["2026-10-28","7:00 PM","march","West Chester Halloween Parade","Downtown West Chester"],
+    ["2026-10-29","6:00 PM","jazz","WSOM Fall Student Showcase","turks"],
+    ["2026-10-31","","march","USBands PA State Championships","Downingtown"],
+    ["2026-11-03","11:00 AM","special","Sophomore Instrumental Scholarship Competition","ware"],
+    ["2026-11-03","7:30 PM","special new","Guest Artist Recital: Suzanne Savoy with Mark Rimple","ware"],
+    ["2026-11-04","7:30 PM","small","Keyboard Honors Recital","ware"],
+    ["2026-11-05","7:30 PM","new","New Music at WCU: Network for New Music","ware"],
+    ["2026-11-06","7:30 PM","jazz","100 Years of Jazz Welcome Concert: Criterions & Statesmen","asp"],
+    ["2026-11-07","2:00 PM","jazz","Stefon Harris Masterclass","pal"],
+    ["2026-11-07","2:00 PM","march","Football vs. Shippensburg","farrell"],
+    ["2026-11-07","6:30 PM","jazz","A Dance Soiree: Celebrating 100 Years of Jazz","Sciences & Engineering Building",1],
+    ["2026-11-08","3:00 PM","jazz","100th Anniversary Celebration featuring Stefon Harris","asp",1],
+    ["2026-11-09","7:30 PM","fac","Karen Dannessa, clarinet","pal"],
+    ["2026-11-10","7:30 PM","small","Trumpet Ensemble","mwa"],
+    ["2026-11-11","","march","Bands of America Grand Nationals (through 11/14)","Lucas Oil Stadium, Indianapolis"],
+    ["2026-11-13","7:30 PM","opera","Opera Theatre: Cabildo","asp",1],
+    ["2026-11-14","3:00 PM","opera","Opera Theatre: Cabildo","asp",1],
+    ["2026-11-16","7:30 PM","orch","Chamber Strings","ware"],
+    ["2026-11-17","11:00 AM","jazz","Jazz Lecture Series: Tim Warfield","ware"],
+    ["2026-11-17","7:30 PM","small","Woodwind Chamber Recital","ware"],
+    ["2026-11-18","7:30 PM","jazz","Fall Jazz Combo Showcase","windish"],
+    ["2026-11-19","7:30 PM","jazz choir","Vocal Jazz & Latin Jazz","mwa"],
+    ["2026-11-21","7:30 PM","orch","Symphony Orchestra: A Portrait of Prokofiev","mwa"],
+    ["2026-11-22","3:00 PM","band","Liberty Youth Wind Symphony","mwa"],
+    ["2026-11-22","7:00 PM","band","Wind Symphony & Concert Band: Dance Atlas","mwa"],
+    ["2026-11-23","7:00 PM","small","Brass Ensembles","mwa"],
+    ["2026-11-24","11:00 AM","jazz","Jazz Studies Combo Recital","ware"],
+    ["2026-11-24","7:30 PM","perc","Percussion Ensemble","mwa"],
+    ["2026-11-30","7:30 PM","jazz","Statesmen: Saxophone Colossus, a Sonny Rollins Tribute","mwa"],
+    ["2026-12-02","7:30 PM","small","Trilovati Flute Ensemble","mwa"],
+    ["2026-12-03","11:00 AM","special","WSOM Fall Convocation Recital","mwa"],
+    ["2026-12-03","2:30 PM","band","Chamber Winds","ware"],
+    ["2026-12-03","7:30 PM","fac","Quartet-in-Residence: Dali Quartet","pal"],
+    ["2026-12-03","7:30 PM","new","Studio Music Ensemble","mwa"],
+    ["2026-12-04","","march","West Chester Old Fashioned Christmas Parade","Downtown West Chester"],
+    ["2026-12-05","3:00 & 7:30 PM","special orch choir jazz","105th Annual Holiday Program","asp",1],
+    ["2026-12-06","3:00 PM","band","Wind Ensemble: Midwest Clinic Preview","mwa"],
+    ["2026-12-06","7:30 PM","new","Collegium Musicum","ware"],
+    ["2026-12-17","10:30 AM","band","Wind Ensemble at the Midwest Clinic","McCormick Place, Chicago"],
+    ["2027-01-25","7:30 PM","fac perc","Tim Sestrick, percussion","ware"],
+    ["2027-01-29","","band","NBA High School Wind Band Symposium (through 1/30)","mwa"],
+    ["2027-02-01","7:30 PM","fac","Jacob Kelberman, guitar","mwa"],
+    ["2027-02-06","3:00 PM","fac","Quartet-in-Residence: Dali Quartet","pal"],
+    ["2027-02-07","3:00 PM","fac","Stephen Ng, tenor, with Matthew Lau, percussion","mwa"],
+    ["2027-02-12","7:30 PM","choir","Mastersingers & Concert Choir: Metamorphoses","mwa"],
+    ["2027-02-15","7:30 PM","fac","Kimberly Reighley, flute","pal"],
+    ["2027-02-18","7:30 PM","band","Concert Band & Chamber Winds with composer Kevin Day","mwa"],
+    ["2027-02-21","3:00 PM","band","Wind Ensemble & Wind Symphony: The Composer Concert","mwa"],
+    ["2027-02-22","7:30 PM","fac perc","Ralph Sorrentino, percussion","mwa"],
+    ["2027-02-23","7:30 PM","choir","Winter Choral Festival","mwa"],
+    ["2027-02-24","7:30 PM","orch","Chamber Orchestra","ware"],
+    ["2027-02-26","7:30 PM","choir","Concert Choir on tour","First Presbyterian Church, Moorestown, NJ"],
+    ["2027-02-28","3:00 PM","orch","Symphony Orchestra: Concerto Competition Winners","mwa"],
+    ["2027-03-01","7:30 PM","fac","In Young Lee, soprano","mwa"],
+    ["2027-03-02","11:00 AM","jazz","Jazz Lecture Series: Tyshawn Sorey","ware"],
+    ["2027-03-02","7:30 PM","fac","Ovidiu Marinescu, cello","mwa"],
+    ["2027-03-04","6:00 PM","jazz","WSOM Spring Student Showcase","turks"],
+    ["2027-03-11","All day","band","Philadelphia Wind Band Festival","asp"],
+    ["2027-03-17","12:00 PM","jazz","Jazz Festival: Student Showcase","mwa"],
+    ["2027-03-17","7:30 PM","jazz fac","Jazz Festival: Faculty Jazz Concert","mwa"],
+    ["2027-03-18","12:00 PM","jazz","Jazz Festival: Statesmen","mwa"],
+    ["2027-03-18","7:30 PM","jazz","Jazz Festival: Chamber Pops with Danielle Angrand & Tim Warfield","mwa"],
+    ["2027-03-19","7:30 PM","jazz","Jazz Festival: Helen Sung with the Criterions","mwa",1],
+    ["2027-03-20","10:00 AM","jazz","Jazz Festival: High School Jazz Festival","mwa"],
+    ["2027-03-21","3:00 PM","band","Wind Ensemble: East Meets West Invitational","mwa"],
+    ["2027-03-23","7:30 PM","new","New Music at WCU","ware"],
+    ["2027-03-30","11:00 AM","special","Freshman Instrumental Scholarship Competition","ware"],
+    ["2027-04-01","7:30 PM","small","Trilovati Flute Ensemble","mwa"],
+    ["2027-04-04","3:00 PM","new choir","New Music at WCU: Variant 6","ware"],
+    ["2027-04-05","7:30 PM","fac","Mark Rimple, lute","ware"],
+    ["2027-04-06","6:30 PM","new","Wilkinson Lecture: Dr. Monique Ingalls","ware"],
+    ["2027-04-06","7:30 PM","choir","Spring Choral Festival","mwa"],
+    ["2027-04-07","7:30 PM","small","Woodwind Chamber Recital","ware"],
+    ["2027-04-08","7:30 PM","small","Vocal Honors Recital","ware"],
+    ["2027-04-09","7:30 PM","jazz perc","Sounds of the Caribbean: Latin Jazz & Steel Band","mwa"],
+    ["2027-04-11","3:00 PM","band","Liberty Youth Wind Symphony","asp"],
+    ["2027-04-11","7:00 PM","band","Wind Symphony & Concert Band","asp"],
+    ["2027-04-13","7:30 PM","perc","Percussion Ensemble & High School Honors Percussion","mwa"],
+    ["2027-04-14","7:30 PM","new","NOW Music Society","ware"],
+    ["2027-04-15","7:30 PM","small","Keyboard Honors Recital","ware"],
+    ["2027-04-18","3:00 PM","fac","Igor Resnianski, piano","pal"],
+    ["2027-04-19","7:30 PM","jazz","Spring Jazz Combo Showcase","windish"],
+    ["2027-04-23","7:30 PM","orch choir","Masterworks: Symphony Orchestra & Combined Choirs","asp"],
+    ["2027-04-25","3:00 PM","band","Wind Ensemble: American Icons","mwa"],
+    ["2027-04-25","7:00 PM","small","Brass Ensembles","mwa"],
+    ["2027-04-27","11:00 AM","jazz","Jazz Studies Combo Recital","ware"],
+    ["2027-04-27","7:30 PM","jazz","Statesmen: Charles Mingus & His Legacy","mwa"],
+    ["2027-04-28","3:00 PM","band","Chamber Winds","mwa"],
+    ["2027-04-28","7:30 PM","new","Studio Music Ensemble","mwa"],
+    ["2027-04-29","11:00 AM","special","WSOM Spring Convocation Recital","mwa"],
+    ["2027-04-29","7:00 PM","small","Trumpet Ensemble","mwa"],
+    ["2027-04-30","7:30 PM","jazz","Criterions featuring Peter Evans","mwa"],
+    ["2027-05-01","7:30 PM","opera","Opera Theatre: Semele","asp",1],
+    ["2027-05-02","3:00 PM","opera","Opera Theatre: Semele","asp",1],
+    ["2027-05-02","7:30 PM","new","Collegium Musicum","ware"],
+    ["2027-08-21","1:00 PM","march","Marching Band Family & Friends Preview","farrell"]
+  ];
+  let seF="all", sePast=false;
+  const seChips=$("seChips");
+  seChips.innerHTML='<button type="button" data-a="all" aria-pressed="true">All Areas</button>'+AREAS.map(a=>'<button type="button" data-a="'+a[0]+'" aria-pressed="false">'+a[1]+'</button>').join("");
+  const AL=Object.fromEntries(AREAS);
+  function drawSE(){
+    const today=new Date(); today.setHours(0,0,0,0);
+    let html="", cur="", n=0;
+    SE.forEach(e=>{
+      if(seF!=="all" && !e[2].split(" ").includes(seF)) return;
+      const d=pd(e[0]), past=d<today; if(past&&!sePast) return;
+      const key=d.getFullYear()+"-"+d.getMonth();
+      if(key!==cur){ if(cur) html+="</ul></div>"; html+='<div><h3>'+MONL[d.getMonth()]+' '+d.getFullYear()+'</h3><ul>'; cur=key; }
+      const a=e[2].split(" ")[0], v=VEN[e[4]]||e[4];
+      html+='<li class="ev'+(past?' past':'')+'"><span class="when"><b>'+["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][d.getDay()]+'</b> '+MON[d.getMonth()]+' '+d.getDate()+'</span><span class="what"><strong>'+e[3]+'</strong>'+(e[5]?'<span class="tix">Ticketed</span>':'')+'<span>'+(e[1]?e[1]+' · ':'')+v+'</span><span class="area">'+AL[a]+'</span></span></li>';
+      n++;
+    });
+    if(cur) html+="</ul></div>";
+    $("seList").innerHTML=html||'<p class="note">No upcoming events in this area. Show past events or pick another area.</p>';
+    $("seCount").textContent=n+" event"+(n===1?"":"s");
+    $("sePast").textContent=sePast?"Hide past events":"Show past events";
+  }
+  seChips.addEventListener("click",e=>{const b=e.target.closest("button"); if(!b) return; seF=b.dataset.a; seChips.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b))); drawSE();});
+  $("sePast").addEventListener("click",()=>{sePast=!sePast; drawSE();});
+  drawSE();
+
+})();
+</script>
+
+<script>
+(function(){
+  const $=id=>document.getElementById(id), HUB="https://wcupa-wells.github.io/mue/";
+  const views=["home","support","majors","depts","curriculum","calendar","syllabus","suggest"];
+  function show(){ let v=(location.hash||"#home").slice(1); if(!views.includes(v)) v="home";
+    views.forEach(n=>{$("v-"+n).hidden=(n!==v)});
+    document.querySelectorAll(".tab").forEach(t=>{ if(t.dataset.v===v) t.setAttribute("aria-current","page"); else t.removeAttribute("aria-current"); });
+    window.scrollTo(0,0); }
+  window.addEventListener("hashchange",show); show();
+  document.querySelectorAll(".jump button").forEach(b=>b.addEventListener("click",()=>{ const el=$(b.dataset.to); if(el) el.scrollIntoView({block:"start"}); }));
+  document.addEventListener("click",e=>{ const a=e.target.closest("[data-jump]"); if(!a) return; const v=a.getAttribute("href");
+    if(a.dataset.major) $("gArea").value=a.dataset.major;
+    if(a.dataset.topic){ $("gText").value=a.dataset.topic; drawG(); }
+    if(v&&v.startsWith("#")&&location.hash!==v) location.hash=v; e.preventDefault();
+    setTimeout(()=>{ const el=$(a.dataset.jump); if(el) el.scrollIntoView({block:"start"}); if(a.dataset.topic||a.dataset.major) $("gText").focus({preventScroll:true}); },60); });
+  // collapsible sections
+  const secs=[...document.querySelectorAll(".view section")].filter(s=>!s.closest("#v-home")&&s.querySelector(":scope > h2"));
+  function setSec(s,open){ s.classList.toggle("closed",!open); s.querySelector(":scope > h2").setAttribute("aria-expanded",String(open)); }
+  secs.forEach(s=>{ const h=s.querySelector(":scope > h2"), body=document.createElement("div"); body.className="sec-body";
+    while(h.nextSibling) body.appendChild(h.nextSibling); s.appendChild(body); s.classList.add("collapsible"); h.setAttribute("role","button"); h.tabIndex=0;
+    h.addEventListener("click",()=>setSec(s,s.classList.contains("closed")));
+    h.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); setSec(s,s.classList.contains("closed")); } }); });
+  document.querySelectorAll(".view").forEach(v=>{ const list=secs.filter(s=>s.closest(".view")===v); if(!list.length) return; list.forEach((s,i)=>setSec(s,i===0));
+    const j=v.querySelector(".jump"); if(!j||list.length<2) return; const b=document.createElement("button"); b.type="button"; b.className="xall"; b.textContent="Expand all";
+    b.addEventListener("click",()=>{ const open=list.some(s=>s.classList.contains("closed")); list.forEach(s=>setSec(s,open)); b.textContent=open?"Collapse all":"Expand all"; }); j.appendChild(b); });
+  const _siv=Element.prototype.scrollIntoView;
+  Element.prototype.scrollIntoView=function(...a){ const s=this.closest&&this.closest(".collapsible"); if(s&&s.classList.contains("closed")) setSec(s,true); return _siv.apply(this,a); };
+
+  function copy(text,ta,st,ok){ navigator.clipboard.writeText(text).then(()=>{$(st).textContent=ok;}).catch(()=>{ if(ta){const t=$(ta);t.focus();t.select();} $(st).textContent="Selected. Press Ctrl+C or Cmd+C to copy."; }); }
+  function list(a){ return a.length<2?a.join(""):a.slice(0,-1).join(", ")+(a.length>2?",":"")+" and "+a[a.length-1]; }
+  // check-in email
+  function build(){
+    const name=$("xName").value.trim()||"[First name]", course=$("xCourse").value.trim()||"[course]", me=$("xMe").value.trim()||"[Your name]";
+    const cs=[...document.querySelectorAll("#xConcerns input:checked")].map(i=>i.value), note=$("xNote").value.trim(), major=$("xMajor").value;
+    const cc=[...document.querySelectorAll("#xCcs input:checked")].map(i=>i.value).concat($("xMore").value.split(/[,;\s]+/).filter(x=>/@/.test(x)));
+    const ssc=cc.includes("AHiloski-Fowler@wcupa.edu");
+    const body="Hi "+name+",\n\nThis is a check-in sent through the WSOM Student Support Hub. Faculty use it when a student may need support. It is not a disciplinary notice."
+      +(cc.length?" The people copied on this email are part of your support team"+(ssc?", including Dr. Ann Hiloski-Fowler, our Student Success Coordinator":"")+".":"")+"\n\n"
+      +"Course or ensemble: "+course+(major?"\nMajor: "+major:"")+"\n"
+      +(cs.length?"What I've noticed:\n"+cs.map(c=>"- "+c).join("\n")+"\n":"")
+      +(note?"\n"+note+"\n":"")
+      +"\nWhat happens next: please reply to this email or come to my student consultation hours this week, so we can make a plan together."+(ssc?" Dr. Hiloski-Fowler may also reach out to you.":"")
+      +"\n\nBest,\n"+me;
+    return {to:$("xEmail").value.trim(),subject:"WSOM Student Support Check-In: "+course,body,cc};
+  }
+  function draw(){ const m=build(); $("xMsg").value="To: "+(m.to||"[student]@wcupa.edu")+(m.cc.length?"\nCc: "+m.cc.join(", "):"")+"\nSubject: "+m.subject+"\n\n"+m.body;
+    $("xMail").href="mailto:"+encodeURIComponent(m.to)+"?"+(m.cc.length?"cc="+encodeURIComponent(m.cc.join(","))+"&":"")+"subject="+encodeURIComponent(m.subject)+"&body="+encodeURIComponent(m.body); }
+  ["xName","xEmail","xCourse","xMore","xMe","xNote"].forEach(id=>$(id).addEventListener("input",draw));
+  ["xConcerns","xCcs","xMajor"].forEach(id=>$(id).addEventListener("change",draw));
+  $("xCopy").addEventListener("click",()=>copy($("xMsg").value,"xMsg","xStatus","Copied. Paste it into a new Outlook email."));
+  $("xMail").addEventListener("click",()=>{ $("xStatus").textContent="If no message opened, use Copy email instead."; });
+  $("xClear").addEventListener("click",()=>{ ["xName","xEmail","xCourse","xMore","xNote"].forEach(id=>$(id).value=""); $("xMajor").value=""; document.querySelectorAll("#xConcerns input").forEach(i=>i.checked=false); $("xStatus").textContent=""; draw(); });
+  draw();
+  // sample course plans
+  const PLANS=[{"name":"Music Therapy","url":"https://catalog.wcupa.edu/undergraduate/school-of-music/music-education-therapy/music-therapy-bm/","total":120,"sems":[["Semester 1",[["MPT 101","Intro to Music Therapy",1],["MTC 112","Theory of Music I",3],["VOK 111 or INM 111","Applied Lesson",1.5],["PIA 150","Piano Class I",1],["VOI 150","Voice Class",1],["INS 295","Guitar Class I",1],["WRT 120","Effective Writing I",3],["FYE 100X","First Year Experience",3],["","Major Ensemble",1],["","Recital Attendance",""]]],["Semester 2",[["MPT 240","Fundamentals of Music Therapy",3],["MTC 113","Theory of Music II",3],["MTC 114","Aural Activities I",2],["VOK 112 or INM 112","Applied Lesson",1.5],["PIA 151","Piano Class II",1],["INS 195","Percussion Techniques",1],["INS 296","Guitar Class II",1],["PSY 100","Introduction to Psychology",3],["","Major Ensemble",1],["","Recital Attendance",""]]],["Summer after Year 1",[["","Clearances and liability insurance",""]]],["Semester 3",[["MTC 115","Aural Activities II",2],["MTC 212","Theory of Music III",3],["MHL 180","Global Soundscapes: Music, History, and Society",3],["VOK 211 or INM 211","Applied Lesson",1.5],["MUE 220","Music for Diverse Learners",3],["MPT 192","Functional Music Skills (Piano/Voice)",1],["MPT 331","Music Therapy Principles I",3],["","Major Ensemble",1],["","Free Elective",0.5],["","Recital Attendance",""]]],["Semester 4",[["MTC 214","Aural Activities III",2],["MHL 280","Western Art Music I",3],["VOK 212 or INM 212","Applied Lesson",1.5],["MPT 193","Functional Music Skills (Guitar/Voice)",1],["MPT 332","Music Therapy Principles II",3],["MAT 121 or MAT 125","Introduction to Statistics",3],["WRT 2XX","200-Level Writing Course",3],["","Major Ensemble",1],["","MT Clinical Music Skills Evaluation 1",""],["","Recital Attendance",""]]],["Semester 5",[["MPT 194","Functional Music Skills (Voice)",1],["MPT 300 or MPT 302","Music Therapy Research or Telehealth",1],["MPT 301","Music Therapy Technology",1],["MPT 333","Music Therapy Principles III",3],["MHL 380","Western Art Music II",3],["PSY 210","Developmental Psychology: Lifespan",3],["BIO 100 or BIO 110","Basic Biological Science or General Biology I",3],["VOK 311 or INM 311","Applied Lesson",1.5],["","Major Ensemble",1],["","MT Clinical Music Skills Evaluation 1 retake, if needed",""],["","Level 2 Music Therapy Fieldwork Application",""],["","Recital Attendance",""]]],["Semester 6",[["MPT 431","Pre-Internship I",3],["MPT 191","Clinical Music Improvisation",1],["MTC 250","Music and the Mind",2],["PSY 375","Psychopathology",3],["VOK 312 or INM 312","Applied Lesson",1.5],["CON 311 or CON 321","Conducting I",1.5],["","Major Ensemble",1],["","Interdisciplinary Gen Ed",3],["","MT Clinical Music Skills Evaluation 2",""],["","Recital Attendance",""]]],["Semester 7",[["MPT 300 or MPT 302","Music Therapy Research or Telehealth",1],["MPT 432","Pre-Internship II",3],["BIO 259","Human Anatomy and Physiology I",4],["","Humanities Gen Ed",3],["","Free Elective",3],["","Free Elective",3],["","MT Clinical Music Skills Evaluation 2 retake, if needed",""]]],["Semester 8",[["MPT 492","Music Therapy Internship I",1]]],["Summer Session I",[["MPT 493","Music Therapy Internship II",1]]]]},{"name":"Instrumental Performance","url":"https://catalog.wcupa.edu/undergraduate/school-of-music/instrumental-music/instrumental-performance-bm/","total":120,"sems":[["Semester 1",[["MTC 112","Theory of Music I",3],["MTC 168","Audio Recording Essentials",1],["INM 131","Applied Music Performance Lesson",3],["PIA 150","Piano Class I",1],["FYE 100X","First Year Experience",3],["","Concert Ensemble",1],["","General Education Course",3],["","Recital Attendance",""]]],["Semester 2",[["MTC 113","Theory of Music II",3],["MTC 114","Aural Activities I",2],["INM 132","Applied Music Performance Lesson",3],["PIA 151","Piano Class II",1],["","Concert Ensemble",1],["","General Education Course",3],["","Recital Attendance",""]]],["Semester 3",[["MTC 212","Theory of Music III",3],["MTC 115","Aural Activities II",2],["MHL 180","Global Soundscapes: Music, History, and Society",3],["INM 101 or VOK 101","Minor Lesson",1.5],["INM 231","Applied Music Performance Lesson",3],["INM 243","Creativity & Improvisation",3],["","Concert Ensemble",1],["","Chamber Ensemble",0.5],["","Recital Attendance",""]]],["Semester 4",[["MTC 214","Aural Activities III",2],["INM 232","Applied Music Performance Lesson",3],["MHL 280","Western Art Music I",3],["INM 102 or VOK 102","Minor Lesson",1.5],["","Concert Ensemble",1],["","General Education Course",3],["","Chamber Ensemble",0.5],["","Recital Attendance",""]]],["Semester 5",[["MTC 215","Aural Activities IV",2],["MHL 380","Western Art Music II",3],["INM 331","Applied Music Performance Lesson",4],["INM 201 or VOK 201","Minor Lesson",1.5],["CON 311","Instrumental Conducting I",1.5],["","Concert Ensemble",1],["","Chamber Ensemble",0.5],["","Recital Attendance",""]]],["Semester 6",[["INM 332","Applied Music Performance Lesson",4],["INM 202 or VOK 202","Minor Lesson",1.5],["","Concert Ensemble",1],["","Chamber Ensemble",0.5],["","General Education Course",3],["","Electives",6],["","Recital Attendance",""]]],["Semester 7",[["INM 431","Applied Music Performance Lesson",4],["INM 443","Building Your Career in Music",3],["ALC XXX","Instrumental Literature I",1],["MTC XXX","Music Composition Course",3],["","Concert Ensemble",1],["","Chamber Ensemble",0.5],["","General Education Course",3]]],["Semester 8",[["INM 432","Applied Music Performance Lesson",4],["ALC XXX","Instrumental Literature II or III",1],["","Concert Ensemble",1],["","Chamber Ensemble",0.5],["","Music Electives",3.5],["","General Education Course",3],["","General Education Course",3]]]]},{"name":"Jazz Performance","url":"https://catalog.wcupa.edu/undergraduate/school-of-music/instrumental-music/jazz-performance-bm/","total":120,"sems":[["Semester 1",[["MTC 112","Theory of Music I",3],["MTC 168","Audio Recording Essentials",1],["PIA 150","Piano Class I",1],["INM 131 or VOK 131","Applied Music Performance Lesson",3],["","Jazz Ensemble or Combo",1],["FYE 100X","First Year Experience",3],["","General Education Course",3],["","Recital Attendance",""]]],["Semester 2",[["MTC 113","Theory of Music II",3],["MTC 114","Aural Activities I",2],["PIA 151","Piano Class II",1],["INM 132 or VOK 132","Applied Music Performance Lesson",3],["","Jazz Ensemble or Combo",1],["","Elective Ensemble",0.5],["","General Education Course",3],["","Recital Attendance",""]]],["Semester 3",[["MTC 115","Aural Activities II",2],["MTC 212","Theory of Music III",3],["MHL 180","Global Soundscapes: Music, History, and Society",3],["INM 231 or VOK 231","Applied Music Performance Lesson",3],["INM 243","Creativity & Improvisation",3],["VOK 101","Minor Lesson",1.5],["","Jazz Ensemble or Combo",1],["","Elective Ensemble",0.5],["","Recital Attendance",""]]],["Semester 4",[["MTC 214","Aural Activities III",2],["MHL 280","Western Art Music I",3],["INM 232 or VOK 232","Applied Music Performance Lesson",3],["AJZ 361","Jazz Musicianship and Improvisation I",3],["","Jazz Ensemble or Combo",1],["","General Education Course",3],["","Recital Attendance",""]]],["Semester 5",[["MHL 380","Western Art Music II",3],["MTC 361","Jazz Harmony and Arranging I",3],["PIA 330","Jazz Keyboard Improvisation",1],["INM 331 or VOK 331","Applied Music Performance Lesson",4],["ASC 197","Jazz Bass Class",0.5],["CON 311 or CON 321","Instrumental or Choral Conducting I",1.5],["","Jazz Ensemble or Combo",1],["","Recital Attendance",""]]],["Semester 6",[["AJZ 362","Jazz Musicianship and Improvisation II",3],["MHL 422","History of Jazz",3],["APC 193","Drum Set Class",0.5],["INM 332 or VOK 332","Applied Music Performance Lesson",4],["","Jazz Ensemble or Combo",1],["","General Education Course",3],["","Recital Attendance",""]]],["Semester 7",[["INM 443","Building Your Career in Music",3],["INM 431 or VOK 431","Applied Music Performance Lesson",4],["MTC 362","Jazz Harmony and Arranging II",3],["","Jazz Ensemble or Combo",1],["","Electives",3],["","General Education Course",3]]],["Semester 8",[["INM 432 or VOK 432","Applied Music Performance Lesson",4],["","Jazz Ensemble or Combo",1],["","General Education Course",3],["","General Education Course",3],["","Elective",3]]]]},{"name":"Keyboard Performance: Piano","url":"https://catalog.wcupa.edu/undergraduate/school-of-music/vocal-keyboard-music/keyboard-performance-bm/","total":120,"sems":[["Semester 1",[["MTC 112","Theory of Music I",3],["MTC 168","Audio Recording Essentials",1],["VOK 131","Applied Music Performance Lesson",3],["FYE 100X","First Year Experience",3],["","Concert Ensemble",1],["","General Education Course",3],["","Recital Attendance",""]]],["Semester 2",[["MTC 113","Theory of Music II",3],["MTC 114","Aural Activities I",2],["VOK 132","Applied Music Performance Lesson",3],["MAK 3XX","Master Class Keyboard",1],["PIA XXX","Piano Course",3],["","Concert Ensemble",1],["","General Education Course",3],["","Recital Attendance",""]]],["Semester 3",[["MTC 115","Aural Activities II",2],["MTC 212","Theory of Music III",3],["MHL 180","Global Soundscapes: Music, History, and Society",3],["VOK 231","Applied Music Performance Lesson",3],["INM 243","Creativity & Improvisation",3],["INM 101 or VOK 101","Minor Lesson",1.5],["","Concert Ensemble",1],["","Recital Attendance",""]]],["Semester 4",[["MTC 214","Aural Activities III",2],["MHL 280","Western Art Music I",3],["VOK 232","Applied Music Performance Lesson",3],["INM 102 or VOK 102","Minor Lesson",1.5],["PIA XXX","Piano Course",3],["","Concert Ensemble",1],["","Recital Attendance",""]]],["Semester 5",[["MTC 215","Aural Activities IV",2],["MHL 380","Western Art Music II",3],["VOK 331","Applied Music Performance Lesson",4],["PIA XXX","Piano Course",3],["","General Education Course",3],["","Recital Attendance",""]]],["Semester 6",[["VOK 332","Applied Music Performance Lesson",4],["CON 311 or CON 321","Conducting I",1.5],["MAK 3XX","Master Class Keyboard",1],["PIA XXX","Piano Course",3],["","General Education Course",3],["","Electives",3.5],["","Recital Attendance",""]]],["Semester 7",[["INM 443","Building Your Career in Music",3],["VOK 431","Applied Music Performance Lesson",4],["MAK 3XX","Master Class Keyboard",1],["PIA XXX","Piano Course",3],["","General Education Course",3],["","Chamber Ensemble",1]]],["Semester 8",[["PIA XXX","Piano Course",3],["VOK 432","Applied Music Performance Lesson",4],["","General Education Course",3],["","General Education Course",3],["","Chamber Ensemble",1]]]]},{"name":"Keyboard Performance: Organ","url":"https://catalog.wcupa.edu/undergraduate/school-of-music/vocal-keyboard-music/keyboard-performance-bm/","total":120,"sems":[["Semester 1",[["MTC 112","Theory of Music I",3],["MTC 168","Audio Recording Essentials",1],["VOK 131","Applied Music Performance Lesson",3],["FYE 100X","First Year Experience",3],["","Concert Ensemble",1],["","General Education Course",3],["","Recital Attendance",""]]],["Semester 2",[["MTC 113","Theory of Music II",3],["MTC 114","Aural Activities I",2],["VOK 132","Applied Music Performance Lesson",3],["MAK 3XX","Master Class Keyboard",1],["","Concert Ensemble",1],["","General Education Course",3],["","Recital Attendance",""]]],["Semester 3",[["MTC 115","Aural Activities II",2],["MTC 212","Theory of Music III",3],["MHL 180","Global Soundscapes: Music, History, and Society",3],["VOK 231","Applied Music Performance Lesson",3],["INM 243","Creativity & Improvisation",3],["","Concert Ensemble",1],["","Recital Attendance",""]]],["Semester 4",[["MTC 214","Aural Activities III",2],["ORG 351","Organ Literature I",3],["MHL 280","Western Art Music I",3],["VOK 232","Applied Music Performance Lesson",3],["MAK 3XX","Master Class Keyboard",1],["","Concert Ensemble",1],["","Foreign Language (no culture cluster)",3],["","Recital Attendance",""]]],["Semester 5",[["MTC 215","Aural Activities IV",2],["ORG 352","Organ Literature II",3],["MHL 380","Western Art Music II",3],["VOK 331","Applied Music Performance Lesson",4],["INM 101 or VOK 101","Minor Lesson",1.5],["","General Education Course",3],["","Recital Attendance",""]]],["Semester 6",[["ORG 353","Organ Pedagogy",3],["VOK 332","Applied Music Performance Lesson",4],["CON 311 or CON 321","Conducting I",1.5],["INM 102 or VOK 102","Minor Lesson",1.5],["MTC XXX","Counterpoint Class",3],["","General Education Course",3],["","Recital Attendance",""]]],["Semester 7",[["ORG 451","Accompanying",3],["INM 443","Building Your Career in Music",3],["VOK 431","Applied Music Performance Lesson",4],["","General Education Course",3]]],["Semester 8",[["ORG 452","Service Playing",3],["VOK 432","Applied Music Performance Lesson",4],["","General Education Course",3],["","General Education Course",3],["","Electives",3.5]]]]},{"name":"Vocal Performance","url":"https://catalog.wcupa.edu/undergraduate/school-of-music/vocal-keyboard-music/vocal-performance-bm/","total":120,"sems":[["Semester 1",[["MTC 112","Theory of Music I",3],["MTC 168","Audio Recording Essentials",1],["VOK 131","Applied Music Performance Lesson",3],["PIA 150","Piano Class I",1],["","Concert Ensemble",1],["FYE 100X","First Year Experience",3],["","General Education Course",3],["","Recital Attendance",""]]],["Semester 2",[["MTC 113","Theory of Music II",3],["MTC 114","Aural Activities I",2],["VOK 132","Applied Music Performance Lesson",3],["PIA 151","Piano Class II",1],["","Concert Ensemble",1],["","General Education Course",3],["","Recital Attendance",""]]],["Semester 3",[["MTC 115","Aural Activities II",2],["MTC 212","Theory of Music III",3],["MHL 180","Global Soundscapes: Music, History, and Society",3],["VOK 231","Applied Music Performance Lesson",3],["INM 243","Creativity & Improvisation",3],["","Concert Ensemble",1],["","Chamber Ensemble",0.5],["","Recital Attendance",""]]],["Semester 4",[["MTC 214","Aural Activities III",2],["MHL 280","Western Art Music I",3],["VOK 101","Minor Lesson",1.5],["VOK 232","Applied Music Performance Lesson",3],["VOC 424","Opera Production",1],["","Concert Ensemble",1],["","Chamber Ensemble",0.5],["","Foreign Language Course",3],["","Recital Attendance",""]]],["Semester 5",[["MHL 380","Western Art Music II",3],["VOK 331","Applied Music Performance Lesson",4],["","Concert Ensemble",1],["VOC XXX","Vocal Diction Course",1],["VOC XXX","Vocal Masterclass",1.5],["","Foreign Language Course",3],["","General Education Course",3],["","Recital Attendance",""]]],["Semester 6",[["VOC 424","Opera Production",1],["VOK 332","Applied Music Performance Lesson",4],["CON 321","Choral Conducting I",1.5],["","Concert Ensemble",1],["VOC XXX","Vocal Diction Course",1],["VOC XXX","Vocal Masterclass",1.5],["","General Education Course",3],["","Recital Attendance",""]]],["Semester 7",[["INM 443","Building Your Career in Music",3],["VOK 431","Applied Music Performance Lesson",4],["","Concert Ensemble",1],["VOC XXX","Vocal Diction Course",1],["VOC XXX","Vocal Masterclass",1.5],["","General Education Course",3],["","Elective",1.5]]],["Semester 8",[["VOC 491","Vocal Pedagogy",2],["VOK 432","Applied Music Performance Lesson",4],["","Concert Ensemble",1],["VOC XXX","Vocal Diction Course",1],["","General Education Course",3],["","General Education Course",3],["","Elective",3]]]]},{"name":"Composition","url":"https://catalog.wcupa.edu/undergraduate/school-of-music/music-theory-history-composition/composition-bm/","total":120,"sems":[["Semester 1",[["MTC 112","Theory of Music I",3],["INM 111 or VOK 111","Applied Lesson",1.5],["PIA 150","Piano Class I",1],["FYE 100X","First Year Experience",3],["","Concert Ensemble",1],["","General Education Course",3],["","Recital Attendance",""]]],["Semester 2",[["MTC 113","Theory of Music II",3],["MTC 114","Aural Activities I",2],["MTC 312","Composition I",3],["INM 112 or VOK 112","Applied Lesson",1.5],["PIA 151","Piano Class II",1],["","Concert Ensemble",1],["","General Education Course",3],["","Recital Attendance",""]]],["Semester 3",[["MTC 115","Aural Activities II",2],["MTC 212","Theory of Music III",3],["MTC 313","Composition II",3],["MHL 180","Global Soundscapes: Music, History, and Society",3],["INM 211 or VOK 211","Applied Lesson",1.5],["INM 243","Creativity & Improvisation",3],["","Concert Ensemble",1],["","Recital Attendance",""]]],["Semester 4",[["MTC 213","Theory of Music IV",3],["MTC 214","Aural Activities III",2],["MTC 273","Computer Music",3],["MTC 412","Composition III",3],["MHL 280","Western Art Music I",3],["INM 212 or VOK 212","Applied Lesson",1.5],["","Concert Ensemble",1],["","Recital Attendance",""]]],["Semester 5",[["MTC 215","Aural Activities IV",2],["MTC 341","Orchestration (fall only)",3],["MTC 342","Music Analysis",3],["MTC 413","Composition IV",3],["MHL 380","Western Art Music II",3],["INM 311 or VOK 311","Applied Lesson",1.5],["","Elective Ensemble",1],["","Recital Attendance",""]]],["Semester 6",[["INM 312 or VOK 312","Applied Lesson",1.5],["MTC 345","18th Century Counterpoint, or a Gen Ed course",3],["","Elective Ensemble",1],["","Elective",1.5],["","General Education Course",3],["","General Education Course",3],["","Recital Attendance",""],["MTC 418","Suggested, not required",3]]],["Semester 7",[["MTC 344","16th Century Counterpoint, or a Gen Ed course",3],["MTC 487","Senior Recital Preparation I",3],["INM 411 or VOK 411","Applied Lesson",1.5],["CON 311 or CON 321","Instrumental or Choral Conducting I",1.5],["","Elective Ensemble",1],["","Elective",3]]],["Semester 8",[["MTC 488","Senior Recital Preparation II",3],["INM 412 or VOK 412","Applied Lesson",1.5],["","Elective Ensemble",1],["","General Education Course",3],["","General Education Course",3],["","Elective",3]]]]},{"name":"Studio Composition","url":"https://catalog.wcupa.edu/undergraduate/school-of-music/music-theory-history-composition/studio-composition-bm/","total":120,"sems":[["Semester 1",[["MTC 112","Theory of Music I",3],["INM 111 or VOK 111","Applied Lesson",1.5],["PIA 150","Piano Class I",1],["WRT 120","Effective Writing I",3],["FYE 100X","First Year Experience",3],["","Ensemble",1],["","General Education Course",3],["","Recital Attendance",""]]],["Semester 2",[["MTC 113","Theory of Music II",3],["MTC 114","Aural Activities I",2],["MTC 170","Studio Production I",3],["INM 112 or VOK 112","Applied Lesson",1.5],["PIA 151","Piano Class II",1],["MTC 312","Composition I",3],["","Ensemble",1],["","Recital Attendance",""]]],["Semester 3",[["MTC 115","Aural Activities II",2],["MTC 212","Theory of Music III",3],["MTC 270","Studio Production II",3],["MTC 313","Composition II",3],["MHL 180","Global Soundscapes: Music, History, and Society",3],["INM 211 or VOK 211","Applied Lesson",1.5],["","Ensemble",1],["","Recital Attendance",""]]],["Semester 4",[["MTC 214","Aural Activities III",2],["MTC 275","Songwriting",3],["INM 212 or VOK 212","Applied Lesson",1.5],["MHL 280","Western Art Music I",3],["WRT 2XX","200-Level WRT Course",3],["","Ensemble",1],["","General Education Course",3],["","Recital Attendance",""]]],["Semester 5",[["MTC 271","Scoring Film and Media",3],["MTC 341","Orchestration",3],["INM 243","Creativity & Improvisation",3],["INM 311 or VOK 311","Applied Lesson",1.5],["MHL 380","Western Art Music II",3],["","Ensemble",1],["","Recital Attendance",""]]],["Semester 6",[["MTC 273","Computer Music",3],["MTC 274","Scoring Video Games",3],["INM 312 or VOK 312","Applied Lesson",1.5],["CON 311 or CON 321","Instrumental or Choral Conducting I",1.5],["","Ensemble",1],["","General Education Course",3],["","Recital Attendance",""]]],["Semester 7",[["MTC 470","Senior Project in Studio Composition I",3],["","Career Development Course",3],["","General Education Course",3],["","Elective",3],["","Elective",3]]],["Semester 8",[["MTC 471","Senior Project in Studio Composition II",3],["","Music Elective",3],["","Music Elective",2.5],["","General Education Course",3],["","General Education Course",3]]]]},{"name":"Theory","url":"https://catalog.wcupa.edu/undergraduate/school-of-music/music-theory-history-composition/theory-bm/","total":120,"sems":[["Semester 1",[["MTC 112","Theory of Music I",3],["INM 111 or VOK 111","Applied Lesson",1.5],["PIA 150","Piano Class I",1],["","First Year Experience",3],["","Concert Ensemble",1],["","General Education Course",3],["","General Education Course",3],["","Recital Attendance",""]]],["Semester 2",[["MTC 113","Theory of Music II",3],["MTC 114","Aural Activities I",2],["MTC 250","Music and the Mind",2],["INM 112 or VOK 112","Applied Lesson",1.5],["PIA 151","Piano Class II",1],["","Concert Ensemble",1],["","General Education Course",3],["","Recital Attendance",""]]],["Semester 3",[["MTC 115","Aural Activities II",2],["MTC 212","Theory of Music III",3],["MHL 180","Global Soundscapes: Music, History, and Society",3],["INM 211 or VOK 211","Applied Lesson",1.5],["INM 243","Creativity & Improvisation",3],["","Concert Ensemble",1],["","General Education Course",3],["","Recital Attendance",""]]],["Semester 4",[["MTC 213","Theory of Music IV",3],["MTC 214","Aural Activities III",2],["INM 212 or VOK 212","Applied Lesson",1.5],["MHL 280","Western Art Music I",3],["","Concert Ensemble",1],["","General Education Course",3],["","Recital Attendance",""]]],["Semester 5",[["MTC 215","Aural Activities IV",2],["MTC 342","Music Analysis",3],["MTC 479","Music Theory/Composition Seminar",3],["MHL 310","Collegium Musicum",1],["MHL 380","Western Art Music II",3],["INM 311 or VOK 311","Applied Lesson",1.5],["MTC 3XX/4XX","Upper-Level Music Theory Elective",3],["","Recital Attendance",""]]],["Semester 6",[["MHL 310","Collegium Musicum",1],["INM 312 or VOK 312","Applied Lesson",1.5],["MTC 3XX/4XX","Upper-Level Music Theory Elective",3],["MHL 3XX/4XX","Upper-Level Music History Elective",3],["","Technology Course",3],["","General Education Course",3],["","Recital Attendance",""]]],["Semester 7",[["MTC 485","Senior Thesis I",3],["INM 411 or VOK 411","Applied Lesson",1.5],["CON 311 or CON 321","Conducting",1.5],["MHL 3XX/4XX","Upper-Level Music History Course",3],["","Elective Ensemble",1],["","General Education Course",3],["","Elective",3]]],["Semester 8",[["MTC 486","Senior Thesis II",3],["INM 412 or VOK 412","Applied Lesson",1.5],["MHL 3XX/4XX/6XX","Upper-Level Music History Course",3],["","Elective Ensemble",1],["","General Education Course",3],["","Elective",2.5]]]]},{"name":"Music History","url":"https://catalog.wcupa.edu/undergraduate/school-of-music/music-theory-history-composition/music-history-bm/","total":120,"sems":[["Semester 1",[["MTC 112","Theory of Music I",3],["INM 111 or VOK 111","Applied Lesson",1.5],["PIA 150","Piano Class I",1],["FYE 100X","First Year Experience",3],["","Concert Ensemble",1],["","General Education Course",3],["","General Education Course",3],["","Recital Attendance",""]]],["Semester 2",[["MTC 113","Theory of Music II",3],["MTC 114","Aural Activities I",2],["INM 112 or VOK 112","Applied Lesson",1.5],["PIA 151","Piano Class II",1],["","Concert Ensemble",1],["","General Education Course",3],["","General Education Course",3],["","Recital Attendance",""]]],["Semester 3",[["MTC 212","Theory of Music III",3],["MTC 115","Aural Activities II",2],["MHL 180","Global Soundscapes: Music, History, and Society",3],["INM 211 or VOK 211","Applied Lesson",1.5],["INM 243","Creativity & Improvisation",3],["CON 311 or CON 321","Instrumental or Choral Conducting I",1.5],["","Concert Ensemble",1],["","Recital Attendance",""]]],["Semester 4",[["MTC 213","Theory of Music IV",3],["MTC 214","Aural Activities III",2],["INM 212 or VOK 212","Applied Lesson",1.5],["MHL 280","Western Art Music I",3],["MHL 3XX/4XX","Upper-Level Music History Elective",3],["MHL 3XX/4XX","Upper-Level Music History Elective",3],["","Concert Ensemble",1],["","Recital Attendance",""]]],["Semester 5",[["MTC 215","Aural Activities IV",2],["MTC 342","Music Analysis",3],["INM 311 or VOK 311","Applied Lesson",1.5],["MHL 310","Collegium Musicum",1],["MHL 380","Western Art Music II",3],["","Technology Course",3],["","General Education Course",3],["","Recital Attendance",""]]],["Semester 6",[["INM 312 or VOK 312","Applied Lesson",1.5],["MHL 310","Collegium Musicum",1],["MHL 3XX/4XX","Music History Course",3],["MHL 3XX/4XX","Music History Course",3],["","General Education Course",3],["","Elective",3],["","Recital Attendance",""]]],["Semester 7",[["MHL 498","Senior Project I",3],["INM 411 or VOK 411","Applied Lesson",1.5],["MHL 3XX/4XX/6XX","Music History Course",3],["","Elective Ensemble",1],["","General Education Course",3],["","Elective",3]]],["Semester 8",[["MHL 499","Senior Project II",3],["INM 412 or VOK 412","Applied Lesson",1.5],["MHL 3XX/4XX/6XX","Music History Course",3],["","Elective Ensemble",1],["","General Education Course",3],["","Elective",1.5]]]]},{"name":"Elective Studies","url":"https://catalog.wcupa.edu/undergraduate/school-of-music/music-theory-history-composition/elective-studies-bm/","total":120,"sems":[["Semester 1",[["MTC 112","Theory of Music I",3],["INM 111 or VOK 111","Applied Lesson",1.5],["PIA 150","Piano Class I",1],["FYE 100X","First Year Experience",3],["","Concert Ensemble",1],["","General Education Course",3],["","General Education Course",3],["","Recital Attendance",""]]],["Semester 2",[["MTC 113","Theory of Music II",3],["MTC 114","Aural Activities I",2],["INM 112 or VOK 112","Applied Lesson",1.5],["PIA 151","Piano Class II",1],["","Concert Ensemble",1],["","Technology Course",3],["","General Education Course",3],["","Recital Attendance",""]]],["Semester 3",[["MTC 212","Theory of Music III",3],["MTC 115","Aural Activities II",2],["MHL 180","Global Soundscapes: Music, History, and Society",3],["INM 211 or VOK 211","Applied Lesson",1.5],["INM 243","Creativity & Improvisation",3],["","Concert Ensemble",1],["","General Education Course",3],["","Recital Attendance",""]]],["Semester 4",[["MTC 213","Theory of Music IV",3],["MTC 214","Aural Activities III",2],["MHL 280","Western Art Music I",3],["INM 212 or VOK 212","Applied Lesson",1.5],["","Concert Ensemble",1],["","Outside Field Course",3],["","Music Elective (additional ensemble suggested)",0.5],["","Recital Attendance",""]]],["Semester 5",[["MTC 160","Musical Entrepreneurship",3],["MHL 380","Western Art Music II",3],["INM 311 or VOK 311","Applied Lesson",1.5],["CON 311 or CON 321","Instrumental or Choral Conducting I",1.5],["","Concert Ensemble",1],["","Outside Field Course",3],["","General Education Course",3],["","Recital Attendance",""]]],["Semester 6",[["INM 312 or VOK 312","Applied Lesson",1.5],["","Concert Ensemble",1],["","Outside Field Course",3],["","Outside Field Course",3],["","Music Elective",3],["","General Education Course",3],["","Recital Attendance",""]]],["Semester 7",[["INM 411 or VOK 411","Applied Lesson",1.5],["INM 443","Building Your Career in Music",3],["","Concert Ensemble",1],["","Outside Field Course",3],["","Elective Ensemble",0.5],["","Elective",3],["","Elective",3]]],["Semester 8",[["INM 412 or VOK 412","Applied Lesson",1.5],["","Concert Ensemble",1],["","Elective Ensemble",0.5],["","Outside Field Course",3],["","Outside Field Course",3],["","General Education Course",3],["","Music Elective",2]]]]}];
+  const escH=t=>String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+  $("kProg").innerHTML=PLANS.map((p,i)=>'<option value="'+i+'">'+escH(p.name)+'</option>').join("");
+  function drawK(){ const p=PLANS[+$("kProg").value]; let html="", yr=0;
+    const YN=["One","Two","Three","Four"];
+    p.sems.forEach(([term,cs])=>{ const m=/^Semester (\d)/.exec(term), y=m?Math.ceil(+m[1]/2):yr;
+      if(y!==yr||!html){ if(html) html+="</div>"; yr=y; html+='<div class="year"><h3>Year '+YN[y-1]+'</h3>'; }
+      const tot=cs.reduce((a,c)=>a+(c[2]===""?0:+c[2]),0);
+      html+='<div class="sem"><header><span>'+escH(term)+'</span><b>'+tot+' cr</b></header><ul>'+cs.map(c=>'<li><span class="c">'+escH(c[0])+'</span><span>'+escH(c[1])+'</span><span class="cr">'+(c[2]===""?"":c[2])+'</span></li>').join("")+'</ul></div>'; });
+    $("kGrid").innerHTML=html+"</div>";
+    $("kMeta").innerHTML=p.total+' credits · <a href="'+p.url+'" target="_blank" rel="noopener">Open this program in the catalog</a>'; }
+  $("kProg").addEventListener("change",drawK); drawK();
+  // syllabus copies
+  $("xProfCopy").addEventListener("click",()=>{ const sec=$("y-prof"); const intro=sec.querySelector("p").innerText; const items=[...sec.querySelectorAll(".expect > div")].map(d=>d.querySelector("dt").innerText+". "+d.querySelector("dd").innerText).join("\n");
+    copy("Wells School of Music Statement of Professional Expectations\n"+intro+"\n"+items,null,"xProfStatus","Copied. Paste it into your syllabus."); });
+  $("xSylCopy").addEventListener("click",()=>copy($("xSyl").value,"xSyl","xSylStatus","Copied. Paste it into your syllabus."));
+  // suggestion
+  const SUG="agumble@wcupa.edu,AHiloski-Fowler@wcupa.edu,EPfaffle@wcupa.edu";
+  function sug(){ const who=$("gName").value.trim()||"[Your name]"; return {subject:"WSOM Faculty Hub: "+$("gType").value+" ("+$("gArea").value+")", body:"Type: "+$("gType").value+"\nMajor or department: "+$("gArea").value+"\n\n"+($("gText").value.trim()||"[Your suggestion]")+"\n\nFrom: "+who}; }
+  function drawG(){ const m=sug(); $("gMail").href="mailto:"+SUG+"?subject="+encodeURIComponent(m.subject)+"&body="+encodeURIComponent(m.body); }
+  ["gName","gText"].forEach(id=>$(id).addEventListener("input",drawG)); ["gArea","gType"].forEach(id=>$(id).addEventListener("change",drawG));
+  $("gMail").addEventListener("click",()=>{ drawG(); $("gStatus").textContent="If no message opened, use Copy suggestion and paste it into a new email."; });
+  $("gCopy").addEventListener("click",()=>{ const m=sug(); copy("To: "+SUG.replace(/,/g,"; ")+"\nSubject: "+m.subject+"\n\n"+m.body,"gText","gStatus","Copied, with all three addresses. Paste it into a new email."); });
+  drawG();
+})();
+</script>
+<script>
+(function(){
+  const $=id=>document.getElementById(id), dlg=$("searchDlg"), q=$("q"), res=$("qres"), sug=$("qsug");
+  const tabName={}; document.querySelectorAll(".tab").forEach(t=>{ tabName[t.dataset.v]=t.querySelector(".tl").textContent; });
+  const idx=[...document.querySelectorAll(".view section[id]")].map(s=>{ const h=s.querySelector("h2"), v=s.closest(".view").id.slice(2); if(!h||v==="home") return null;
+    const text=s.textContent.replace(/\s+/g," ").trim(); return {id:s.id,v:v,title:h.textContent.trim(),text:text,low:text.toLowerCase()}; }).filter(Boolean);
+  const esc=t=>t.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+  function run(){
+    const terms=q.value.toLowerCase().split(/\s+/).filter(Boolean); sug.hidden=terms.length>0;
+    if(!terms.length){ res.innerHTML=""; return; }
+    const hits=idx.map(e=>{ if(!terms.every(t=>e.low.includes(t))) return null; const tl=e.title.toLowerCase();
+      let sc=0; terms.forEach(t=>{ if(tl.includes(t)) sc+=20; sc+=Math.min(8,e.low.split(t).length-1); }); return {e:e,sc:sc}; }).filter(Boolean).sort((a,b)=>b.sc-a.sc).slice(0,8);
+    if(!hits.length){ res.innerHTML='<li class="none">Nothing found. Try a shorter word, or ask your advisor.</li>'; return; }
+    res.innerHTML=hits.map(h=>{ const e=h.e, i=Math.max(0,e.low.indexOf(terms[0],e.title.length)-40); const snip=(i>0?"…":"")+e.text.slice(i,i+110).trim()+"…";
+      return '<li><button type="button" data-v="'+e.v+'" data-id="'+e.id+'"><span class="tabn">'+esc(tabName[e.v]||"")+'</span><b>'+esc(e.title)+'</b><em>'+esc(snip)+'</em></button></li>'; }).join("");
+  }
+  function go(v,id){ dlg.close(); if(location.hash!=="#"+v) location.hash=v; setTimeout(()=>{ const el=$(id); if(el) el.scrollIntoView({block:"start"}); },80); }
+  document.addEventListener("click",e=>{ if(e.target.closest("[data-search]")){ q.value=""; run(); dlg.showModal(); q.focus(); } });
+  q.addEventListener("input",run);
+  q.addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); const b=res.querySelector("button"); if(b) go(b.dataset.v,b.dataset.id); } });
+  res.addEventListener("click",e=>{ const b=e.target.closest("button"); if(b) go(b.dataset.v,b.dataset.id); });
+  sug.addEventListener("click",e=>{ const b=e.target.closest("button"); if(b){ q.value=b.textContent; run(); q.focus(); } });
+  dlg.addEventListener("click",e=>{ if(e.target===dlg) dlg.close(); });
+  document.addEventListener("keydown",e=>{ if(e.key==="/"&&!dlg.open&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){ e.preventDefault(); q.value=""; run(); dlg.showModal(); } });
+  const top=$("toTop"); addEventListener("scroll",()=>{ top.hidden=scrollY<700; },{passive:true});
+  top.addEventListener("click",()=>scrollTo({top:0}));
+})();
+</script>
+
+<script id="fx-reveal">(function(){if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var els=document.querySelectorAll('.fx-door,.fx-split>*,.fx-strip figure'),io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -6% 0px'});
+els.forEach(function(el){el.classList.add('fx-rv');io.observe(el)});})();</script>
+</body></html>
