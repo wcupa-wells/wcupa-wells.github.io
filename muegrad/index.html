@@ -1225,7 +1225,7 @@ function route(){
   const g=top?'':(inG('pro')||inG('cur')?(GROUPS[grp]?grp:'cur'):'');
   document.querySelectorAll('.tab').forEach(t=>{const on=t.dataset.g===(g||v);if(on)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current')});
   const sub=$('sub');sub.hidden=!g;
-  if(g)sub.innerHTML=GROUPS[g].map(([id,l])=>`<a href="#${id}"${id===v?' aria-current="page"':''}>${esc(l)}</a>`).join('');
+  if(g)sub.innerHTML=GROUPS[g].map(([id,l])=>`<a href="#${id}"${id===v?' aria-current="page"':''}><span>${esc(l).replace('Check-In','<span style="white-space:nowrap">Check-In</span>')}</span></a>`).join('');
   if(VIEWS.includes(h))scrollTo(0,0);
 }
 addEventListener('hashchange',route);
