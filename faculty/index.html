@@ -631,6 +631,51 @@ table{min-width:520px}.chairs th{color:#382140}
 footer{background:#382140;border-top:0}.rams{font-weight:600}
 @media(max-width:720px){.tab{font-size:12px}.brand .sub{font-size:14px}.view>.collapsible>h2{padding:0}.view>.jump{margin:16px -16px}}
 </style>
+<style id="one-calendar">
+/* Dec 27 2026: one list for concerts, recitals, academic dates and deadlines */
+.dot.music{background:#1F7A4D}#calFilters .dot{flex:none}
+.ct-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:0 0 6px}
+.ct-tools label{display:grid;gap:3px;font:600 14px var(--body);color:var(--muted);flex:0 1 230px;min-width:0}
+.ct-tools select{width:100%;min-width:0;min-height:44px;padding:8px 34px 8px 12px;font:400 16px var(--body);color:var(--fg);background-color:#fff;border:1px solid #8E8299;border-radius:8px}
+.ct-tools button{min-height:44px;padding:8px 14px;font:400 16px var(--body);color:var(--fg);background:#fff;border:1px solid #8E8299;border-radius:8px;cursor:pointer}
+.ct-tools button:hover{background:var(--tint)}
+.ct-tools button[aria-pressed=true]{background:#382140;border-color:#382140;color:#fff;font-weight:600}
+.ct-tools :focus-visible,#calCount button:focus-visible,.ct-notes summary:focus-visible,#calFilters button:focus-visible{outline:3px solid #D4A129;outline-offset:2px}
+.ct-count{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;min-height:44px;margin:0;font-size:16px;color:var(--fg)}
+.ct-count button{min-height:44px;padding:0 4px;font:600 16px var(--body);color:var(--link);background:none;border:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.ct-notes{margin:0 0 22px;border-block:1px solid var(--line)}
+.ct-notes summary{min-height:44px;display:flex;align-items:center;gap:8px;font:600 16px var(--body);color:var(--link);cursor:pointer;list-style:none}
+.ct-notes summary::-webkit-details-marker{display:none}
+.ct-notes summary::before{content:"+";width:1ch;font-weight:700}.ct-notes[open] summary::before{content:"\2212"}
+.ct-notes ul{margin:0 0 14px;padding-left:20px;max-width:72ch}.ct-notes li{margin:0 0 6px}
+.ct h3{margin:30px 0 4px;font:600 22px/1.2 var(--head);color:#382140}
+.ct>div:first-child h3{margin-top:0}
+.ct ul{list-style:none;margin:0;padding:0}
+.ct li{display:grid;grid-template-columns:76px minmax(0,1fr);gap:4px 16px;max-width:none;margin:0;padding:12px 0;border-top:1px solid var(--line)}
+.ct .when{white-space:nowrap;font:600 17px/1.3 var(--head);color:#382140;font-variant-numeric:tabular-nums}
+.ct .when b{display:block;font:400 15px/1.2 var(--body);color:var(--muted)}
+.ct .evs{display:grid;gap:12px;min-width:0}
+.ct .e{display:grid;grid-template-columns:86px minmax(0,1fr) 190px;gap:0 14px;align-items:baseline}
+.ct .t{font-size:16px;font-variant-numeric:tabular-nums}
+.ct .n{min-width:0;line-height:1.35}.ct .n strong{font-weight:600;font-size:17px;line-height:1.3}
+.ct .n>span:not(.tag2){display:block;font-size:15px;line-height:1.35;color:var(--muted)}
+.ct .k{font-size:15px;line-height:1.3;color:var(--muted);display:flex;gap:8px;align-items:baseline}
+.ct .k .dot{flex:none}
+.ct .tag2{display:inline-block;margin:0 4px 0 2px;padding:0 7px;font:600 14px/1.45 var(--body);border-radius:4px;border:1px solid var(--line);background:var(--tint);color:#5A3A6E;white-space:nowrap}
+.ct .tag2.cr{background:#E3F4EA;border-color:#BFE3CC;color:#17613D}
+.ct .tag2.up{background:#FFC72C;border-color:#FFC72C;color:#382140}
+.ct .tag2.off{background:#FBE4E7;border-color:#F0BEC5;color:#8E1F30}
+.ct .gone strong{text-decoration:line-through;font-weight:400}
+.ct li.next{background:#FFF6DA;border-top-color:#FFC72C;margin-inline:-12px;padding-inline:12px}
+.ct li.past{color:var(--muted)}.ct li.past .when,.ct li.past strong{color:inherit}
+@media(max-width:760px){
+  #calFilters{gap:2px}#calFilters button{padding:8px 10px}
+  .ct-tools label{flex:1 1 140px}.ct-tools button{flex:1 1 auto}
+  .ct li{grid-template-columns:62px minmax(0,1fr);gap:4px 12px}
+  .ct .e{grid-template-columns:minmax(0,1fr)}.ct .t:empty{display:none}
+  .ct .k{margin-top:2px}
+}
+</style>
 <style id="fixes-dec26">
 /* Dec 26 2026 design review: page names lead, slogans follow; shorter photos on phones; nothing under 12px */
 .slogan{font:600 clamp(20px,2vw,27px)/1.18 var(--head);letter-spacing:0;color:#FFC72C;margin:0;max-width:26ch}
@@ -1001,40 +1046,43 @@ main:focus{outline:none}
 <div class="view" id="v-calendar" hidden>
   <div class="fx-head" style="--pm:40% 60%;--pd:center 100%;--f:12%;--w:55%"><div class="fx-photo"><img loading="lazy" decoding="async" src="photos/quad-at-dusk.jpg" alt=""></div><div class="fx-text"><h1>Calendar</h1>
     <p class="slogan">Own Your <span class="goldword">TIME</span>!</p>
-    <p class="lede">Academic deadlines, the dates students see in their support plan, and the full WSOM concert season.</p></div></div>
-
-  <section class="events fx-tex"><img loading="lazy" decoding="async" class="fx-tximg" src="photos/brass-line.jpg" alt="" style="--p:center 40%">
-    <div>
-      <p class="eyebrow" style="color:var(--gold)">Wells School of Music</p>
-      <h2 class="big" style="color:#fff">Concerts, Recitals, and Guest Artists</h2>
-      <p>Hundreds of performances every year. Students need <strong>6 semesters of 10 approved recitals each</strong>.</p>
-    </div>
-    <a class="btn gold" href="https://www.wcupa.edu/music/eventsCalendar.aspx" target="_blank" rel="noopener">Open the live WSOM Events Calendar</a>
-  </section>
+    <p class="lede">Academic deadlines, the dates students see in their support plan, and the full WSOM calendar, all in one list.</p></div></div>
 
   <section class="panel" id="c-dates">
-    <h2>Key Dates, 2026–27</h2>
-    <p class="note">These are the dates Music Education students see on their Hub, including support plan and clearance deadlines.</p>
-    <div class="filters" role="group" aria-label="Show">
-      <button type="button" data-f="all" aria-pressed="true">All</button>
+    <h2>2026–27 Calendar</h2>
+    <p>Every concert, recital, academic date, and deadline is in this one list, including the support plan dates Music Education students see on their Hub.</p>
+    <div class="filters" id="calFilters" role="group" aria-label="Show">
+      <button type="button" data-f="all" aria-pressed="true">Everything</button>
+      <button type="button" data-f="music" aria-pressed="false"><i class="dot music"></i>Concerts &amp; Recitals</button>
       <button type="button" data-f="academic" aria-pressed="false"><i class="dot academic"></i>Academic</button>
       <button type="button" data-f="support" aria-pressed="false"><i class="dot support"></i>Support Plan</button>
       <button type="button" data-f="deadline" aria-pressed="false"><i class="dot deadline"></i>Clearances &amp; Scholarships</button>
     </div>
-    <div id="calList" class="cal"></div>
-    <button type="button" class="btn ghost" id="calPast" style="margin-top:12px">Show past dates</button>
-    <p class="note" style="margin-top:12px">Dates come from WCU's official academic calendars. Check them before you plan around a deadline: <a href="https://www.wcupa.edu/registrar/calendar/documents/202630AcademicCalendar_04.2026.pdf" target="_blank" rel="noopener">Fall 2026</a> · <a href="https://www.wcupa.edu/registrar/calendar/documents/202710AcademicCalendar_04.2026.pdf" target="_blank" rel="noopener">Spring 2027</a></p>
+    <div class="ct-tools">
+      <label>Month<select id="calMonth"></select></label>
+      <label>Music area<select id="calArea"></select></label>
+      <button type="button" id="calCredit" aria-pressed="false">Recital credit only</button>
+      <button type="button" id="calPast" aria-pressed="false">Show past dates</button>
+    </div>
+    <p class="ct-count"><span id="calCount" role="status"></span><button type="button" id="calClear" hidden>Clear filters</button></p>
+    <details class="ct-notes"><summary>Recital credit, tickets, and where these dates come from</summary>
+      <ul>
+        <li>Students need <strong>6 semesters of 10 approved recitals each</strong>. The <strong>Recital credit</strong> tag marks events the WSOM calendar lists as offering it. The studio professor can say whether anything else counts.</li>
+        <li>Most events are free. For ticketed events, go to <a href="https://wcupatix.com" target="_blank" rel="noopener">wcupatix.com</a> or call 610-436-2266. Opera is free with a WCU ID.</li>
+        <li>WSOM events were checked against the <a href="https://www.wcupa.edu/music/eventsCalendar.aspx" target="_blank" rel="noopener">live WSOM Events Calendar</a> on December 27, 2026. Schedules change, so check it before you go.</li>
+        <li>Academic dates come from WCU's official calendars: <a href="https://www.wcupa.edu/registrar/calendar/documents/202630AcademicCalendar_04.2026.pdf" target="_blank" rel="noopener">Fall 2026</a> and <a href="https://www.wcupa.edu/registrar/calendar/documents/202710AcademicCalendar_04.2026.pdf" target="_blank" rel="noopener">Spring 2027</a>. Check them before you plan around a deadline.</li>
+      </ul>
+    </details>
+    <div id="calList" class="ct"></div>
   </section>
 
-  <section class="panel" id="c-season">
-    <h2>2026–27 CONCERT SEASON</h2>
-    <p>Every concert, recital, and guest artist from the Wells School of Music season brochure. Most events are free. Pick an area to narrow the list.</p>
-    <div class="areas" id="seChips" role="group" aria-label="Area"></div>
-    <p class="note" id="seCount" aria-live="polite"></p>
-    <div id="seList" class="cal"></div>
-    <button type="button" class="btn ghost" id="sePast" style="margin-top:12px">Show past events</button>
-    <div class="callout" style="margin-top:16px"><strong>Senior and graduate recitals</strong> are free and happen most Fridays and Saturdays. They aren't in the brochure, so check the <a href="https://www.wcupa.edu/music/eventsCalendar.aspx" target="_blank" rel="noopener">WSOM Events Calendar</a> each week. Studio professors decide which events count as approved recitals.</div>
-    <p class="note" style="margin-top:10px">Tickets for ticketed events: <a href="https://wcupatix.com" target="_blank" rel="noopener">wcupatix.com</a> or 610-436-2266. Opera is free with a WCU ID. Schedules can change, so check the online calendar before you go.</p>
+  <section class="events fx-tex"><img loading="lazy" decoding="async" class="fx-tximg" src="photos/brass-line.jpg" alt="" style="--p:center 40%">
+    <div>
+      <p class="eyebrow" style="color:var(--gold)">Wells School of Music</p>
+      <h2 class="big" style="color:#fff">10 Recitals a Semester</h2>
+      <p>Students need <strong>6 semesters of 10 approved recitals each</strong>.</p>
+    </div>
+    <a class="btn gold" href="https://www.wcupa.edu/music/eventsCalendar.aspx" target="_blank" rel="noopener">Open the live WSOM Events Calendar</a>
   </section>
 
 </div>
@@ -1240,42 +1288,22 @@ If you are in crisis, call or text 988, or call WCU Public Safety at 610-436-331
   const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"], MONL=["January","February","March","April","May","June","July","August","September","October","November","December"];
   const pd=s=>{const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
   const fmt=(a,b)=>{const A=pd(a); if(!b) return MON[A.getMonth()]+" "+A.getDate(); const B=pd(b); return MON[A.getMonth()]+" "+A.getDate()+"–"+(A.getMonth()===B.getMonth()?"":MON[B.getMonth()]+" ")+B.getDate();};
-  let calF="all", showPast=false;
-  function drawCal(){
-    const today=new Date(); today.setHours(0,0,0,0);
-    let nextFound=false, html="", cur="";
-    const rows=EV.filter(e=>calF==="all"||e[2]===calF);
-    rows.forEach(e=>{
-      const end=pd(e[1]||e[0]), past=end<today;
-      if(past&&!showPast) return;
-      let isNext=false; if(!past&&!nextFound){isNext=true;nextFound=true;}
-      const s=pd(e[0]), key=s.getFullYear()+"-"+s.getMonth();
-      if(key!==cur){ if(cur) html+="</ul></div>"; html+='<div><h3>'+MONL[s.getMonth()]+' '+s.getFullYear()+'</h3><ul>'; cur=key; }
-      html+='<li class="'+e[2]+(past?' past':'')+(isNext?' next':'')+'"><span class="when">'+fmt(e[0],e[1])+'</span><span class="what"><strong>'+e[3]+'</strong>'+(isNext?'<span class="flag">Next up</span>':'')+(e[4]?'<span>'+e[4]+'</span>':'')+'</span></li>';
-    });
-    if(cur) html+="</ul></div>";
-    $("calList").innerHTML=html||'<p class="note">No upcoming dates in this view.</p>';
-    $("calPast").textContent=showPast?"Hide past dates":"Show past dates";
-  }
-  document.querySelectorAll(".filters button").forEach(b=>b.addEventListener("click",()=>{calF=b.dataset.f; document.querySelectorAll(".filters button").forEach(x=>x.setAttribute("aria-pressed",String(x===b))); drawCal();}));
-  $("calPast").addEventListener("click",()=>{showPast=!showPast; drawCal();});
-  drawCal();
   // home: next three dates
   (function(){ const t=new Date(); t.setHours(0,0,0,0); const up=EV.filter(e=>pd(e[1]||e[0])>=t).slice(0,3);
     $("homeNext").innerHTML=up.length?'<ul>'+up.map((e,i)=>'<li class="'+e[2]+(i===0?' next':'')+'"><span class="when">'+fmt(e[0],e[1])+'</span><span class="what"><strong>'+e[3]+'</strong>'+(i===0?'<span class="flag">Next up</span>':'')+(e[4]?'<span>'+e[4]+'</span>':'')+'</span></li>').join('')+'</ul>':'<p class="note">No upcoming dates. Check the Calendar tab.</p>'; })();
 
-  // WSOM 2026-27 season (from the season brochure)
-  const VEN={mwa:"Madeleine Wing Adler Theatre",ware:"Ware Family Recital Hall",pal:"Philips Autograph Library",asp:"Asplundh Concert Hall",windish:"Windish Studios, 4 W. Prescott Alley",turks:"Turks Head Wines, 120 N. Church St.",farrell:"Farrell Stadium"};
-  const AREAS=[["fac","Faculty Recitals"],["band","Wind Bands"],["choir","Choirs"],["orch","Orchestras"],["jazz","Jazz"],["perc","Percussion"],["small","Small Ensembles & Honors Recitals"],["opera","Opera"],["new","New Music, Theory & History"],["march","Marching Band"],["special","School-Wide & Guest Artists"]];
+  // WSOM 2026-27 events: season brochure plus the live WSOM Events Calendar, read December 27, 2026. Fields: date, time, areas, title, venue, flags (c recital credit, t ticketed, x cancelled), ticket note
+  const VEN={swope:"Swope Music Building",mwa:"Madeleine Wing Adler Theatre",ware:"Ware Family Recital Hall",pal:"Philips Autograph Library",asp:"Asplundh Concert Hall",windish:"Windish Studios, 4 W. Prescott Alley",turks:"Turks Head Wines, 120 N. Church St.",farrell:"Farrell Stadium"};
+  const AREAS=[["rec","Senior & Graduate Recitals"],["fac","Faculty Recitals"],["band","Wind Bands"],["choir","Choirs"],["orch","Orchestras"],["jazz","Jazz"],["perc","Percussion"],["small","Small Ensembles & Honors Recitals"],["opera","Opera"],["new","New Music, Theory & History"],["march","Marching Band"],["special","School-Wide & Guest Artists"]];
   const SE=[
-    ["2026-09-01","7:30 PM","fac","Daniel Cherry, trombone","mwa"],
+    ["2026-09-01","7:30 PM","fac","Faculty Recital: Daniel Cherry, trombone","mwa"],
     ["2026-09-10","7:30 PM","jazz","Jazz Faculty Concert & Jam Session","windish"],
     ["2026-09-11","7:30 PM","special march jazz orch","10th Annual Concert on the Quad","Academic Quad"],
     ["2026-09-12","6:00 PM","march","Football vs. IUP","farrell"],
-    ["2026-09-14","7:30 PM","fac","Gloria Galante, harp","ware"],
+    ["2026-09-14","7:30 PM","fac","Faculty Recital: Gloria Galante, harp","ware"],
     ["2026-09-16","","jazz","Criterions at the MontCo Jazz Festival","Rivet, Pottstown"],
     ["2026-09-19","","march","USBands Competition","Spring-Ford High School"],
-    ["2026-09-20","3:00 PM","fac","Carl Cranmer, piano","ware"],
+    ["2026-09-20","3:00 PM","fac","Faculty Recital: Carl Cranmer, piano","ware"],
     ["2026-09-23","7:30 PM","orch","Chamber Strings","pal"],
     ["2026-09-25","All day","choir","High School Honor Choir Festival","asp"],
     ["2026-09-26","10:00 AM","march","Homecoming Parade","North Campus"],
@@ -1304,13 +1332,13 @@ If you are in crisis, call or text 988, or call WCU Public Safety at 610-436-331
     ["2026-11-06","7:30 PM","jazz","100 Years of Jazz Welcome Concert: Criterions & Statesmen","asp"],
     ["2026-11-07","2:00 PM","jazz","Stefon Harris Masterclass","pal"],
     ["2026-11-07","2:00 PM","march","Football vs. Shippensburg","farrell"],
-    ["2026-11-07","6:30 PM","jazz","A Dance Soiree: Celebrating 100 Years of Jazz","Sciences & Engineering Building",1],
-    ["2026-11-08","3:00 PM","jazz","100th Anniversary Celebration featuring Stefon Harris","asp",1],
-    ["2026-11-09","7:30 PM","fac","Karen Dannessa, clarinet","pal"],
+    ["2026-11-07","6:30 PM","jazz","A Dance Soiree: Celebrating 100 Years of Jazz","Sciences & Engineering Building","t"],
+    ["2026-11-08","3:00 PM","jazz","100th Anniversary Celebration featuring Stefon Harris","asp","t"],
+    ["2026-11-09","7:30 PM","fac","Faculty Recital: Karen Dannessa, clarinet","pal"],
     ["2026-11-10","7:30 PM","small","Trumpet Ensemble","mwa"],
     ["2026-11-11","","march","Bands of America Grand Nationals (through 11/14)","Lucas Oil Stadium, Indianapolis"],
-    ["2026-11-13","7:30 PM","opera","Opera Theatre: Cabildo","asp",1],
-    ["2026-11-14","3:00 PM","opera","Opera Theatre: Cabildo","asp",1],
+    ["2026-11-13","7:30 PM","opera","Opera Theatre: Cabildo","asp","t"],
+    ["2026-11-14","3:00 PM","opera","Opera Theatre: Cabildo","asp","t"],
     ["2026-11-16","7:30 PM","orch","Chamber Strings","ware"],
     ["2026-11-17","11:00 AM","jazz","Jazz Lecture Series: Tim Warfield","ware"],
     ["2026-11-17","7:30 PM","small","Woodwind Chamber Recital","ware"],
@@ -1329,92 +1357,161 @@ If you are in crisis, call or text 988, or call WCU Public Safety at 610-436-331
     ["2026-12-03","7:30 PM","fac","Quartet-in-Residence: Dali Quartet","pal"],
     ["2026-12-03","7:30 PM","new","Studio Music Ensemble","mwa"],
     ["2026-12-04","","march","West Chester Old Fashioned Christmas Parade","Downtown West Chester"],
-    ["2026-12-05","3:00 & 7:30 PM","special orch choir jazz","105th Annual Holiday Program","asp",1],
+    ["2026-12-05","3:00 & 7:30 PM","special orch choir jazz","105th Annual Holiday Program","asp","t"],
     ["2026-12-06","3:00 PM","band","Wind Ensemble: Midwest Clinic Preview","mwa"],
     ["2026-12-06","7:30 PM","new","Collegium Musicum","ware"],
     ["2026-12-17","10:30 AM","band","Wind Ensemble at the Midwest Clinic","McCormick Place, Chicago"],
-    ["2027-01-25","7:30 PM","fac perc","Tim Sestrick, percussion","ware"],
+    ["2027-01-23","8:00 AM","special","Audition Day for prospective music majors","swope"],
+    ["2027-01-23","4:00 PM","rec","Senior Recital: Miles Cressley, baritone","ware","c"],
+    ["2027-01-25","7:30 PM","fac perc","Faculty Recital: Tim Sestrick, percussion","ware","x"],
     ["2027-01-29","","band","NBA High School Wind Band Symposium (through 1/30)","mwa"],
-    ["2027-02-01","7:30 PM","fac","Jacob Kelberman, guitar","mwa"],
-    ["2027-02-06","3:00 PM","fac","Quartet-in-Residence: Dali Quartet","pal"],
-    ["2027-02-07","3:00 PM","fac","Stephen Ng, tenor, with Matthew Lau, percussion","mwa"],
-    ["2027-02-12","7:30 PM","choir","Mastersingers & Concert Choir: Metamorphoses","mwa"],
-    ["2027-02-15","7:30 PM","fac","Kimberly Reighley, flute","pal"],
-    ["2027-02-18","7:30 PM","band","Concert Band & Chamber Winds with composer Kevin Day","mwa"],
-    ["2027-02-21","3:00 PM","band","Wind Ensemble & Wind Symphony: The Composer Concert","mwa"],
-    ["2027-02-22","7:30 PM","fac perc","Ralph Sorrentino, percussion","mwa"],
-    ["2027-02-23","7:30 PM","choir","Winter Choral Festival","mwa"],
-    ["2027-02-24","7:30 PM","orch","Chamber Orchestra","ware"],
+    ["2027-01-31","7:00 PM","fac","Faculty Recital: Elizabeth Pfaffle & Karen Schubert, horns","pal","c"],
+    ["2027-02-01","7:30 PM","fac","Faculty Recital: Jacob Kelberman, guitar","mwa","c"],
+    ["2027-02-02","8:00 AM","special","Audition Day for prospective music majors","swope"],
+    ["2027-02-05","6:00 PM","rec","Senior Recital: Grace Pothen, violin","ware","c"],
+    ["2027-02-05","8:00 PM","rec","Graduate Recital: Kimberly Weberg, violin","ware","c"],
+    ["2027-02-06","3:00 PM","fac","Quartet-in-Residence: Dali Quartet","pal","c"],
+    ["2027-02-07","3:00 PM","fac","Faculty Recital: Stephen Ng, tenor, with Matthew Lau, percussion","mwa","c"],
+    ["2027-02-12","7:30 PM","choir","Mastersingers & Concert Choir: Metamorphoses","mwa","c"],
+    ["2027-02-13","8:00 AM","special","Audition Day for prospective music majors","swope"],
+    ["2027-02-13","2:00 PM","rec","Senior Recital: Michelle Pretsch, oboe","ware","c"],
+    ["2027-02-15","7:30 PM","fac","Faculty Recital: Kimberly Reighley, flute","pal","c"],
+    ["2027-02-16","8:00 AM","special","Audition Day for prospective music majors","swope"],
+    ["2027-02-18","7:30 PM","band","Concert Band & Chamber Winds with composer Kevin Day","mwa","c"],
+    ["2027-02-19","6:00 PM","rec","Graduate Recital: Laney Milton, choral conducting","ware","c"],
+    ["2027-02-19","8:00 PM","rec","Senior Recital: James Valentine, composition","ware","c"],
+    ["2027-02-20","2:00 PM","rec","Senior Recital: Liam Mitchell, trumpet","ware","c"],
+    ["2027-02-20","4:00 PM","rec","Senior Recital: Michael McCormick, trumpet","ware","c"],
+    ["2027-02-20","6:00 PM","rec","Senior Recital: Charlotte Brewer, composition","ware","c"],
+    ["2027-02-21","1:00 PM","rec","Senior Recital: Julian Mabee, viola","ware","c"],
+    ["2027-02-21","3:00 PM","band","Wind Ensemble & Wind Symphony: The Composer Concert","mwa","c"],
+    ["2027-02-22","7:30 PM","fac perc","Faculty Recital: Ralph Sorrentino, percussion","mwa","c"],
+    ["2027-02-23","7:30 PM","choir","Winter Choral Festival","mwa","c"],
+    ["2027-02-24","7:30 PM","orch","Chamber Orchestra","ware","c"],
     ["2027-02-26","7:30 PM","choir","Concert Choir on tour","First Presbyterian Church, Moorestown, NJ"],
-    ["2027-02-28","3:00 PM","orch","Symphony Orchestra: Concerto Competition Winners","mwa"],
-    ["2027-03-01","7:30 PM","fac","In Young Lee, soprano","mwa"],
-    ["2027-03-02","11:00 AM","jazz","Jazz Lecture Series: Tyshawn Sorey","ware"],
-    ["2027-03-02","7:30 PM","fac","Ovidiu Marinescu, cello","mwa"],
+    ["2027-02-28","3:00 PM","orch","Symphony Orchestra: Concerto Competition Winners","mwa","c"],
+    ["2027-03-01","7:30 PM","fac","Faculty Recital: In Young Lee, soprano","mwa","c"],
+    ["2027-03-02","11:00 AM","jazz","Jazz Lecture Series: Tyshawn Sorey","ware","c"],
+    ["2027-03-02","7:30 PM","fac","Faculty Recital: Ovidiu Marinescu, cello","mwa","c"],
     ["2027-03-04","6:00 PM","jazz","WSOM Spring Student Showcase","turks"],
     ["2027-03-11","All day","band","Philadelphia Wind Band Festival","asp"],
+    ["2027-03-16","11:00 AM","special","Sophomore Instrumental Scholarship Competition","ware","c"],
+    ["2027-03-16","7:30 PM","fac","Faculty Recital: Karen Dannessa, clarinet","pal","c"],
     ["2027-03-17","12:00 PM","jazz","Jazz Festival: Student Showcase","mwa"],
     ["2027-03-17","7:30 PM","jazz fac","Jazz Festival: Faculty Jazz Concert","mwa"],
     ["2027-03-18","12:00 PM","jazz","Jazz Festival: Statesmen","mwa"],
     ["2027-03-18","7:30 PM","jazz","Jazz Festival: Chamber Pops with Danielle Angrand & Tim Warfield","mwa"],
-    ["2027-03-19","7:30 PM","jazz","Jazz Festival: Helen Sung with the Criterions","mwa",1],
-    ["2027-03-20","10:00 AM","jazz","Jazz Festival: High School Jazz Festival","mwa"],
-    ["2027-03-21","3:00 PM","band","Wind Ensemble: East Meets West Invitational","mwa"],
-    ["2027-03-23","7:30 PM","new","New Music at WCU","ware"],
-    ["2027-03-30","11:00 AM","special","Freshman Instrumental Scholarship Competition","ware"],
-    ["2027-04-01","7:30 PM","small","Trilovati Flute Ensemble","mwa"],
-    ["2027-04-04","3:00 PM","new choir","New Music at WCU: Variant 6","ware"],
-    ["2027-04-05","7:30 PM","fac","Mark Rimple, lute","ware"],
-    ["2027-04-06","6:30 PM","new","Wilkinson Lecture: Dr. Monique Ingalls","ware"],
-    ["2027-04-06","7:30 PM","choir","Spring Choral Festival","mwa"],
-    ["2027-04-07","7:30 PM","small","Woodwind Chamber Recital","ware"],
-    ["2027-04-08","7:30 PM","small","Vocal Honors Recital","ware"],
+    ["2027-03-19","7:30 PM","jazz","Jazz Festival: Helen Sung with the Criterions","mwa"],
+    ["2027-03-20","10:00 AM","jazz","Jazz Festival: High School Jazz Festival","mwa","t"],
+    ["2027-03-21","3:00 PM","band","Wind Ensemble: East Meets West Invitational","mwa","c"],
+    ["2027-03-23","7:30 PM","new","New Music at WCU: WCU Brass Ensemble","ware","c"],
+    ["2027-04-01","7:30 PM","small","Trilovati Flute Ensemble","mwa","c"],
+    ["2027-04-02","6:00 PM","rec","Senior Recital: Lauren Saks, soprano","ware","c"],
+    ["2027-04-02","8:00 PM","rec","Senior Recital: Elena Gehret, violin","ware","c"],
+    ["2027-04-03","12:00 PM","rec","Senior Recital: Lydia Wrubel, flute","ware","c"],
+    ["2027-04-03","2:00 PM","rec","Senior Recital: Jack Taylor, trombone","ware","c"],
+    ["2027-04-03","4:00 PM","rec","Senior Recital: Grace Wu, piano","ware","c"],
+    ["2027-04-03","6:00 PM","rec","Graduate Recital: Pyerce Oates, choral conducting","ware","c"],
+    ["2027-04-03","8:00 PM","rec","Senior Recital: Yancel Franceschini, percussion","ware","c"],
+    ["2027-04-04","3:00 PM","new choir","New Music at WCU: Variant 6","ware","c"],
+    ["2027-04-05","7:30 PM","fac","Faculty Recital: Mark Rimple, lute","ware","c"],
+    ["2027-04-06","6:30 PM","new","Wilkinson Lecture: Dr. Monique Ingalls","ware","c"],
+    ["2027-04-06","7:30 PM","choir","Spring Choral Festival","mwa","c"],
+    ["2027-04-07","7:30 PM","small","Woodwind Chamber Recital","ware","c"],
+    ["2027-04-08","7:30 PM","small","Vocal Honors Recital","ware","c"],
+    ["2027-04-09","6:00 PM","rec","Senior Recital: Nikita Mendelsohn, clarinet","ware","c"],
     ["2027-04-09","7:30 PM","jazz perc","Sounds of the Caribbean: Latin Jazz & Steel Band","mwa"],
-    ["2027-04-11","3:00 PM","band","Liberty Youth Wind Symphony","asp"],
-    ["2027-04-11","7:00 PM","band","Wind Symphony & Concert Band","asp"],
-    ["2027-04-13","7:30 PM","perc","Percussion Ensemble & High School Honors Percussion","mwa"],
-    ["2027-04-14","7:30 PM","new","NOW Music Society","ware"],
-    ["2027-04-15","7:30 PM","small","Keyboard Honors Recital","ware"],
-    ["2027-04-18","3:00 PM","fac","Igor Resnianski, piano","pal"],
+    ["2027-04-09","8:00 PM","rec","Senior Recital: Olivia Skinner, piano","ware","c"],
+    ["2027-04-10","12:00 PM","rec","Senior Recital: Noah McKenzie, trombone","ware","c"],
+    ["2027-04-10","2:00 PM","rec","Senior Recital: Gabriel Kolsevich, composition","ware","c"],
+    ["2027-04-10","4:00 PM","rec","Senior Recital: Emilyn Bedell, composition","ware","c"],
+    ["2027-04-10","6:00 PM","rec","Graduate Recital: Tristan Bachorik, conducting","ware","c"],
+    ["2027-04-10","8:00 PM","rec","Graduate Recital: Ryan Miller, conducting","ware","c"],
+    ["2027-04-11","3:00 PM","band","Liberty Youth Wind Symphony","asp","ct","Tickets: libertywindsymphony.org"],
+    ["2027-04-11","7:00 PM","band","Wind Symphony & Concert Band","asp","c"],
+    ["2027-04-13","11:00 AM","special","Freshman Instrumental Scholarship Competition","ware","c"],
+    ["2027-04-13","7:30 PM","perc","Percussion Ensemble & High School Honors Percussion","mwa","c"],
+    ["2027-04-14","7:30 PM","new","NOW Music Society","ware","c"],
+    ["2027-04-15","7:30 PM","small","Keyboard Honors Recital","ware","c"],
+    ["2027-04-16","6:00 PM","rec","Senior Recital: Joel Austin, double bass","ware","c"],
+    ["2027-04-16","8:00 PM","rec","Senior Recital: Angel Martinez, piano","ware","c"],
+    ["2027-04-17","12:00 PM","rec","Senior Recital: Emilyn Raffaele, flute","ware","c"],
+    ["2027-04-17","2:00 PM","rec","Senior Recital: Natalie Doyle, flute","ware","c"],
+    ["2027-04-17","4:00 PM","rec","Senior Recital: Victoria Zimmerman, violin","ware","c"],
+    ["2027-04-17","6:00 PM","rec","Graduate Recital: Stefania Osorio Amortegui, violin","ware","c"],
+    ["2027-04-17","8:00 PM","rec","Graduate Recital: Annika Michaels, composition","ware","c"],
+    ["2027-04-18","3:00 PM","fac","Faculty Recital: Igor Resnianski, piano","pal","c"],
     ["2027-04-19","7:30 PM","jazz","Spring Jazz Combo Showcase","windish"],
-    ["2027-04-23","7:30 PM","orch choir","Masterworks: Symphony Orchestra & Combined Choirs","asp"],
-    ["2027-04-25","3:00 PM","band","Wind Ensemble: American Icons","mwa"],
-    ["2027-04-25","7:00 PM","small","Brass Ensembles","mwa"],
-    ["2027-04-27","11:00 AM","jazz","Jazz Studies Combo Recital","ware"],
-    ["2027-04-27","7:30 PM","jazz","Statesmen: Charles Mingus & His Legacy","mwa"],
-    ["2027-04-28","3:00 PM","band","Chamber Winds","mwa"],
-    ["2027-04-28","7:30 PM","new","Studio Music Ensemble","mwa"],
-    ["2027-04-29","11:00 AM","special","WSOM Spring Convocation Recital","mwa"],
-    ["2027-04-29","7:00 PM","small","Trumpet Ensemble","mwa"],
-    ["2027-04-30","7:30 PM","jazz","Criterions featuring Peter Evans","mwa"],
-    ["2027-05-01","7:30 PM","opera","Opera Theatre: Semele","asp",1],
-    ["2027-05-02","3:00 PM","opera","Opera Theatre: Semele","asp",1],
-    ["2027-05-02","7:30 PM","new","Collegium Musicum","ware"],
+    ["2027-04-23","7:30 PM","orch choir","Masterworks: Symphony Orchestra & Combined Choirs","asp","c"],
+    ["2027-04-24","12:00 PM","rec","Senior Recital: Connor Carbonell, tuba","ware","c"],
+    ["2027-04-24","2:00 PM","rec","Senior Recital: Jay Killion, oboe","ware","c"],
+    ["2027-04-24","4:00 PM","rec","Senior Recital: Evan Croteau, composition","ware","c"],
+    ["2027-04-24","6:00 PM","rec","Senior Recital: Alyssa Gabrilovich, piano","ware","c"],
+    ["2027-04-24","8:00 PM","rec","Senior Recital: Samantha Cundiff, percussion","ware","c"],
+    ["2027-04-25","3:00 PM","band","Wind Ensemble: American Icons","mwa","c"],
+    ["2027-04-25","7:00 PM","small","Brass Ensembles","mwa","c"],
+    ["2027-04-27","11:00 AM","jazz","Jazz Studies Combo Recital","ware","c"],
+    ["2027-04-27","7:30 PM","jazz","Statesmen: Charles Mingus & His Legacy","mwa","c"],
+    ["2027-04-28","3:00 PM","band","Chamber Winds","mwa","c"],
+    ["2027-04-28","7:30 PM","new","Studio Music Ensemble","mwa","c"],
+    ["2027-04-29","11:00 AM","special","WSOM Spring Convocation Recital","mwa","x"],
+    ["2027-04-29","7:00 PM","small","Trumpet Ensemble","mwa","c"],
+    ["2027-04-30","7:30 PM","jazz","Criterions featuring Peter Evans","mwa","c"],
+    ["2027-05-01","12:00 PM","rec","Senior Recital: Henry Knudsen, piano","ware","c"],
+    ["2027-05-01","1:00 PM","choir","West Chester Children's Chorus Spring Concert","mwa"],
+    ["2027-05-01","2:00 PM","rec","Graduate Recital: Spencer Robinson, trumpet","ware","c"],
+    ["2027-05-01","4:00 PM","rec","Graduate Recital: Izabela Parsons, soprano","ware","c"],
+    ["2027-05-01","7:30 PM","opera","Opera Theatre: Semele","asp","ct"],
+    ["2027-05-02","3:00 PM","opera","Opera Theatre: Semele","asp","ct"],
+    ["2027-05-02","7:30 PM","new","Collegium Musicum","ware","c"],
     ["2027-08-21","1:00 PM","march","Marching Band Family & Friends Preview","farrell"]
   ];
-  let seF="all", sePast=false;
-  const seChips=$("seChips");
-  seChips.innerHTML='<button type="button" data-a="all" aria-pressed="true">All Areas</button>'+AREAS.map(a=>'<button type="button" data-a="'+a[0]+'" aria-pressed="false">'+a[1]+'</button>').join("");
-  const AL=Object.fromEntries(AREAS);
-  function drawSE(){
+  // one calendar: key dates (EV) and WSOM events (SE) in a single list
+  const ALL=EV.map(e=>({d:e[0],to:e[1],kind:e[2],name:e[3],note:e[4]||"",areas:[],fl:"",t:"",m:0}))
+    .concat(SE.map(e=>({d:e[0],to:null,kind:"music",t:e[1],areas:e[2].split(" "),name:e[3],note:VEN[e[4]]||e[4],fl:e[5]||"",tk:e[6]||"",m:mins(e[1])})))
+    .sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:a.m-b.m);
+  function mins(t){ const x=/^(\d+):(\d\d)(?: & [\d:]+)? (AM|PM)/.exec(t); return x?(x[1]%12+(x[3]==="PM"?12:0))*60+ +x[2]:1; }
+  const AL=Object.fromEntries(AREAS), KIND={academic:"Academic",support:"Support Plan",deadline:"Clearances & Scholarships"}, DAY=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+  const F0={kind:"all",area:"all",month:"all",credit:false,past:false}; let F=Object.assign({},F0);
+  const mkey=s=>s.slice(0,7), mname=k=>MONL[+k.slice(5)-1]+" "+k.slice(0,4);
+  $("calArea").innerHTML='<option value="all">All areas</option>'+AREAS.map(a=>'<option value="'+a[0]+'">'+a[1].replace("&","&amp;")+'</option>').join("");
+  function drawCal(){
     const today=new Date(); today.setHours(0,0,0,0);
-    let html="", cur="", n=0;
-    SE.forEach(e=>{
-      if(seF!=="all" && !e[2].split(" ").includes(seF)) return;
-      const d=pd(e[0]), past=d<today; if(past&&!sePast) return;
-      const key=d.getFullYear()+"-"+d.getMonth();
-      if(key!==cur){ if(cur) html+="</ul></div>"; html+='<div><h3>'+MONL[d.getMonth()]+' '+d.getFullYear()+'</h3><ul>'; cur=key; }
-      const a=e[2].split(" ")[0], v=VEN[e[4]]||e[4];
-      html+='<li class="ev'+(past?' past':'')+'"><span class="when"><b>'+["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][d.getDay()]+'</b> '+MON[d.getMonth()]+' '+d.getDate()+'</span><span class="what"><strong>'+e[3]+'</strong>'+(e[5]?'<span class="tix">Ticketed</span>':'')+'<span>'+(e[1]?e[1]+' · ':'')+v+'</span><span class="area">'+AL[a]+'</span></span></li>';
-      n++;
+    const isPast=e=>pd(e.to||e.d)<today, live=ALL.filter(e=>F.past||!isPast(e));
+    const months=[...new Set(live.flatMap(e=>e.to?[mkey(e.d),mkey(e.to)]:[mkey(e.d)]))].sort();
+    if(F.month!=="all"&&!months.includes(F.month)) F.month="all";
+    $("calMonth").innerHTML='<option value="all">All months</option>'+months.map(k=>'<option value="'+k+'">'+mname(k)+'</option>').join(""); $("calMonth").value=F.month;
+    $("calArea").value=F.area;
+    document.querySelectorAll("#calFilters button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.f===F.kind)));
+    $("calCredit").setAttribute("aria-pressed",String(F.credit)); $("calPast").setAttribute("aria-pressed",String(F.past));
+    const rows=live.filter(e=>(F.kind==="all"||e.kind===F.kind)&&(F.area==="all"||e.areas.includes(F.area))&&(!F.credit||e.fl.includes("c"))
+      &&(F.month==="all"||mkey(e.d)===F.month||(e.to&&mkey(e.d)<F.month&&mkey(e.to)>=F.month)));
+    const nxt=rows.find(e=>pd(e.d)>=today&&!e.fl.includes("x"));
+    let html="", cur="", day="";
+    rows.forEach(e=>{
+      const s=pd(e.d), k=F.month==="all"?mkey(e.d):F.month, off=e.fl.includes("x"), on=nxt&&e.d===nxt.d;
+      if(k!==cur){ if(cur) html+="</div></li></ul></div>"; html+='<div><h3>'+mname(k)+'</h3><ul>'; cur=k; day=""; }
+      if(e.d!==day){ if(day) html+="</div></li>"; day=e.d;
+        html+='<li class="'+(isPast(e)?"past":on?"next":"")+'"><span class="when"><b>'+DAY[s.getDay()]+'</b> '+MON[s.getMonth()]+' '+s.getDate()+'</span><div class="evs">'; }
+      const tags=(e===nxt?' <span class="tag2 up">'+(+s===+today?"Today":"Next up")+'</span>':"")+(e.to&&s<today&&!isPast(e)?' <span class="tag2 up">Happening now</span>':"")
+        +(off?' <span class="tag2 off">Cancelled</span>':"")+(e.fl.includes("t")?' <span class="tag2">Ticketed</span>':"")+(e.fl.includes("c")?' <span class="tag2 cr">Recital credit</span>':"");
+      html+='<div class="e'+(off?" gone":"")+'"><span class="t">'+e.t+'</span> <div class="n"><strong>'+e.name+'</strong>'+tags
+        +(e.to?' <span>'+fmt(e.d,e.to)+'</span>':"")+(e.note?' <span>'+e.note+'</span>':"")+(e.tk?' <span>'+e.tk+'</span>':"")
+        +'</div> <span class="k"><i class="dot '+e.kind+'"></i>'+(e.kind==="music"?AL[F.area!=="all"?F.area:e.areas[0]]:KIND[e.kind])+'</span></div>';
     });
-    if(cur) html+="</ul></div>";
-    $("seList").innerHTML=html||'<p class="note">No upcoming events in this area. Show past events or pick another area.</p>';
-    $("seCount").textContent=n+" event"+(n===1?"":"s");
-    $("sePast").textContent=sePast?"Hide past events":"Show past events";
+    if(cur) html+="</div></li></ul></div>";
+    $("calList").innerHTML=html||'<p>Nothing matches these filters. Clear them, or show past dates.</p>';
+    $("calCount").textContent=rows.length+(F.past?"":" upcoming")+(rows.length===1?" date":" dates");
+    $("calClear").hidden=!Object.keys(F0).some(k=>k!=="past"&&F[k]!==F0[k]);
   }
-  seChips.addEventListener("click",e=>{const b=e.target.closest("button"); if(!b) return; seF=b.dataset.a; seChips.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b))); drawSE();});
-  $("sePast").addEventListener("click",()=>{sePast=!sePast; drawSE();});
-  drawSE();
+  // choosing a music area or recital credit only makes sense for concerts and recitals, and the other way round
+  $("calFilters").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; F.kind=b.dataset.f; if(!/^(all|music)$/.test(F.kind)){ F.area="all"; F.credit=false; } drawCal(); });
+  $("calMonth").addEventListener("change",e=>{ F.month=e.target.value; drawCal(); });
+  $("calArea").addEventListener("change",e=>{ F.area=e.target.value; if(F.area!=="all") F.kind="music"; drawCal(); });
+  $("calCredit").addEventListener("click",()=>{ F.credit=!F.credit; if(F.credit) F.kind="music"; drawCal(); });
+  $("calPast").addEventListener("click",()=>{ F.past=!F.past; drawCal(); });
+  $("calClear").addEventListener("click",()=>{ F=Object.assign({},F0,{past:F.past}); drawCal(); document.querySelector("#calFilters button").focus(); });
+  drawCal();
 
 })();
 </script>
@@ -1435,7 +1532,7 @@ If you are in crisis, call or text 988, or call WCU Public Safety at 610-436-331
     if(v&&v.startsWith("#")&&location.hash!==v) location.hash=v; e.preventDefault();
     setTimeout(()=>{ const el=$(a.dataset.jump); if(el) el.scrollIntoView({block:"start"}); if(a.dataset.topic||a.dataset.major) $("gText").focus({preventScroll:true}); },60); });
   // collapsible sections
-  const secs=[...document.querySelectorAll(".view section")].filter(s=>!s.closest("#v-home")&&s.querySelector(":scope > h2"));
+  const secs=[...document.querySelectorAll(".view section")].filter(s=>s.id!=="c-dates"&&!s.closest("#v-home")&&s.querySelector(":scope > h2"));
   function setSec(s,open){ s.classList.toggle("closed",!open); s.querySelector(":scope > h2").setAttribute("aria-expanded",String(open)); }
   secs.forEach(s=>{ const h=s.querySelector(":scope > h2"), body=document.createElement("div"); body.className="sec-body";
     while(h.nextSibling) body.appendChild(h.nextSibling); s.appendChild(body); s.classList.add("collapsible"); h.setAttribute("role","button"); h.tabIndex=0;
