@@ -1146,7 +1146,7 @@ main:focus{outline:none}
 
 <!-- FIELD -->
 <div class="view" id="v-field" hidden>
-  <div class="fx-head" style="--pm:45% 50%;--pd:center 50%;--f:14%;--w:57.5%"><div class="fx-photo"><img loading="lazy" decoding="async" src="photos/whiteboard.jpg" alt=""></div><div class="fx-text"><h1>Field Experience</h1>
+  <div class="fx-head" style="--pm:center 24%;--pd:center 24%;--f:14%;--w:57.5%"><div class="fx-photo"><img loading="lazy" decoding="async" src="photos/conducting.jpg" alt=""></div><div class="fx-text"><h1>Field Experience</h1>
     <p class="slogan">Lead Your <span class="goldword">CLASSROOM</span>!</p>
     <p class="lede">Field is where you start teaching. Every Pennsylvania educator moves through four stages of field experience, from observing a classroom to running one as a student teacher.</p></div></div>
   <div class="callout warn"><strong>New PDE requirements (October 2026):</strong> The Pennsylvania Department of Education released new Field Experience Guidelines in October 2026, including more hours in Stage 3, pre-student teaching. The Music Education Department is investigating ways to meet the 150-hour requirement and will communicate appropriately. Until you hear otherwise from the department, the current requirements on this page apply.</div>
@@ -1983,4 +1983,19 @@ sug.addEventListener('click',function(e){var b=e.target.closest('button');if(b){
 dlg.addEventListener('click',function(e){if(e.target===dlg)shut()});
 D.addEventListener('keydown',function(e){if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!dlg.open&&!/^(INPUT|TEXTAREA|SELECT)$/.test(D.activeElement.tagName)){e.preventDefault();open()}});
 })();</script>
+<script id="page-motion">(function(){
+"use strict";
+/* Dec 30 2026: when a section opens, its title drops in and its photo settles. The menu and everything below the header stay still. */
+var D=document,rm=matchMedia("(prefers-reduced-motion: reduce)");
+function open(){return D.querySelector(".view:not([hidden])")}
+function drop(v){
+  if(rm.matches||!D.body.animate)return;
+  var t=v.querySelector(".fx-text,.ph-text,.hero-copy"),im=v.querySelector(".fx-photo img,.ph-photo img,.hero2 .print img");
+  if(t)[].forEach.call(t.children,function(c,i){c.animate([{transform:"translateY(-26px)",opacity:0},{transform:"translateY(5px)",opacity:1,offset:.6},{transform:"none"}],{duration:480,delay:Math.min(i,4)*70,fill:"backwards",easing:"ease-out"})});
+  if(im)im.animate([{transform:"scale(1.06)"},{transform:"none"}],{duration:900,easing:"cubic-bezier(.16,1,.3,1)"});
+}
+var seen=open();
+addEventListener("hashchange",function(){var v=open();if(v&&v!==seen){seen=v;drop(v)}});
+})();
+</script>
 </body></html>
